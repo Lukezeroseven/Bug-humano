@@ -63,12 +63,16 @@
 
     #bgGlitch {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
+      inset: -16px;
+      width: calc(100vw + 32px);
+      height: calc(100dvh + 32px);
       z-index: 0;
       pointer-events: none;
       opacity: 0.82;
+      transition: transform 0.06s linear;
+    }
+    #bgGlitch.glitch-shake {
+      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
     }
 
     #cam {
@@ -94,9 +98,7 @@
       gap: 11px;
       position: relative;
       z-index: 2;
-      transition: transform 0.06s linear;
     }
-    .app.glitch-shake { transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0); }
     #setup, #play { display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .hidden { display: none !important; }
 
@@ -799,8 +801,8 @@
     <div id="setup">
       <div class="top" style="justify-content: flex-end;">
         <div class="row">
-          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎧 Beat</button>
-          <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
+          <button type="button" class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎧 Beat</button>
+          <button type="button" class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
         </div>
       </div>
 
@@ -829,7 +831,7 @@
       </div>
 
       <div class="howto-box">
-        <button class="howto-toggle" onclick="toggleHowTo()">
+        <button type="button" class="howto-toggle" onclick="toggleHowTo()">
           <span>📖 Como jogar BUG BANG</span>
           <span class="tag" id="howtoTag">Ver regras ▾</span>
         </button>
@@ -842,14 +844,14 @@
       </div>
 
       <div class="seg">
-        <button class="on" id="tabMesa" onclick="switchTab('mesa')">Na mesa</button>
-        <button id="tabOnline" onclick="switchTab('online')">Sala online</button>
+        <button type="button" class="on" id="tabMesa" onclick="switchTab('mesa')">Na mesa</button>
+        <button type="button" id="tabOnline" onclick="switchTab('online')">Sala online</button>
       </div>
 
       <div class="panel" id="panelMesa">
         <div class="row">
           <input id="nameInp" placeholder="Nome de quem vai jogar" onkeydown="if(event.key==='Enter') addPlayer()" />
-          <button class="btn-add" onclick="addPlayer()">+ Add</button>
+          <button type="button" class="btn-add" onclick="addPlayer()">+ Add</button>
         </div>
         <div class="chips" id="chips"></div>
       </div>
@@ -860,8 +862,8 @@
           <input id="roomCode" class="code-inp" maxlength="4" placeholder="SALA" />
         </div>
         <div class="grid-2">
-          <button class="btn-add" onclick="connectOnline(true)">Criar sala</button>
-          <button class="soft" onclick="connectOnline(false)">Entrar</button>
+          <button type="button" class="btn-add" onclick="connectOnline(true)">Criar sala</button>
+          <button type="button" class="soft" onclick="connectOnline(false)">Entrar</button>
         </div>
         <div class="status" id="onlineStatus">Desconectado — pronto para conectar no Supabase Realtime.</div>
         <div class="chips" id="onlineChips"></div>
@@ -878,20 +880,20 @@
 
         <div class="panel">
           <div class="grid-mode">
-            <button class="opt on" id="m-mesa" onclick="setMode('mesa')">Mesa / Bar</button>
-            <button class="opt" id="m-rua" onclick="setMode('rua')">Carro / Fila</button>
-            <button class="opt" id="m-online" onclick="setMode('online')">Online</button>
+            <button type="button" class="opt on" id="m-mesa" onclick="setMode('mesa')">Mesa / Bar</button>
+            <button type="button" class="opt" id="m-rua" onclick="setMode('rua')">Carro / Fila</button>
+            <button type="button" class="opt" id="m-online" onclick="setMode('online')">Online</button>
           </div>
           <div class="grid-3">
-            <button class="opt" id="p-off" onclick="setPun('off')">Só vidas</button>
-            <button class="opt on" id="p-leve" onclick="setPun('leve')">Prenda leve</button>
-            <button class="opt" id="p-pesada" onclick="setPun('pesada')">Prenda pesada</button>
+            <button type="button" class="opt" id="p-off" onclick="setPun('off')">Só vidas</button>
+            <button type="button" class="opt on" id="p-leve" onclick="setPun('leve')">Prenda leve</button>
+            <button type="button" class="opt" id="p-pesada" onclick="setPun('pesada')">Prenda pesada</button>
           </div>
         </div>
       </div>
 
       <div class="dock">
-        <button class="go" id="startBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="startGame()">COMEÇAR PARTIDA</button>
+        <button type="button" class="go" id="startBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="startGame()">COMEÇAR PARTIDA</button>
         <div class="feed-strip">
           <span><b>1 Bug por pessoa</b> + 100+ cartas sem repetir</span>
           <span class="meter"><i id="beatBarSetup"></i></span>
@@ -901,11 +903,11 @@
 
     <div id="play" class="hidden">
       <div class="top">
-        <button class="pill" onclick="back()">← Menu</button>
+        <button type="button" class="pill" onclick="back()">← Menu</button>
         <div class="row">
-          <button class="pill" onclick="openRulesModal()" title="Como jogar">?</button>
-          <button class="pill" id="musicPlayBtn" onclick="toggleMusic()">🎧</button>
-          <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
+          <button type="button" class="pill" onclick="openRulesModal()" title="Como jogar">?</button>
+          <button type="button" class="pill" id="musicPlayBtn" onclick="toggleMusic()">🎧</button>
+          <button type="button" class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
         </div>
       </div>
 
@@ -955,15 +957,15 @@
             <div id="ynBox">
               <div class="sub">Vai aceitar e ficar com esse Bug?</div>
               <div class="yn-grid">
-                <button class="btn-yes" onclick="acceptCurrentBug()">✅ Sim, assumo</button>
-                <button class="btn-no" onclick="openJokenpoList()">❌ Não (Jokenpô)</button>
+                <button type="button" class="btn-yes" onclick="acceptCurrentBug()">✅ Sim, assumo</button>
+                <button type="button" class="btn-no" onclick="openJokenpoList()">❌ Não (Jokenpô)</button>
               </div>
             </div>
             <div id="jkpBox" class="hidden">
               <div class="sub" style="margin-bottom:6px;">Pedra, Papel e Tesoura! Quem perdeu fica com o Bug:</div>
               <div class="chips" id="duelBtns"></div>
               <div style="text-align:center; margin-top:6px;">
-                <button class="pill" onclick="backToYesNo()">← Voltar</button>
+                <button type="button" class="pill" onclick="backToYesNo()">← Voltar</button>
               </div>
             </div>
           </div>
@@ -979,10 +981,10 @@
 
       <div class="dock">
         <div class="grid-2">
-          <button class="btn-bug" id="rerollBtn" onclick="rerollCurrent()">🎰 Girar outra</button>
-          <button class="btn-bang" id="bangBtn" onclick="triggerBang()">💥 Modo Bang</button>
+          <button type="button" class="btn-bug" id="rerollBtn" onclick="rerollCurrent()">🎰 Girar outra</button>
+          <button type="button" class="btn-bang" id="bangBtn" onclick="triggerBang()">💥 Modo Bang</button>
         </div>
-        <button class="go" id="nextBtn" style="width:100%; padding:14px; font-size:0.98rem;" onclick="nextRound()">PRÓXIMO →</button>
+        <button type="button" class="go" id="nextBtn" style="width:100%; padding:14px; font-size:0.98rem;" onclick="nextRound()">PRÓXIMO →</button>
         <div class="feed-strip">
           <span id="lastEvent">Preparem os Bugs da mesa!</span>
           <span class="meter"><i id="beatBarPlay"></i></span>
@@ -1012,7 +1014,7 @@
         <span class="bang-prenda-lbl" id="bangModalPunLabel">🔥 Prenda Explosiva</span>
         <div class="bang-prenda-txt" id="bangModalPun">...</div>
       </div>
-      <button class="go" style="width:100%; padding:13px;" onclick="closeBangOverlay()">VOLTAR PRA ARENA →</button>
+      <button type="button" class="go" style="width:100%; padding:13px;" onclick="closeBangOverlay()">VOLTAR PRA ARENA →</button>
     </div>
   </div>
 
@@ -1021,12 +1023,18 @@
       <div class="modal-title" id="modalTitle">💥 Vacilou!</div>
       <div style="font-size:0.85rem; color:#cbd5e1;" id="modalSub"></div>
       <div class="modal-pun" id="modalBody"></div>
-      <button class="go" id="modalBtn" onclick="closeNeonModal()">FECHAR</button>
+      <button type="button" class="go" id="modalBtn" onclick="closeNeonModal()">FECHAR</button>
     </div>
   </div>
 
   <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    let createClientFn = null;
+    try {
+      const mod = await import("https://esm.sh/@supabase/supabase-js@2");
+      createClientFn = mod.createClient;
+    } catch (err) {
+      console.warn("Supabase SDK não carregou:", err);
+    }
 
     const SUPABASE_URL = "https://qbgheyeluenosbtoqwmj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jZU6NLRyjj3H4ZhvU3zFsw_zHlt6rwY";
@@ -1589,20 +1597,21 @@
 
     const bgCanvas = document.getElementById("bgGlitch");
     const bgCtx = bgCanvas.getContext("2d");
-    const appRoot = document.getElementById("appRoot");
     const hexTokens = ["BUG_BANG", "0xERR", "BOOM!", "GLITCH", "PANIC!", "BLAST", "404"];
     let slices = [], blocks = [], drops = [], sparks = [], waves = [];
     let burstUntil = 0, shakeTimer = 0;
 
     function resizeBg() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      bgCanvas.width = innerWidth * dpr; bgCanvas.height = innerHeight * dpr;
+      const w = bgCanvas.clientWidth || innerWidth;
+      const h = bgCanvas.clientHeight || innerHeight;
+      bgCanvas.width = w * dpr; bgCanvas.height = h * dpr;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!slices.length) {
-        slices = Array.from({ length: 16 }, () => ({ y: Math.random() * innerHeight, h: 2 + Math.random() * 11, shift: (Math.random() - 0.5) * 60, speed: 32 + Math.random() * 80 }));
-        blocks = Array.from({ length: 12 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, w: 22 + Math.random() * 95, h: 5 + Math.random() * 20, life: Math.random() * 1.2 }));
-        drops = Array.from({ length: 18 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vy: 44 + Math.random() * 85, label: hexTokens[Math.floor(Math.random() * hexTokens.length)], alpha: 0.14 + Math.random() * 0.26 }));
-        sparks = Array.from({ length: 34 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.2 + Math.random() * 2.6, vy: 22 + Math.random() * 55, drift: (Math.random() - 0.5) * 24, hue: Math.random() > 0.35 ? "217, 70, 239" : "50, 232, 83", alpha: 0.25 + Math.random() * 0.55 }));
+        slices = Array.from({ length: 16 }, () => ({ y: Math.random() * h, h: 2 + Math.random() * 11, shift: (Math.random() - 0.5) * 60, speed: 32 + Math.random() * 80 }));
+        blocks = Array.from({ length: 12 }, () => ({ x: Math.random() * w, y: Math.random() * h, w: 22 + Math.random() * 95, h: 5 + Math.random() * 20, life: Math.random() * 1.2 }));
+        drops = Array.from({ length: 18 }, () => ({ x: Math.random() * w, y: Math.random() * h, vy: 44 + Math.random() * 85, label: hexTokens[Math.floor(Math.random() * hexTokens.length)], alpha: 0.14 + Math.random() * 0.26 }));
+        sparks = Array.from({ length: 34 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.2 + Math.random() * 2.6, vy: 22 + Math.random() * 55, drift: (Math.random() - 0.5) * 24, hue: Math.random() > 0.35 ? "217, 70, 239" : "50, 232, 83", alpha: 0.25 + Math.random() * 0.55 }));
       }
     }
     resizeBg();
@@ -1614,15 +1623,17 @@
     let lastBg = performance.now();
     function loopBg(now) {
       const dt = Math.min((now - lastBg) / 1000, 0.05); lastBg = now;
-      bgCtx.clearRect(0, 0, innerWidth, innerHeight);
+      const w = bgCanvas.clientWidth || innerWidth;
+      const h = bgCanvas.clientHeight || innerHeight;
+      bgCtx.clearRect(0, 0, w, h);
       if (!inGameBg) {
         bgCtx.fillStyle = "rgba(255, 255, 255, 0.025)";
-        for (let y = 0; y < innerHeight; y += 4) bgCtx.fillRect(0, y, innerWidth, 1);
+        for (let y = 0; y < h; y += 4) bgCtx.fillRect(0, y, w, 1);
         bgCtx.font = "800 11px ui-monospace, SFMono-Regular, Menlo, monospace";
         for (const d of drops) {
           d.y += d.vy * dt;
-          if (d.y > innerHeight + 28) { d.y = -24; d.x = Math.random() * innerWidth; d.label = hexTokens[Math.floor(Math.random() * hexTokens.length)]; }
-          const isRight = d.x > innerWidth * 0.5;
+          if (d.y > h + 28) { d.y = -24; d.x = Math.random() * w; d.label = hexTokens[Math.floor(Math.random() * hexTokens.length)]; }
+          const isRight = d.x > w * 0.5;
           bgCtx.fillStyle = isRight ? `rgba(217, 70, 239, ${d.alpha})` : `rgba(50, 232, 83, ${d.alpha})`;
           bgCtx.fillText(d.label, d.x, d.y);
         }
@@ -1630,44 +1641,44 @@
         const burst = now < burstUntil;
         for (const s of slices) {
           s.y += s.speed * dt * (burst ? 2.2 : 1);
-          if (s.y > innerHeight + 24) s.y = -18;
+          if (s.y > h + 24) s.y = -18;
           const offset = burst ? s.shift * (0.7 + Math.random() * 1.3) : s.shift * 0.4;
-          bgCtx.fillStyle = `rgba(50, 232, 83, ${burst ? 0.22 : 0.07})`; bgCtx.fillRect(offset - 8, s.y, innerWidth * 0.56, s.h);
-          bgCtx.fillStyle = `rgba(217, 70, 239, ${burst ? 0.24 : 0.08})`; bgCtx.fillRect(innerWidth * 0.44 - offset, s.y + 2, innerWidth * 0.6, s.h * 0.8);
+          bgCtx.fillStyle = `rgba(50, 232, 83, ${burst ? 0.22 : 0.07})`; bgCtx.fillRect(offset - 8, s.y, w * 0.56, s.h);
+          bgCtx.fillStyle = `rgba(217, 70, 239, ${burst ? 0.24 : 0.08})`; bgCtx.fillRect(w * 0.44 - offset, s.y + 2, w * 0.6, s.h * 0.8);
         }
         for (const b of blocks) {
           b.life -= dt * (burst ? 4.2 : 1.4);
-          if (b.life <= 0) { b.x = Math.random() * innerWidth; b.y = Math.random() * innerHeight; b.w = 22 + Math.random() * 95; b.h = 5 + Math.random() * 20; b.life = 0.25 + Math.random() * 1.1; }
+          if (b.life <= 0) { b.x = Math.random() * w; b.y = Math.random() * h; b.w = 22 + Math.random() * 95; b.h = 5 + Math.random() * 20; b.life = 0.25 + Math.random() * 1.1; }
           if (burst || Math.random() < 0.28) {
-            bgCtx.fillStyle = b.x > innerWidth * 0.5 ? "rgba(217, 70, 239, 0.2)" : "rgba(24, 242, 229, 0.18)";
+            bgCtx.fillStyle = b.x > w * 0.5 ? "rgba(217, 70, 239, 0.2)" : "rgba(24, 242, 229, 0.18)";
             bgCtx.fillRect(b.x, b.y, b.w, b.h);
           }
         }
       } else {
         const gridSize = 44, offsetY = (now * 0.018) % gridSize;
         bgCtx.strokeStyle = "rgba(168, 85, 247, 0.07)"; bgCtx.lineWidth = 1; bgCtx.beginPath();
-        for (let x = 0; x <= innerWidth; x += gridSize) { bgCtx.moveTo(x, 0); bgCtx.lineTo(x, innerHeight); }
-        for (let y = offsetY; y <= innerHeight; y += gridSize) { bgCtx.moveTo(0, y); bgCtx.lineTo(innerWidth, y); }
+        for (let x = 0; x <= w; x += gridSize) { bgCtx.moveTo(x, 0); bgCtx.lineTo(x, h); }
+        for (let y = offsetY; y <= h; y += gridSize) { bgCtx.moveTo(0, y); bgCtx.lineTo(w, y); }
         bgCtx.stroke();
-        const cx = innerWidth * 0.5, cy = innerHeight * 0.52;
+        const cx = w * 0.5, cy = h * 0.52;
         for (let i = waves.length - 1; i >= 0; i--) {
-          const w = waves[i]; w.r += 360 * dt; w.alpha -= 0.72 * dt;
-          if (w.alpha <= 0 || w.r >= w.maxR) { waves.splice(i, 1); continue; }
-          bgCtx.save(); bgCtx.strokeStyle = w.color; bgCtx.globalAlpha = Math.max(0, w.alpha); bgCtx.lineWidth = 2.4;
-          bgCtx.beginPath(); bgCtx.arc(cx, cy, w.r, 0, Math.PI * 2); bgCtx.stroke(); bgCtx.restore();
+          const wa = waves[i]; wa.r += 360 * dt; wa.alpha -= 0.72 * dt;
+          if (wa.alpha <= 0 || wa.r >= wa.maxR) { waves.splice(i, 1); continue; }
+          bgCtx.save(); bgCtx.strokeStyle = wa.color; bgCtx.globalAlpha = Math.max(0, wa.alpha); bgCtx.lineWidth = 2.4;
+          bgCtx.beginPath(); bgCtx.arc(cx, cy, wa.r, 0, Math.PI * 2); bgCtx.stroke(); bgCtx.restore();
         }
         for (const sp of sparks) {
           sp.y -= sp.vy * dt; sp.x += Math.sin(now * 0.002 + sp.y * 0.02) * sp.drift * dt;
-          if (sp.y < -12) { sp.y = innerHeight + 12; sp.x = Math.random() * innerWidth; }
+          if (sp.y < -12) { sp.y = h + 12; sp.x = Math.random() * w; }
           bgCtx.fillStyle = `rgba(${sp.hue}, ${sp.alpha})`; bgCtx.beginPath(); bgCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); bgCtx.fill();
         }
       }
       if (shakeTimer > 0) {
         shakeTimer--;
-        appRoot.style.setProperty("--gx", `${(Math.random() - 0.5) * 9}px`);
-        appRoot.style.setProperty("--gy", `${(Math.random() - 0.5) * 6}px`);
-        appRoot.classList.add("glitch-shake");
-      } else appRoot.classList.remove("glitch-shake");
+        bgCanvas.style.setProperty("--gx", `${(Math.random() - 0.5) * 14}px`);
+        bgCanvas.style.setProperty("--gy", `${(Math.random() - 0.5) * 10}px`);
+        bgCanvas.classList.add("glitch-shake");
+      } else bgCanvas.classList.remove("glitch-shake");
       requestAnimationFrame(loopBg);
     }
     requestAnimationFrame(loopBg);
@@ -1708,74 +1719,92 @@
     function hasSupabaseConfig() { return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10; }
 
     window.switchTab = (t) => {
-      tabMesa.classList.toggle("on", t === "mesa"); tabOnline.classList.toggle("on", t === "online");
-      panelMesa.classList.toggle("hidden", t !== "mesa"); panelOnline.classList.toggle("hidden", t !== "online");
-      isOnline = t === "online";
-      if (isOnline) setMode("online");
-      else if (mode === "online") setMode("mesa");
-      startBtn.textContent = isOnline ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
+      const online = t === "online";
+      tabMesa.classList.toggle("on", !online);
+      tabOnline.classList.toggle("on", online);
+      panelMesa.classList.toggle("hidden", online);
+      panelOnline.classList.toggle("hidden", !online);
+      isOnline = online;
+      setMode(online ? "online" : (mode === "online" ? "mesa" : mode));
+      startBtn.textContent = online ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
     };
     window.addPlayer = () => {
       const v = nameInp.value.trim(); if (!v) return;
       players.push({ id: crypto.randomUUID().slice(0, 8), name: v, hp: 5, bug: "" });
       nameInp.value = ""; renderChips();
     };
-    function renderChips() { chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button onclick="removeLocal(${i})">×</button></span>`).join(""); }
+    function renderChips() { chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button type="button" onclick="removeLocal(${i})">×</button></span>`).join(""); }
     window.removeLocal = (i) => { players.splice(i, 1); renderChips(); };
     window.setMode = (m) => { mode = m; ["mesa", "rua", "online"].forEach(k => document.getElementById("m-" + k).classList.toggle("on", k === m)); };
     window.setPun = (p) => { pun = p; ["off", "leve", "pesada"].forEach(k => document.getElementById("p-" + k).classList.toggle("on", k === p)); };
 
     window.connectOnline = async (create) => {
       if (!hasSupabaseConfig()) { onlineStatus.textContent = "Configure SUPABASE_URL e SUPABASE_ANON_KEY no código."; return; }
+      if (!createClientFn) {
+        try {
+          const mod = await import("https://esm.sh/@supabase/supabase-js@2");
+          createClientFn = mod.createClient;
+        } catch (err) {
+          onlineStatus.textContent = `Falha ao carregar Supabase na rede: ${err?.message || err}`;
+          return;
+        }
+      }
       myOnlineName = onlineName.value.trim() || "Jogador";
       const code = (roomCode.value.trim() || Math.random().toString(36).slice(2, 6)).toUpperCase();
       roomCode.value = code;
-      if (!supabase) supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      if (channel) await supabase.removeChannel(channel);
-      channel = supabase.channel(`bug-bang-${code}`, { config: { presence: { key: clientId } } });
-      channel.on("presence", { event: "sync" }, () => {
-        const state = channel.presenceState();
-        players = Object.entries(state).map(([id, arr]) => {
-          const prev = players.find(p => p.id === id);
-          return { id, name: arr[0]?.name || "Amigo", hp: prev?.hp ?? 5, bug: prev?.bug || "" };
-        });
-        turnQueue = [];
-        onlineChips.innerHTML = players.map(p => `<span class="chip">${p.name}</span>`).join("");
-        onlineStatus.textContent = `Sala ${code} conectada (${players.length} no ar).`;
-        renderScores();
-      });
-      channel.on("broadcast", { event: "round" }, ({ payload }) => {
-        if (!inGameBg) enterArenaMode();
-        applyRemoteRound(payload);
-      });
-      channel.on("broadcast", { event: "state" }, ({ payload }) => {
-        players = payload.players; round = payload.round; owner = payload.owner;
-        duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? bangCharge; phase = payload.phase ?? phase;
-        if (payload.note) lastEvent.textContent = payload.note;
-        updateBangBarUI(); renderScores(); updateNextButtonLabel();
-      });
-      channel.on("broadcast", { event: "request_sync" }, async () => {
-        if (players.length && round > 0) {
-          await channel.send({
-            type: "broadcast",
-            event: "sync_state",
-            payload: { players, round, owner, duelDone, bangCharge, phase, note: lastEvent.textContent }
+      onlineStatus.textContent = `Conectando na sala ${code}...`;
+      try {
+        if (!supabase) supabase = createClientFn(SUPABASE_URL, SUPABASE_ANON_KEY);
+        if (channel) await supabase.removeChannel(channel);
+        channel = supabase.channel(`bug-bang-${code}`, { config: { presence: { key: clientId } } });
+        channel.on("presence", { event: "sync" }, () => {
+          const state = channel.presenceState();
+          players = Object.entries(state).map(([id, arr]) => {
+            const prev = players.find(p => p.id === id);
+            return { id, name: arr[0]?.name || "Amigo", hp: prev?.hp ?? 5, bug: prev?.bug || "" };
           });
-        }
-      });
-      channel.on("broadcast", { event: "sync_state" }, ({ payload }) => {
-        players = payload.players; round = payload.round; owner = payload.owner;
-        duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? 0; phase = payload.phase || "arena";
-        if (payload.note) lastEvent.textContent = payload.note;
-        updateBangBarUI(); renderScores(); updateNextButtonLabel();
-      });
-      await channel.subscribe(async (status) => {
-        if (status === "SUBSCRIBED") {
-          await channel.track({ name: myOnlineName, joinedAt: Date.now() });
-          await channel.send({ type: "broadcast", event: "request_sync", payload: {} });
-          if (create) { const url = new URL(location.href); url.searchParams.set("sala", code); history.replaceState({}, "", url); }
-        }
-      });
+          turnQueue = [];
+          onlineChips.innerHTML = players.map(p => `<span class="chip">${p.name}</span>`).join("");
+          onlineStatus.textContent = `Sala ${code} conectada (${players.length} no ar).`;
+          renderScores();
+        });
+        channel.on("broadcast", { event: "round" }, ({ payload }) => {
+          if (!inGameBg) enterArenaMode();
+          applyRemoteRound(payload);
+        });
+        channel.on("broadcast", { event: "state" }, ({ payload }) => {
+          players = payload.players; round = payload.round; owner = payload.owner;
+          duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? bangCharge; phase = payload.phase ?? phase;
+          if (payload.note) lastEvent.textContent = payload.note;
+          updateBangBarUI(); renderScores(); updateNextButtonLabel();
+        });
+        channel.on("broadcast", { event: "request_sync" }, async () => {
+          if (players.length && round > 0) {
+            await channel.send({
+              type: "broadcast",
+              event: "sync_state",
+              payload: { players, round, owner, duelDone, bangCharge, phase, note: lastEvent.textContent }
+            });
+          }
+        });
+        channel.on("broadcast", { event: "sync_state" }, ({ payload }) => {
+          players = payload.players; round = payload.round; owner = payload.owner;
+          duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? 0; phase = payload.phase || "arena";
+          if (payload.note) lastEvent.textContent = payload.note;
+          updateBangBarUI(); renderScores(); updateNextButtonLabel();
+        });
+        await channel.subscribe(async (status, err) => {
+          if (status === "SUBSCRIBED") {
+            await channel.track({ name: myOnlineName, joinedAt: Date.now() });
+            await channel.send({ type: "broadcast", event: "request_sync", payload: {} });
+            if (create) { const url = new URL(location.href); url.searchParams.set("sala", code); history.replaceState({}, "", url); }
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            onlineStatus.textContent = `Erro na sala ${code}: ${err?.message || status}`;
+          }
+        });
+      } catch (err) {
+        onlineStatus.textContent = `Falha ao conectar: ${err?.message || err}`;
+      }
     };
 
     function enterArenaMode() { inGameBg = true; document.body.classList.add("in-game"); setup.classList.add("hidden"); play.classList.remove("hidden"); triggerArenaWave("#32e853"); }
@@ -1843,7 +1872,7 @@
     window.openJokenpoList = () => {
       document.getElementById("ynBox").classList.add("hidden");
       document.getElementById("jkpBox").classList.remove("hidden");
-      duelBtns.innerHTML = players.map((p, i) => `<button class="chip" onclick="giveBug(${i})">${i === owner ? `${p.name} (perdi no Jokenpô)` : `Ganhei de ${p.name} (fica com ele)`}</button>`).join("");
+      duelBtns.innerHTML = players.map((p, i) => `<button type="button" class="chip" onclick="giveBug(${i})">${i === owner ? `${p.name} (perdi no Jokenpô)` : `Ganhei de ${p.name} (fica com ele)`}</button>`).join("");
     };
     window.backToYesNo = () => { document.getElementById("jkpBox").classList.add("hidden"); document.getElementById("ynBox").classList.remove("hidden"); };
     window.giveBug = async (i) => {
@@ -1917,7 +1946,7 @@
     function renderScores() {
       scores.innerHTML = players.map((p, i) => {
         const bugHtml = p.bug ? `<div class="score-bug-one">🐞 ${p.bug}</div>` : `<div class="score-bug-one empty">Aguardando girar a maneta...</div>`;
-        return `<div class="score-row"><div class="score-top"><span><b>${p.name}</b> · ${p.hp} ❤️</span><button class="vacilo" onclick="bugged(${i})">Vacilou</button></div>${bugHtml}</div>`;
+        return `<div class="score-row"><div class="score-top"><span><b>${p.name}</b> · ${p.hp} ❤️</span><button type="button" class="vacilo" onclick="bugged(${i})">Vacilou</button></div>${bugHtml}</div>`;
       }).join("");
     }
     function showNeonModal(title, sub, body, btnLabel = "FECHAR") {
