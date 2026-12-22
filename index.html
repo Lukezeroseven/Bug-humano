@@ -8,17 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
   <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='b' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='50%25' stop-color='%233b1d5e'/%3E%3Cstop offset='100%25' stop-color='%23140b24'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2307080f' stroke='%2332e853' stroke-width='2.5'/%3E%3Ccircle cx='31' cy='37' r='20' fill='url(%23b)' stroke='%23a855f7' stroke-width='1.6'/%3E%3Cpath d='M21 20v7l-7 5M41 21l3 7 7 2' stroke='%234eff2a' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Cg transform='rotate(14 36 16)'%3E%3Crect x='29' y='12' width='14' height='6' rx='2' fill='%233b215e' stroke='%23c084fc' stroke-width='1.4'/%3E%3C/g%3E%3Cpath d='M38 11q6-7 13-2' stroke='%234eff2a' stroke-width='2.4' stroke-dasharray='2 2' fill='none'/%3E%3Cpolygon points='52,2 54,7 59,6 55,10 58,15 53,12 50,17 49,11 44,12 49,8' fill='%2380ff44'/%3E%3Ccircle cx='52' cy='9' r='2.3' fill='%23fff'/%3E%3Cellipse cx='23' cy='34' rx='4.8' ry='5.6' fill='%2380ff44'/%3E%3Cpath d='M34 32q5 3.5 10-.5q-.5 8-6.5 8q-4 0-3.5-7.5z' fill='%2380ff44'/%3E%3Cpath d='M23 43q8 3.5 15-.5q-2 9.5-8 9.5q-6 0-7-9z' fill='%2312091f'/%3E%3Cellipse cx='31' cy='49.5' rx='4.2' ry='2' fill='%2332e853'/%3E%3C/svg%3E" />
-  <link id="appleFavicon" rel="apple-touch-icon" href="mascote.png" />
-  <script>
-    (function() {
-      const img = new Image();
-      img.onload = () => {
-        const fav = document.getElementById("siteFavicon");
-        if (fav) { fav.type = "image/png"; fav.href = "mascote.png"; }
-      };
-      img.src = "mascote.png";
-    })();
-  </script>
   <style>
     :root {
       --bg-dark: #07080f;
@@ -121,19 +110,6 @@
       0% { opacity: 0; transform: translateY(28px) scale(0.86); filter: blur(6px); }
       70% { opacity: 1; transform: translateY(-3px) scale(1.02); filter: blur(0); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .custom-logo-img {
-      width: 100%;
-      max-width: 330px;
-      height: auto;
-      display: none;
-      filter: drop-shadow(0 0 18px rgba(50, 232, 83, 0.35)) drop-shadow(0 0 24px rgba(217, 70, 239, 0.4));
-      animation: imgPulse 2.4s ease-in-out infinite;
-    }
-    @keyframes imgPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
     }
 
     .logo-stage {
@@ -276,12 +252,6 @@
       transition: transform 0.18s ease;
     }
     .mascot-peek:hover { transform: translateY(-4px) scale(1.08) rotate(-4deg); }
-    .mascot-peek img, .mascot-mini img, .explosion-mascot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: none;
-    }
     @keyframes mascotBob {
       0%, 100% { transform: translateY(0) rotate(-2deg); }
       50% { transform: translateY(-4px) rotate(3deg); }
@@ -807,7 +777,6 @@
       </div>
 
       <div class="hero-logo" aria-label="BUG BANG">
-        <img src="logo.png" alt="BUG BANG" class="custom-logo-img" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
         <div class="logo-stage">
           <div class="bug-pixels" aria-hidden="true"></div>
           <svg class="bang-burst-svg" viewBox="0 0 240 150" fill="none" aria-hidden="true">
@@ -872,7 +841,6 @@
       <div class="mascot-peek-wrap">
         <div class="mascot-tip" id="mascotTip">Pavio aceso! Bora bugar a roda 💣</div>
         <div class="mascot-peek" onclick="pokeMascot()" title="Mascote Bug Bang">
-          <img src="mascote.png" alt="Mascote Bug Bang" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
           <svg viewBox="0 0 104 110" width="100%" height="100%">
             <use href="#bugBangMascotArt"></use>
           </svg>
@@ -912,7 +880,6 @@
       </div>
 
       <div class="hero-logo in-arena" aria-label="BUG BANG">
-        <img src="logo.png" alt="BUG BANG" class="custom-logo-img" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
         <div class="logo-stage">
           <div class="bug-pixels" aria-hidden="true"></div>
           <svg class="bang-burst-svg" viewBox="0 0 240 150" fill="none" aria-hidden="true">
@@ -927,7 +894,6 @@
 
       <div class="bang-bar" id="bangBar">
         <div class="mascot-mini" onclick="triggerBang()" title="Mascote Bomba — Clique para explodir no Bang!">
-          <img src="mascote.png" alt="Mascote" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
           <svg viewBox="0 0 104 110" width="100%" height="100%">
             <use href="#bugBangMascotArt"></use>
           </svg>
@@ -1001,7 +967,6 @@
       <div id="shardContainer"></div>
       <div class="boom-word">BANG!</div>
       <div class="explosion-mascot">
-        <img src="mascote.png" alt="Bomba Bug Bang" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
         <svg viewBox="0 0 104 110" width="100%" height="100%">
           <use href="#bugBangMascotArt"></use>
         </svg>
@@ -1027,15 +992,38 @@
     </div>
   </div>
 
-  <script type="module">
-    let createClientFn = null;
-    try {
-      const mod = await import("https://esm.sh/@supabase/supabase-js@2");
-      createClientFn = mod.createClient;
-    } catch (err) {
-      console.warn("Supabase SDK não carregou:", err);
-    }
+  <script>
+    window.__bugBangPending = { tab: null, mode: null, roomFromQuery: null };
+    window.switchTab = function(t) {
+      const online = t === "online";
+      document.getElementById("tabMesa")?.classList.toggle("on", !online);
+      document.getElementById("tabOnline")?.classList.toggle("on", online);
+      document.getElementById("panelMesa")?.classList.toggle("hidden", online);
+      document.getElementById("panelOnline")?.classList.toggle("hidden", !online);
+      const startBtn = document.getElementById("startBtn");
+      if (startBtn) startBtn.textContent = online ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
+      window.__bugBangPending.tab = t;
+      window.setMode(online ? "online" : "mesa");
+    };
+    window.setMode = function(m) {
+      ["mesa", "rua", "online"].forEach(k => {
+        document.getElementById("m-" + k)?.classList.toggle("on", k === m);
+      });
+      window.__bugBangPending.mode = m;
+    };
+    (function() {
+      const sala = new URLSearchParams(location.search).get("sala");
+      if (sala) {
+        const code = sala.toUpperCase().slice(0, 4);
+        window.__bugBangPending.roomFromQuery = code;
+        const inp = document.getElementById("roomCode");
+        if (inp) inp.value = code;
+        window.switchTab("online");
+      }
+    })();
+  </script>
 
+  <script type="module">
     const SUPABASE_URL = "https://qbgheyeluenosbtoqwmj.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jZU6NLRyjj3H4ZhvU3zFsw_zHlt6rwY";
 
@@ -1314,8 +1302,9 @@
     }
 
     const clientId = crypto.randomUUID().slice(0, 8);
+    let createClientFn = null;
     let supabase = null, channel = null, isOnline = false, myOnlineName = "";
-    let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
+    let players = [], mode = window.__bugBangPending.mode || "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
     let currentBugText = "", turnQueue = [];
     let inGameBg = false, isRollingSlot = false;
     let phase = "boot";
@@ -1714,20 +1703,28 @@
       });
     };
 
-    const params = new URLSearchParams(location.search);
-    if (params.get("sala")) { roomCode.value = params.get("sala").toUpperCase().slice(0, 4); switchTab("online"); }
     function hasSupabaseConfig() { return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10; }
 
+    const baseSwitchTab = window.switchTab;
+    const baseSetMode = window.setMode;
+
     window.switchTab = (t) => {
-      const online = t === "online";
-      tabMesa.classList.toggle("on", !online);
-      tabOnline.classList.toggle("on", online);
-      panelMesa.classList.toggle("hidden", online);
-      panelOnline.classList.toggle("hidden", !online);
-      isOnline = online;
-      setMode(online ? "online" : (mode === "online" ? "mesa" : mode));
-      startBtn.textContent = online ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
+      baseSwitchTab(t);
+      isOnline = t === "online";
+      mode = isOnline ? "online" : (mode === "online" ? "mesa" : mode);
+      baseSetMode(mode);
     };
+    window.setMode = (m) => {
+      mode = m;
+      baseSetMode(m);
+    };
+    window.setPun = (p) => { pun = p; ["off", "leve", "pesada"].forEach(k => document.getElementById("p-" + k).classList.toggle("on", k === p)); };
+
+    if (window.__bugBangPending.tab === "online") {
+      isOnline = true;
+      mode = "online";
+    }
+
     window.addPlayer = () => {
       const v = nameInp.value.trim(); if (!v) return;
       players.push({ id: crypto.randomUUID().slice(0, 8), name: v, hp: 5, bug: "" });
@@ -1735,19 +1732,21 @@
     };
     function renderChips() { chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button type="button" onclick="removeLocal(${i})">×</button></span>`).join(""); }
     window.removeLocal = (i) => { players.splice(i, 1); renderChips(); };
-    window.setMode = (m) => { mode = m; ["mesa", "rua", "online"].forEach(k => document.getElementById("m-" + k).classList.toggle("on", k === m)); };
-    window.setPun = (p) => { pun = p; ["off", "leve", "pesada"].forEach(k => document.getElementById("p-" + k).classList.toggle("on", k === p)); };
+
+    async function loadSupabaseClient() {
+      if (createClientFn) return createClientFn;
+      const mod = await import("https://esm.sh/@supabase/supabase-js@2");
+      createClientFn = mod.createClient;
+      return createClientFn;
+    }
 
     window.connectOnline = async (create) => {
       if (!hasSupabaseConfig()) { onlineStatus.textContent = "Configure SUPABASE_URL e SUPABASE_ANON_KEY no código."; return; }
-      if (!createClientFn) {
-        try {
-          const mod = await import("https://esm.sh/@supabase/supabase-js@2");
-          createClientFn = mod.createClient;
-        } catch (err) {
-          onlineStatus.textContent = `Falha ao carregar Supabase na rede: ${err?.message || err}`;
-          return;
-        }
+      try {
+        await loadSupabaseClient();
+      } catch (err) {
+        onlineStatus.textContent = `Falha ao carregar Supabase na rede: ${err?.message || err}`;
+        return;
       }
       myOnlineName = onlineName.value.trim() || "Jogador";
       const code = (roomCode.value.trim() || Math.random().toString(36).slice(2, 6)).toUpperCase();
