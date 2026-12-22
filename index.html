@@ -33,7 +33,7 @@
       height: 100dvh;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.6;
+      opacity: 0.78;
     }
     #cam {
       position: fixed;
@@ -57,6 +57,10 @@
       gap: 12px;
       position: relative;
       z-index: 2;
+      transition: transform 0.06s linear;
+    }
+    .app.glitch-shake {
+      transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
     }
     .hidden { display: none !important; }
 
@@ -166,12 +170,12 @@
   <video id="cam" autoplay playsinline muted></video>
   <canvas id="recCanvas" class="hidden"></canvas>
 
-  <div class="app">
+  <div class="app" id="appRoot">
     <div id="setup">
       <div class="top">
         <div class="brand">Bug <span>Humano</span></div>
         <div class="row">
-          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎵 Groove</button>
+          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎵 Turbo</button>
           <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
         </div>
       </div>
@@ -275,7 +279,7 @@
       { t: "Finja que está segurando um microfone invisível.", m: ["mesa"] },
       { t: "Fale bem baixo, como se estivesse num elevador com o chefe.", m: ["mesa", "rua"] },
       { t: "Dê um 'joinha' sério no final de toda frase que disser.", m: ["mesa", "rua"] },
-      { t: "Defenda que o cachorro/gato da sua vida é o verdadeiro CEO.", m: ["mesa", "rua"] },
+      { t: "Defenda que o pet ou planta da sua casa é o verdadeiro CEO.", m: ["mesa", "rua"] },
       { t: "Faça pausa de suspense e solte 'respeito, mas discordo'.", m: ["mesa", "rua"] },
       { t: "Fale como narrador de corrida de cavalos na reta final.", m: ["mesa", "rua"] },
       { t: "Finja que recebeu uma notificação urgente do além.", m: ["mesa", "rua"] },
@@ -290,9 +294,9 @@
       { t: "Finja que está lendo um teleprompter que pulou linhas.", m: ["mesa", "rua"] },
       { t: "Solte um 'eita, erro 404' quando esquecer o que ia dizer.", m: ["mesa", "rua"] },
       { t: "Imite a reação de quem abriu a geladeira e esqueceu o porquê.", m: ["mesa", "rua"] },
-      { t: "Diga 'calma, calabreso' ou 'calma, sistema' em tom solene.", m: ["mesa", "rua"] },
+      { t: "Diga 'calma, sistema' em tom solene antes de opinar.", m: ["mesa", "rua"] },
       { t: "Fale como crítico gastronômico avaliando um copo d'água.", m: ["mesa"] },
-      { t: "Faça cara de quem acabou de ouvir o maior f furo do ano.", m: ["mesa", "rua"] },
+      { t: "Faça cara de quem acabou de ouvir o maior furo do ano.", m: ["mesa", "rua"] },
       { t: "Termine sua fala com 'e é por isso que eu não durmo'.", m: ["mesa", "rua"] },
       { t: "Finja que o seu próprio nome é um palavrão censurado.", m: ["mesa", "rua"] }
     ];
@@ -309,29 +313,122 @@
       { t: "Qual compra por impulso você tenta fingir que não existe?", m: ["mesa", "rua"] },
       { t: "Você já fingiu estar ao telefone pra fugir de alguém? Como foi?", m: ["mesa", "rua"] },
       { t: "Qual hábito seu assustaria quem te conhece há 10 minutos?", m: ["mesa", "rua"] },
-      { t: "Qual foi a desculpa mais cara de pau pra faltar num rolê?", m: ["mesa", "rua"] }
+      { t: "Qual foi a desculpa mais cara de pau pra faltar num rolê?", m: ["mesa", "rua"] },
+      { t: "Qual foi a última pessoa que você stalkeou de verdade?", m: ["mesa", "rua"] },
+      { t: "Se tivesse que ler a última notificação do seu celular em voz alta, o que ia sair?", m: ["mesa", "rua"] },
+      { t: "Qual foi o 'oi sumido' mais sem vergonha que você já mandou?", m: ["mesa", "rua"] },
+      { t: "Quem desta mesa você levaria pra um perrengue e quem deixaria pra trás?", m: ["mesa", "rua"] },
+      { t: "Qual é a sua opinião impopular sobre relacionamentos?", m: ["mesa", "rua"] },
+      { t: "Você já deu like sem querer num perfil antigo? Qual?", m: ["mesa", "rua"] },
+      { t: "Qual foi o pior presente que você já fingiu amar?", m: ["mesa", "rua"] },
+      { t: "Qual conversa arquivada você não abriria na frente da mesa?", m: ["mesa", "rua"] },
+      { t: "Qual foi a coisa mais infantil que você fez no último ano?", m: ["mesa", "rua"] },
+      { t: "Se você pudesse apagar um áudio que já mandou, qual seria?", m: ["mesa", "rua"] },
+      { t: "Quem aqui tem o pior gosto pra escolher contatinho?", m: ["mesa", "rua"] },
+      { t: "Qual foi o maior mal-entendido em que você já se meteu?", m: ["mesa", "rua"] },
+      { t: "Você já mentiu que estava ocupado só pra ficar em casa de boa?", m: ["mesa", "rua"] },
+      { t: "Qual é o segredo mais bobo que você esconde dos seus pais?", m: ["mesa", "rua"] },
+      { t: "Qual foi a pior ressaca moral que você já teve?", m: ["mesa", "rua"] },
+      { t: "Se alguém da roda fosse seu advogado, você estaria preso ou livre?", m: ["mesa", "rua"] }
     ];
 
     const TALKS = [
       "Todo mundo responde: qual opinião impopular você defenderia num bar?",
       "Todo mundo responde: qual foi a pior desculpa pra furar um rolê?",
-      "Todo mundo responde: quem aqui sobreviveria menos num apocalipse?"
+      "Todo mundo responde: quem aqui sobreviveria menos num apocalipse?",
+      "Qual comida superestimada você não tem medo de criticar?",
+      "Qual trend da internet você já achou genial e hoje tem vergonha?",
+      "Se o grupo abrisse uma empresa, o que seria e quem ia falir primeiro?",
+      "Qual música toca na sua cabeça quando dá tudo errado?",
+      "Qual foi a viagem ou rolê mais caótico da sua vida?",
+      "Qual regra de etiqueta você acha totalmente desnecessária?",
+      "Qual filme ou série todo mundo ama, mas você dormiu no meio?",
+      "Qual mania de motorista ou passageiro te tira do sério?",
+      "Qual seria o nome do reality show da nossa turma?",
+      "Qual hábito de adulto você ainda não aprendeu direito?",
+      "Qual foi o maior perrengue de chuva, transporte ou bateria fraca?",
+      "Se pudesse voltar no tempo 1 hora, o que mudaria hoje?",
+      "Qual é o pior conselho que já te deram com toda certeza do mundo?",
+      "Qual personagem de desenho combina com cada pessoa aqui?",
+      "Qual foi a coisa mais aleatória que te fez rir alto essa semana?",
+      "Qual lugar você nunca mais voltaria nem de graça?",
+      "Qual é a melhor combinação estranha de comida que funciona?",
+      "Quem da mesa seria o primeiro a cair num golpe óbvio?",
+      "Qual é a sua teoria da conspiração favorita (mesmo que zoeira)?",
+      "Qual foi a pior dica de vida que você já seguiu?",
+      "Se virássemos NPCs de jogo, qual seria a fala repetitiva de cada um?"
     ];
+
     const PUNS = {
       off: ["Perdeu 1 vida."],
-      leve: ["Fale com sotaque por 2 min.", "Elogie quem te dedurou sem rir."],
-      pesada: ["Mostre a última foto da galeria.", "Deixe a mesa escolher 1 emoji pro seu Story."]
+      leve: [
+        "Fale com sotaque por 2 min.",
+        "Elogie quem te dedurou sem rir.",
+        "Faça 5 polichinelos (ou acene pros lados) como miss.",
+        "Fale sussurrando até a próxima rodada.",
+        "Imite o som de notificação do celular toda vez que alguém falar.",
+        "Dê um aperto de mão solene em todo mundo da mesa.",
+        "Finja que está num comercial de sabão em pó por 20s.",
+        "Fale em rimas na próxima resposta.",
+        "Agradeça ao público antes de beber água ou falar.",
+        "Fique 15s fazendo pose de capa de álbum.",
+        "Responda a próxima pergunta como um robô com bateria fraca.",
+        "Peça 'licença, realeza' antes de mudar de assunto.",
+        "Conte uma piada ruim com cara de quem acha genial.",
+        "Faça cara de choque por 5s toda vez que disserem seu nome.",
+        "Descreva o clima atual como previsão do tempo dramática.",
+        "Fale com voz de locutor de rádio AM na próxima vez.",
+        "Aponte para o teto e diga 'olha o drone' (sem rir).",
+        "Troque o 'oi' por 'salve, terráqueos' até a próxima rodada."
+      ],
+      pesada: [
+        "Mostre a última foto da galeria.",
+        "Deixe a mesa escolher 1 emoji pro seu Story.",
+        "Leia a última mensagem que você mandou (sem mostrar o nome).",
+        "Mostre o tempo de tela de hoje.",
+        "Mande um 'oi sumido' ou emoji pra alguém que você não fala há meses.",
+        "Deixe a pessoa à sua esquerda escolher o próximo filtro/música.",
+        "Mostre a aba aberta mais aleatória do seu navegador.",
+        "Grave um áudio de 3s rindo sozinho e mande no grupo da resenha.",
+        "Deixe a mesa escolher uma foto sua pra mandar numa conversa (com bom senso).",
+        "Confesse a última compra por impulso no cartão/Pix.",
+        "Mostre a última busca do YouTube ou TikTok.",
+        "Deixe alguém da roda ditar uma legenda para o seu status.",
+        "Fale o nome do último crush que você pesquisou.",
+        "Mostre a playlist ou música mais tocada da semana.",
+        "Aceite uma pergunta extra sem direito de pular.",
+        "Mostre o número de mensagens não lidas do seu WhatsApp.",
+        "Deixe a mesa escolher um apelido temporário pro seu nome na tela.",
+        "Pague um gole (se beber) ou responda a indiscrição anterior."
+      ]
     };
 
     const clientId = crypto.randomUUID().slice(0, 8);
     let supabase = null, channel = null, isOnline = false, myOnlineName = "";
     let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
 
-    // Fundo de bug de computador: scanlines, fatias de glitch e hex caindo
+    // Baralho sem repetição por categoria
+    const decks = new Map();
+    function drawFromDeck(key, list) {
+      if (!list.length) return null;
+      let bag = decks.get(key);
+      if (!bag || bag.length === 0) {
+        bag = list.map((_, idx) => idx);
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [bag[i], bag[j]] = [bag[j], bag[i]];
+        }
+        decks.set(key, bag);
+      }
+      return bag.pop();
+    }
+
+    // Fundo super bugado: RGB split + scanlines + blocos saltando + tremor
     const bgCanvas = document.getElementById("bgGlitch");
     const bgCtx = bgCanvas.getContext("2d");
-    const hexTokens = ["0xBUG", "ERR_404", "SEGFAULT", "NAN", "NULL", "0101", "LOOP", "SYNC"];
-    let slices = [], drops = [], flashUntil = 0;
+    const appRoot = document.getElementById("appRoot");
+    const hexTokens = ["0xERR", "SEGFAULT", "NAN", "NULL", "PANIC!", "GLITCH", "CORRUPT", "OVERFLOW", "404"];
+    let slices = [], blocks = [], drops = [], burstUntil = 0, shakeTimer = 0;
 
     function resizeBg() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -339,42 +436,55 @@
       bgCanvas.height = innerHeight * dpr;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!slices.length) {
-        slices = Array.from({ length: 12 }, () => ({
+        slices = Array.from({ length: 20 }, () => ({
           y: Math.random() * innerHeight,
-          h: 2 + Math.random() * 7,
-          shift: (Math.random() - 0.5) * 28,
-          speed: 18 + Math.random() * 35,
-          teal: Math.random() > 0.5
+          h: 2 + Math.random() * 14,
+          shift: (Math.random() - 0.5) * 64,
+          speed: 35 + Math.random() * 90,
+          teal: Math.random() > 0.45
         }));
-        drops = Array.from({ length: 14 }, () => ({
+        blocks = Array.from({ length: 14 }, () => ({
           x: Math.random() * innerWidth,
           y: Math.random() * innerHeight,
-          vy: 26 + Math.random() * 42,
+          w: 24 + Math.random() * 95,
+          h: 6 + Math.random() * 24,
+          life: Math.random() * 1.2
+        }));
+        drops = Array.from({ length: 22 }, () => ({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          vy: 48 + Math.random() * 95,
           label: hexTokens[Math.floor(Math.random() * hexTokens.length)],
-          alpha: 0.14 + Math.random() * 0.22
+          alpha: 0.16 + Math.random() * 0.34
         }));
       }
     }
     resizeBg();
     addEventListener("resize", resizeBg);
+
+    function triggerGlitchBurst(ms = 320) {
+      burstUntil = Math.max(burstUntil, performance.now() + ms);
+      shakeTimer = 6;
+    }
+
     let lastBg = performance.now();
     function loopBg(now) {
       const dt = Math.min((now - lastBg) / 1000, 0.05);
       lastBg = now;
       bgCtx.clearRect(0, 0, innerWidth, innerHeight);
 
-      // Scanlines suaves de monitor
-      bgCtx.fillStyle = "rgba(164, 243, 224, 0.035)";
-      for (let y = 0; y < innerHeight; y += 6) {
+      // Scanlines
+      bgCtx.fillStyle = "rgba(164, 243, 224, 0.055)";
+      for (let y = 0; y < innerHeight; y += 4) {
         bgCtx.fillRect(0, y, innerWidth, 1);
       }
 
-      // Códigos/hex caindo
-      bgCtx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      // Chuva de tokens de erro
+      bgCtx.font = "800 12px ui-monospace, SFMono-Regular, Menlo, monospace";
       for (const d of drops) {
         d.y += d.vy * dt;
-        if (d.y > innerHeight + 24) {
-          d.y = -20;
+        if (d.y > innerHeight + 28) {
+          d.y = -24;
           d.x = Math.random() * innerWidth;
           d.label = hexTokens[Math.floor(Math.random() * hexTokens.length)];
         }
@@ -382,26 +492,54 @@
         bgCtx.fillText(d.label, d.x, d.y);
       }
 
-      // Fatias de glitch horizontal
-      if (Math.random() < 0.018) flashUntil = now + 140;
+      if (Math.random() < 0.045) triggerGlitchBurst(180);
+      const burst = now < burstUntil;
+
+      // RGB split em faixas horizontais
       for (const s of slices) {
-        s.y += s.speed * dt;
-        if (s.y > innerHeight + 20) s.y = -12;
-        const active = now < flashUntil;
-        const dx = active ? s.shift * 1.8 : s.shift * 0.35;
-        bgCtx.fillStyle = s.teal
-          ? `rgba(56, 189, 248, ${active ? 0.24 : 0.08})`
-          : `rgba(52, 211, 153, ${active ? 0.22 : 0.07})`;
-        bgCtx.fillRect(Math.max(0, dx), s.y, innerWidth, s.h);
+        s.y += s.speed * dt * (burst ? 2.4 : 1);
+        if (s.y > innerHeight + 24) s.y = -18;
+        const offset = burst ? s.shift * (0.7 + Math.random() * 1.4) : s.shift * 0.45;
+        bgCtx.fillStyle = `rgba(16, 185, 129, ${burst ? 0.34 : 0.12})`;
+        bgCtx.fillRect(offset - 6, s.y, innerWidth, s.h);
+        bgCtx.fillStyle = `rgba(14, 165, 233, ${burst ? 0.34 : 0.12})`;
+        bgCtx.fillRect(-offset + 6, s.y + 2, innerWidth, s.h * 0.75);
       }
+
+      // Blocos de pixel corrompidos
+      for (const b of blocks) {
+        b.life -= dt * (burst ? 4.5 : 1.5);
+        if (b.life <= 0) {
+          b.x = Math.random() * innerWidth;
+          b.y = Math.random() * innerHeight;
+          b.w = 24 + Math.random() * 110;
+          b.h = 6 + Math.random() * 28;
+          b.life = 0.25 + Math.random() * 1.1;
+        }
+        if (burst || Math.random() < 0.35) {
+          bgCtx.fillStyle = Math.random() > 0.5 ? "rgba(52, 211, 153, 0.24)" : "rgba(56, 189, 248, 0.24)";
+          bgCtx.fillRect(b.x, b.y, b.w, b.h);
+        }
+      }
+
+      // Tremor curto da UI em rajadas
+      if (shakeTimer > 0) {
+        shakeTimer--;
+        appRoot.style.setProperty("--gx", `${(Math.random() - 0.5) * 8}px`);
+        appRoot.style.setProperty("--gy", `${(Math.random() - 0.5) * 5}px`);
+        appRoot.classList.add("glitch-shake");
+      } else {
+        appRoot.classList.remove("glitch-shake");
+      }
+
       requestAnimationFrame(loopBg);
     }
     requestAnimationFrame(loopBg);
 
-    // Groove lo-fi / synth-funk curtinho (baixo + acorde + pulso leve)
+    // Música mais animada (~132 BPM): baixo em oitava + synth-pop + pulso
     let audioCtx = null, musicTimer = null, musicOn = false, step = 0;
-    const bassLine = [130.81, 0, 155.56, 130.81, 174.61, 0, 196.0, 155.56];
-    const leadLine = [523.25, 0, 659.25, 587.33, 0, 523.25, 493.88, 587.33];
+    const bassOct = [130.81, 261.63, 155.56, 311.13, 174.61, 349.23, 196.0, 392.0];
+    const leadPop = [523.25, 659.25, 783.99, 659.25, 698.46, 880.0, 783.99, 659.25];
     function playTone(freq, type, dur, vol, delay = 0) {
       if (!freq || !audioCtx) return;
       const t = audioCtx.currentTime + delay;
@@ -410,7 +548,7 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, t);
       gain.gain.setValueAtTime(0.0008, t);
-      gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -424,21 +562,21 @@
         if (audioCtx.state === "suspended") audioCtx.resume();
         const tick = () => {
           if (!musicOn) return;
-          const i = step % bassLine.length;
-          playTone(bassLine[i], "sine", 0.28, 0.055);
-          playTone(leadLine[i], "triangle", 0.16, 0.022, 0.04);
-          if (i % 2 === 0) playTone(980, "sine", 0.03, 0.012); // clique suave de hi-hat
+          const i = step % bassOct.length;
+          playTone(bassOct[i], "sawtooth", 0.14, 0.028);
+          playTone(leadPop[i], "triangle", 0.13, 0.032, 0.02);
+          playTone(1400, "square", 0.025, 0.008, 0.11); // hi-hat offbeat
           step++;
         };
         tick();
-        musicTimer = setInterval(tick, 310);
+        musicTimer = setInterval(tick, 227);
       } else {
         clearInterval(musicTimer);
       }
       [musicSetupBtn, musicPlayBtn].forEach(btn => {
         if (!btn) return;
         btn.classList.toggle("on", musicOn);
-        btn.textContent = btn.id === "musicSetupBtn" ? (musicOn ? "🎵 On" : "🎵 Groove") : (musicOn ? "🎵" : "🔇");
+        btn.textContent = btn.id === "musicSetupBtn" ? (musicOn ? "🎵 On" : "🎵 Turbo") : (musicOn ? "🎵" : "🔇");
       });
     };
 
@@ -522,6 +660,7 @@
     };
 
     function applyRemoteRound(payload) {
+      triggerGlitchBurst(240);
       round = payload.round;
       owner = payload.owner;
       mode = payload.mode;
@@ -565,6 +704,7 @@
     window.startGame = async () => {
       if (players.length < 2) return alert("Adicione pelo menos 2 pessoas (ou entre na mesma sala).");
       players.forEach(p => { p.hp = 5; p.bugs = 0; });
+      decks.clear();
       round = 0;
       setup.classList.add("hidden");
       play.classList.remove("hidden");
@@ -583,9 +723,9 @@
 
       const payload = {
         round, owner, targetIndex, mode, pun, kind,
-        bugIndex: Math.floor(Math.random() * bugPool.length),
-        askIndex: Math.floor(Math.random() * askPool.length),
-        talkIndex: Math.floor(Math.random() * TALKS.length)
+        bugIndex: drawFromDeck(`bug-${mode}`, bugPool) ?? 0,
+        askIndex: drawFromDeck(`ask-${mode}`, askPool) ?? 0,
+        talkIndex: drawFromDeck("talk", TALKS) ?? 0
       };
       applyRemoteRound(payload);
       if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
@@ -615,9 +755,11 @@
       ).join("");
     }
     window.bugged = async (i) => {
+      triggerGlitchBurst(380);
       players[i].hp = Math.max(0, players[i].hp - 1);
       const list = PUNS[pun];
-      alert(`${players[i].name} perdeu 1 vida.\n${list[Math.floor(Math.random()*list.length)]}`);
+      const punIdx = drawFromDeck(`pun-${pun}`, list) ?? 0;
+      alert(`${players[i].name} perdeu 1 vida.\n${list[punIdx]}`);
       renderScores();
       if (isOnline && channel) {
         await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone } });
