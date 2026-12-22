@@ -8,7 +8,7 @@
     :root {
       --bg-top: #0c3547;
       --bg-bot: #06151d;
-      --panel: rgba(6, 21, 29, 0.72);
+      --panel: rgba(6, 21, 29, 0.74);
       --line: rgba(164, 243, 224, 0.22);
       --card: #f2fcf9;
       --ink: #0a222b;
@@ -26,14 +26,14 @@
       justify-content: center;
       overflow-x: hidden;
     }
-    #bgBugs {
+    #bgGlitch {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.55;
+      opacity: 0.6;
     }
     #cam {
       position: fixed;
@@ -162,7 +162,7 @@
   </style>
 </head>
 <body>
-  <canvas id="bgBugs"></canvas>
+  <canvas id="bgGlitch"></canvas>
   <video id="cam" autoplay playsinline muted></video>
   <canvas id="recCanvas" class="hidden"></canvas>
 
@@ -171,7 +171,7 @@
       <div class="top">
         <div class="brand">Bug <span>Humano</span></div>
         <div class="row">
-          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎵 Som</button>
+          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎵 Groove</button>
           <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
         </div>
       </div>
@@ -255,77 +255,61 @@
     const SUPABASE_ANON_KEY = "COLE_AQUI_SUA_ANON_KEY";
 
     const BUGS = [
-      { t: "Não pode falar 'não', 'tipo' ou 'mano'.", m: ["mesa", "rua"] },
-      { t: "Olhe pro teto por 1s antes de responder.", m: ["mesa", "rua"] },
-      { t: "Se alguém rir, diga 'sem graça' sério.", m: ["mesa", "rua"] },
-      { t: "Chame todo mundo por apelidos inventados.", m: ["mesa", "rua"] },
-      { t: "Encoste num copo ou na mesa antes de falar.", m: ["mesa"] },
-      { t: "Termine frases com 'né?' sem sorrir.", m: ["mesa", "rua"] },
-      { t: "Responda qualquer pergunta começando com 'Depende...'.", m: ["mesa", "rua"] },
-      { t: "Só pode responder usando no máximo 4 palavras.", m: ["mesa", "rua"] },
-      { t: "Faça cara de espanto toda vez que alguém falar seu nome.", m: ["mesa", "rua"] },
-      { t: "Bata uma palma antes de dar qualquer opinião.", m: ["mesa"] },
-      { t: "Fale como narrador de futebol na próxima frase.", m: ["mesa", "rua"] },
-      { t: "Não pode apontar com o dedo; use o queixo.", m: ["mesa", "rua"] },
-      { t: "Fale sussurrando como se fosse fofoca.", m: ["mesa", "rua"] },
-      { t: "Repita a última palavra de quem falou antes de você.", m: ["mesa", "rua"] },
-      { t: "Mantenha os dois braços cruzados até a próxima rodada.", m: ["mesa"] },
-      { t: "Concorde exageradamente com a primeira ideia da mesa.", m: ["mesa", "rua"] },
-      { t: "Peça licença antes de começar a falar.", m: ["mesa", "rua"] },
-      { t: "Sorria sem mostrar os dentes quando discordar.", m: ["mesa", "rua"] },
-      { t: "Troque 'sim' por 'afirmativo' e 'não' por 'negativo'.", m: ["mesa", "rua"] },
-      { t: "Ajeite um óculos imaginário antes de responder.", m: ["mesa", "rua"] },
-      { t: "Sopre o ar antes de terminar qualquer frase.", m: ["mesa", "rua"] },
-      { t: "Fale em câmera lenta quando alguém te interromper.", m: ["mesa", "rua"] },
-      { t: "Só pode fazer perguntas em vez de afirmações.", m: ["mesa", "rua"] },
-      { t: "Levante a sobrancelha direita toda vez que concordar.", m: ["mesa", "rua"] },
-      { t: "Aponte com o cotovelo para quem você citar.", m: ["mesa"] },
-      { t: "Diga 'pausa dramática' em voz alta antes de responder.", m: ["mesa", "rua"] },
-      { t: "Não pode usar o nome próprio de ninguém; use 'chefe' ou 'parça'.", m: ["mesa", "rua"] },
-      { t: "Finja que está digitando no ar enquanto ouve.", m: ["mesa"] },
-      { t: "Responda sempre com um bocejo disfarçado.", m: ["mesa", "rua"] },
-      { t: "Repita a pergunta antes de dar a resposta.", m: ["mesa", "rua"] },
-      { t: "Fale com tom de anúncio de rádio antigo.", m: ["mesa", "rua"] },
-      { t: "Coloque a mão no peito como ofendido ao discordar.", m: ["mesa"] },
-      { t: "Use 'literalmente' em toda frase que disser.", m: ["mesa", "rua"] },
-      { t: "Fique imóvel por 2 segundos após rir.", m: ["mesa", "rua"] },
-      { t: "Responda olhando apenas para o nariz da pessoa.", m: ["mesa", "rua"] },
-      { t: "Fale como se estivesse apresentando um prêmio.", m: ["mesa", "rua"] },
-      { t: "Não pode dizer 'eu acho'; use 'meus dados indicam'.", m: ["mesa", "rua"] },
-      { t: "Bata de leve duas vezes na mesa antes de sair do assunto.", m: ["mesa"] },
-      { t: "Fale num ritmo robótico na primeira frase da vez.", m: ["mesa", "rua"] },
-      { t: "Agradeça quem te fizer uma pergunta antes de responder.", m: ["mesa", "rua"] },
-      { t: "Não pode balançar a cabeça de 'sim' nem de 'não'.", m: ["mesa", "rua"] },
-      { t: "Comente 'isso vai dar pano pra manga' após qualquer fofoca.", m: ["mesa", "rua"] },
-      { t: "Finja que está ouvindo um ponto eletrônico no ouvido.", m: ["mesa"] },
-      { t: "Fale com voz bem grave na primeira palavra.", m: ["mesa", "rua"] },
-      { t: "Use 'basicamente' em todas as explicações.", m: ["mesa", "rua"] },
-      { t: "Faça cara de dúvida mesmo quando entender tudo.", m: ["mesa", "rua"] },
-      { t: "Encerre sua fala dizendo 'câmbio, desligo'.", m: ["mesa", "rua"] },
-      { t: "Não pode rir com som; só riso silencioso.", m: ["mesa", "rua"] },
-      { t: "Cruze os tornozelos ou tire o pé do chão se puder.", m: ["mesa"] },
-      { t: "Fale como comentarista de luta antes de opinar.", m: ["mesa", "rua"] }
+      { t: "Fale como dublador de trailer épico: 'Em um mundo onde...'", m: ["mesa", "rua"] },
+      { t: "Elogie alguém da mesa como se fosse a obra-prima do Louvre.", m: ["mesa", "rua"] },
+      { t: "Finja que acabou de lembrar a senha do Wi-Fi de 2014.", m: ["mesa", "rua"] },
+      { t: "Responda tudo com a empolgação de quem ganhou na loteria.", m: ["mesa", "rua"] },
+      { t: "Brinde com o ar (ou copo) antes de falar qualquer coisa.", m: ["mesa"] },
+      { t: "Fale em câmera lenta quando alguém disser 'oi' ou seu nome.", m: ["mesa", "rua"] },
+      { t: "Diga 'plot twist!' toda vez que mudarem de assunto.", m: ["mesa", "rua"] },
+      { t: "Tente explicar uma coxinha como se fosse um prato francês.", m: ["mesa", "rua"] },
+      { t: "Faça cara de detetive investigando uma migalha na mesa.", m: ["mesa"] },
+      { t: "Use sotaque carioca exagerado só na primeira palavra.", m: ["mesa", "rua"] },
+      { t: "Finja que está num comercial de shampoo no meio da frase.", m: ["mesa", "rua"] },
+      { t: "Peça desculpas ao universo antes de discordar de alguém.", m: ["mesa", "rua"] },
+      { t: "Comente 'isso tem cheiro de história ruim' após cada fala.", m: ["mesa", "rua"] },
+      { t: "Responda apontando para o nada como se tivesse um telão.", m: ["mesa", "rua"] },
+      { t: "Agradeça a torcida invisível depois de dar uma opinião.", m: ["mesa"] },
+      { t: "Fale como apresentador de novela mexicana em choque.", m: ["mesa", "rua"] },
+      { t: "Diga 'atualizando...' com voz de robô antes de responder.", m: ["mesa", "rua"] },
+      { t: "Finja que está segurando um microfone invisível.", m: ["mesa"] },
+      { t: "Fale bem baixo, como se estivesse num elevador com o chefe.", m: ["mesa", "rua"] },
+      { t: "Dê um 'joinha' sério no final de toda frase que disser.", m: ["mesa", "rua"] },
+      { t: "Defenda que o cachorro/gato da sua vida é o verdadeiro CEO.", m: ["mesa", "rua"] },
+      { t: "Faça pausa de suspense e solte 'respeito, mas discordo'.", m: ["mesa", "rua"] },
+      { t: "Fale como narrador de corrida de cavalos na reta final.", m: ["mesa", "rua"] },
+      { t: "Finja que recebeu uma notificação urgente do além.", m: ["mesa", "rua"] },
+      { t: "Chame a próxima pessoa que falar de 'lenda viva'.", m: ["mesa", "rua"] },
+      { t: "Tire um fiapo imaginário do ombro de quem está do lado.", m: ["mesa"] },
+      { t: "Fale como turista encantado com uma cadeira comum.", m: ["mesa", "rua"] },
+      { t: "Diga 'anotado no caderno negro' quando alguém vacilar.", m: ["mesa", "rua"] },
+      { t: "Responda tudo como se estivesse num podcast às 3h da manhã.", m: ["mesa", "rua"] },
+      { t: "Faça um suspense dramático antes de dizer 'sim' ou 'não'.", m: ["mesa", "rua"] },
+      { t: "Cumprimente o próximo a falar como se não o visse há 10 anos.", m: ["mesa", "rua"] },
+      { t: "Fale como coach de coisas bobas ('foco no gole!').", m: ["mesa", "rua"] },
+      { t: "Finja que está lendo um teleprompter que pulou linhas.", m: ["mesa", "rua"] },
+      { t: "Solte um 'eita, erro 404' quando esquecer o que ia dizer.", m: ["mesa", "rua"] },
+      { t: "Imite a reação de quem abriu a geladeira e esqueceu o porquê.", m: ["mesa", "rua"] },
+      { t: "Diga 'calma, calabreso' ou 'calma, sistema' em tom solene.", m: ["mesa", "rua"] },
+      { t: "Fale como crítico gastronômico avaliando um copo d'água.", m: ["mesa"] },
+      { t: "Faça cara de quem acabou de ouvir o maior f furo do ano.", m: ["mesa", "rua"] },
+      { t: "Termine sua fala com 'e é por isso que eu não durmo'.", m: ["mesa", "rua"] },
+      { t: "Finja que o seu próprio nome é um palavrão censurado.", m: ["mesa", "rua"] }
     ];
 
     const INDISCREET_ASKS = [
-      { t: "Qual foi a mensagem mais vergonhosa que você já mandou e se arrependeu na hora?", m: ["mesa", "rua"] },
-      { t: "Quem desta roda você bloqueou ou silenciou recentemente — ou teria coragem de silenciar?", m: ["mesa", "rua"] },
-      { t: "Qual foi o maior vacilo que você cometeu com um ex ou crush?", m: ["mesa", "rua"] },
-      { t: "Se alguém abrisse seu histórico de pesquisa agora, qual seria a coisa mais difícil de explicar?", m: ["mesa", "rua"] },
-      { t: "Qual mentira inocente você mantém até hoje com a família ou amigos?", m: ["mesa", "rua"] },
-      { t: "Qual foi a pior fofoca que você já contou sem querer pra pessoa errada?", m: ["mesa", "rua"] },
-      { t: "Quem aqui você escolheria para apagar a memória de um rolê específico?", m: ["mesa", "rua"] },
-      { t: "Qual é o aplicativo que você mais esconde quando alguém pega seu celular?", m: ["mesa", "rua"] },
-      { t: "Você já fingiu que não viu alguém na rua para não cumprimentar? Como foi?", m: ["mesa", "rua"] },
-      { t: "Qual foi o fora mais engraçado ou dolorido que você já levou?", m: ["mesa", "rua"] },
-      { t: "Qual segredo de alguém da mesa você guarda a sete chaves (sem entregar o nome)?", m: ["mesa", "rua"] },
-      { t: "Se tivesse que ler em voz alta a última conversa arquivada, qual seria o assunto?", m: ["mesa", "rua"] },
-      { t: "Qual foi a coisa mais cara ou inútil que você comprou por impulso?", m: ["mesa", "rua"] },
-      { t: "Quem aqui tem mais chance de vazar um segredo depois de dois copos?", m: ["mesa", "rua"] },
-      { t: "Qual foi a desculpa mais baixa que você já usou pra faltar ao trabalho, aula ou encontro?", m: ["mesa", "rua"] },
-      { t: "Você já stalkeou alguém por mais de 30 minutos seguidos? Quem era o foco?", m: ["mesa", "rua"] },
-      { t: "Qual hábito seu você acha que faria um parceiro terminar com você?", m: ["mesa", "rua"] },
-      { t: "Qual foi o maior mico que você pagou tentando impressionar alguém?", m: ["mesa", "rua"] }
+      { t: "Qual foi a mensagem mais vergonhosa que você já mandou e quis apagar na hora?", m: ["mesa", "rua"] },
+      { t: "Quem aqui você silenciaria sem dó se ninguém soubesse?", m: ["mesa", "rua"] },
+      { t: "Qual foi o maior mico tentando puxar papo com crush?", m: ["mesa", "rua"] },
+      { t: "Se o histórico do seu navegador virasse Story, qual seria o pior print?", m: ["mesa", "rua"] },
+      { t: "Qual mentira bobinha você sustenta até hoje com a família?", m: ["mesa", "rua"] },
+      { t: "Qual fofoca quase escapou na hora errada?", m: ["mesa", "rua"] },
+      { t: "Quem aqui tem mais cara de vazar um segredo depois de rir demais?", m: ["mesa", "rua"] },
+      { t: "Qual foi o fora mais criativo (ou engraçado) que você já levou?", m: ["mesa", "rua"] },
+      { t: "Qual compra por impulso você tenta fingir que não existe?", m: ["mesa", "rua"] },
+      { t: "Você já fingiu estar ao telefone pra fugir de alguém? Como foi?", m: ["mesa", "rua"] },
+      { t: "Qual hábito seu assustaria quem te conhece há 10 minutos?", m: ["mesa", "rua"] },
+      { t: "Qual foi a desculpa mais cara de pau pra faltar num rolê?", m: ["mesa", "rua"] }
     ];
 
     const TALKS = [
@@ -343,23 +327,31 @@
     let supabase = null, channel = null, isOnline = false, myOnlineName = "";
     let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
 
-    const bgCanvas = document.getElementById("bgBugs");
+    // Fundo de bug de computador: scanlines, fatias de glitch e hex caindo
+    const bgCanvas = document.getElementById("bgGlitch");
     const bgCtx = bgCanvas.getContext("2d");
-    let bugSprites = [];
+    const hexTokens = ["0xBUG", "ERR_404", "SEGFAULT", "NAN", "NULL", "0101", "LOOP", "SYNC"];
+    let slices = [], drops = [], flashUntil = 0;
+
     function resizeBg() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       bgCanvas.width = innerWidth * dpr;
       bgCanvas.height = innerHeight * dpr;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!bugSprites.length) {
-        bugSprites = Array.from({ length: 18 }, (_, i) => ({
+      if (!slices.length) {
+        slices = Array.from({ length: 12 }, () => ({
+          y: Math.random() * innerHeight,
+          h: 2 + Math.random() * 7,
+          shift: (Math.random() - 0.5) * 28,
+          speed: 18 + Math.random() * 35,
+          teal: Math.random() > 0.5
+        }));
+        drops = Array.from({ length: 14 }, () => ({
           x: Math.random() * innerWidth,
           y: Math.random() * innerHeight,
-          vy: 14 + Math.random() * 24,
-          vx: (Math.random() - 0.5) * 18,
-          phase: Math.random() * Math.PI * 2,
-          size: 13 + Math.random() * 10,
-          color: i % 2 === 0 ? "rgba(52, 211, 153, 0.35)" : "rgba(56, 189, 248, 0.32)"
+          vy: 26 + Math.random() * 42,
+          label: hexTokens[Math.floor(Math.random() * hexTokens.length)],
+          alpha: 0.14 + Math.random() * 0.22
         }));
       }
     }
@@ -370,67 +362,83 @@
       const dt = Math.min((now - lastBg) / 1000, 0.05);
       lastBg = now;
       bgCtx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const b of bugSprites) {
-        b.y -= b.vy * dt;
-        b.x += (b.vx + Math.sin(now * 0.003 + b.phase) * 14) * dt;
-        if (b.y < -30) { b.y = innerHeight + 30; b.x = Math.random() * innerWidth; }
-        if (b.x < -30) b.x = innerWidth + 30;
-        if (b.x > innerWidth + 30) b.x = -30;
 
-        bgCtx.save();
-        bgCtx.translate(b.x, b.y);
-        bgCtx.fillStyle = b.color;
-        bgCtx.strokeStyle = b.color;
-        bgCtx.lineWidth = 1.6;
-        bgCtx.beginPath();
-        bgCtx.ellipse(0, 0, b.size * 0.45, b.size * 0.62, 0, 0, Math.PI * 2);
-        bgCtx.fill();
-        for (const side of [-1, 1]) {
-          for (const ly of [-0.35, 0, 0.35]) {
-            bgCtx.beginPath();
-            bgCtx.moveTo(side * b.size * 0.4, b.size * ly);
-            bgCtx.lineTo(side * b.size * 0.85, b.size * (ly + 0.12));
-            bgCtx.stroke();
-          }
+      // Scanlines suaves de monitor
+      bgCtx.fillStyle = "rgba(164, 243, 224, 0.035)";
+      for (let y = 0; y < innerHeight; y += 6) {
+        bgCtx.fillRect(0, y, innerWidth, 1);
+      }
+
+      // Códigos/hex caindo
+      bgCtx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      for (const d of drops) {
+        d.y += d.vy * dt;
+        if (d.y > innerHeight + 24) {
+          d.y = -20;
+          d.x = Math.random() * innerWidth;
+          d.label = hexTokens[Math.floor(Math.random() * hexTokens.length)];
         }
-        bgCtx.restore();
+        bgCtx.fillStyle = `rgba(52, 211, 153, ${d.alpha})`;
+        bgCtx.fillText(d.label, d.x, d.y);
+      }
+
+      // Fatias de glitch horizontal
+      if (Math.random() < 0.018) flashUntil = now + 140;
+      for (const s of slices) {
+        s.y += s.speed * dt;
+        if (s.y > innerHeight + 20) s.y = -12;
+        const active = now < flashUntil;
+        const dx = active ? s.shift * 1.8 : s.shift * 0.35;
+        bgCtx.fillStyle = s.teal
+          ? `rgba(56, 189, 248, ${active ? 0.24 : 0.08})`
+          : `rgba(52, 211, 153, ${active ? 0.22 : 0.07})`;
+        bgCtx.fillRect(Math.max(0, dx), s.y, innerWidth, s.h);
       }
       requestAnimationFrame(loopBg);
     }
     requestAnimationFrame(loopBg);
 
-    let audioCtx = null, musicTimer = null, musicOn = false;
-    const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
-    let noteIdx = 0;
+    // Groove lo-fi / synth-funk curtinho (baixo + acorde + pulso leve)
+    let audioCtx = null, musicTimer = null, musicOn = false, step = 0;
+    const bassLine = [130.81, 0, 155.56, 130.81, 174.61, 0, 196.0, 155.56];
+    const leadLine = [523.25, 0, 659.25, 587.33, 0, 523.25, 493.88, 587.33];
+    function playTone(freq, type, dur, vol, delay = 0) {
+      if (!freq || !audioCtx) return;
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0008, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
     window.toggleMusic = () => {
       musicOn = !musicOn;
       if (musicOn) {
         audioCtx = audioCtx || new (AudioContext || webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const playStep = () => {
+        const tick = () => {
           if (!musicOn) return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = notes[noteIdx % notes.length];
-          noteIdx++;
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.24);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.25);
+          const i = step % bassLine.length;
+          playTone(bassLine[i], "sine", 0.28, 0.055);
+          playTone(leadLine[i], "triangle", 0.16, 0.022, 0.04);
+          if (i % 2 === 0) playTone(980, "sine", 0.03, 0.012); // clique suave de hi-hat
+          step++;
         };
-        playStep();
-        musicTimer = setInterval(playStep, 280);
+        tick();
+        musicTimer = setInterval(tick, 310);
       } else {
         clearInterval(musicTimer);
       }
       [musicSetupBtn, musicPlayBtn].forEach(btn => {
         if (!btn) return;
         btn.classList.toggle("on", musicOn);
-        btn.textContent = btn.id === "musicSetupBtn" ? (musicOn ? "🎵 On" : "🎵 Som") : (musicOn ? "🎵" : "🔇");
+        btn.textContent = btn.id === "musicSetupBtn" ? (musicOn ? "🎵 On" : "🎵 Groove") : (musicOn ? "🎵" : "🔇");
       });
     };
 
