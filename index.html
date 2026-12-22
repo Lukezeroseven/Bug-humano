@@ -8,8 +8,8 @@
     :root {
       --bg-top: #0c3547;
       --bg-bot: #06151d;
-      --panel: rgba(255, 255, 255, 0.08);
-      --line: rgba(164, 243, 224, 0.2);
+      --panel: rgba(6, 21, 29, 0.72);
+      --line: rgba(164, 243, 224, 0.22);
       --card: #f2fcf9;
       --ink: #0a222b;
       --muted: #4b6b73;
@@ -24,6 +24,28 @@
       color: var(--text);
       display: flex;
       justify-content: center;
+      overflow-x: hidden;
+    }
+    #bgBugs {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    #cam {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      object-fit: cover;
+      transform: scaleX(-1);
+      opacity: 0.3;
+      display: none;
+      pointer-events: none;
+      z-index: 1;
     }
     .app {
       width: 100%;
@@ -36,16 +58,15 @@
       position: relative;
       z-index: 2;
     }
-    #cam {
-      position: fixed; inset: 0; width: 100vw; height: 100dvh;
-      object-fit: cover; transform: scaleX(-1); opacity: 0.3;
-      display: none; pointer-events: none; z-index: 1;
-    }
     .hidden { display: none !important; }
 
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .brand { font-size: 1.55rem; font-weight: 900; letter-spacing: -0.03em; }
     .brand span { color: #34d399; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(6,21,29,0.65); padding: 4px; border-radius: 14px; border: 1px solid var(--line); }
+    .seg button { background: transparent; color: #bae6fd; padding: 9px; border-radius: 10px; }
+    .seg button.on { background: var(--card); color: var(--ink); }
 
     .panel {
       background: var(--panel);
@@ -64,7 +85,7 @@
     input {
       flex: 1; min-width: 0;
       border: 1px solid var(--line);
-      background: rgba(6, 21, 29, 0.55);
+      background: rgba(6, 21, 29, 0.65);
       color: var(--text);
       border-radius: 12px;
       padding: 11px 12px;
@@ -72,6 +93,7 @@
       outline: none;
     }
     input:focus { border-color: #38bdf8; }
+    .code-inp { max-width: 112px; text-align: center; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 900; }
 
     button {
       border: 0;
@@ -88,15 +110,17 @@
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
     }
     .soft { background: rgba(255, 255, 255, 0.12); color: var(--text); }
-    .opt { background: rgba(6, 21, 29, 0.45); color: #bae6fd; padding: 9px 6px; font-size: 0.82rem; border: 1px solid transparent; }
-    .opt.on { border-color: #34d399; background: rgba(16, 185, 129, 0.2); color: #fff; }
+    .opt { background: rgba(6, 21, 29, 0.55); color: #bae6fd; padding: 9px 6px; font-size: 0.82rem; border: 1px solid transparent; }
+    .opt.on { border-color: #34d399; background: rgba(16, 185, 129, 0.22); color: #fff; }
 
-    .pill { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--text); }
+    .pill { padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--text); }
+    .pill.on { background: rgba(52, 211, 153, 0.26); border: 1px solid #34d399; }
     .pill.rec { background: #0284c7; color: #fff; }
+    .status { font-size: 0.78rem; color: #6ee7b7; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      background: rgba(6, 21, 29, 0.5); border: 1px solid var(--line);
+      background: rgba(6, 21, 29, 0.55); border: 1px solid var(--line);
       padding: 6px 11px; border-radius: 999px; font-size: 0.85rem;
       display: inline-flex; gap: 7px; align-items: center;
     }
@@ -105,7 +129,7 @@
     .scores { display: flex; flex-direction: column; gap: 6px; max-height: 145px; overflow-y: auto; }
     .score-row {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(6, 21, 29, 0.45); border: 1px solid rgba(164,243,224,0.12);
+      background: rgba(6, 21, 29, 0.6); border: 1px solid rgba(164,243,224,0.14);
       padding: 8px 11px; border-radius: 12px; font-size: 0.88rem;
     }
     .score-row .vacilo { background: #0284c7; color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; }
@@ -113,7 +137,7 @@
     .card-box {
       background: var(--card); color: var(--ink);
       border-radius: 24px; padding: 20px;
-      min-height: 240px;
+      min-height: 230px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
     }
@@ -124,20 +148,21 @@
     }
     .badge-bug { background: #0f766e; color: #ecfdf5; }
     .badge-talk { background: #0369a1; color: #f0f9ff; }
+    .badge-ask { background: #0d9488; color: #f0fdfa; border: 1px solid #0284c7; }
     .who { font-size: 1.3rem; font-weight: 900; margin-top: 10px; }
 
     .msg {
-      background: #dcfce7; border: 1.5px dashed #0d9488;
+      background: #dcfce7; border: 1.5px solid #0d9488;
       border-radius: 16px; padding: 18px 14px;
-      text-align: center; font-size: 1.1rem; font-weight: 800; line-height: 1.35;
+      text-align: center; font-size: 1.12rem; font-weight: 800; line-height: 1.35;
     }
-    .msg.talk { background: #e0f2fe; border-color: #0284c7; border-style: solid; }
-
-    .card-box .soft { background: rgba(10, 34, 43, 0.09); color: var(--ink); }
+    .msg.talk { background: #e0f2fe; border-color: #0284c7; }
+    .msg.ask { background: #ccfbf1; border-color: #0369a1; }
     .sub { font-size: 0.8rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
+  <canvas id="bgBugs"></canvas>
   <video id="cam" autoplay playsinline muted></video>
   <canvas id="recCanvas" class="hidden"></canvas>
 
@@ -145,15 +170,36 @@
     <div id="setup">
       <div class="top">
         <div class="brand">Bug <span>Humano</span></div>
-        <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
+        <div class="row">
+          <button class="pill" id="musicSetupBtn" onclick="toggleMusic()">🎵 Som</button>
+          <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
+        </div>
       </div>
 
-      <div class="panel" style="margin-top:12px;">
+      <div class="seg" style="margin-top:12px;">
+        <button class="on" id="tabMesa" onclick="switchTab('mesa')">Na mesa</button>
+        <button id="tabOnline" onclick="switchTab('online')">Sala online</button>
+      </div>
+
+      <div class="panel" id="panelMesa" style="margin-top:10px;">
         <div class="row">
           <input id="nameInp" placeholder="Nome de quem vai jogar" onkeydown="if(event.key==='Enter') addPlayer()" />
           <button class="go" onclick="addPlayer()">+ Add</button>
         </div>
         <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel hidden" id="panelOnline" style="margin-top:10px;">
+        <div class="row">
+          <input id="onlineName" placeholder="Seu nome" />
+          <input id="roomCode" class="code-inp" maxlength="4" placeholder="SALA" />
+        </div>
+        <div class="grid-2">
+          <button class="go" onclick="connectOnline(true)">Criar sala</button>
+          <button class="soft" onclick="connectOnline(false)">Entrar</button>
+        </div>
+        <div class="status" id="onlineStatus">Desconectado — conecte ao Supabase Realtime.</div>
+        <div class="chips" id="onlineChips"></div>
       </div>
 
       <div class="panel" style="margin-top:10px;">
@@ -168,51 +214,120 @@
         </div>
       </div>
 
-      <button class="go" style="width:100%; margin-top:14px; padding:15px; font-size:1rem;" onclick="startGame()">Começar</button>
+      <button class="go" id="startBtn" style="width:100%; margin-top:14px; padding:15px; font-size:1rem;" onclick="startGame()">Começar</button>
     </div>
 
     <div id="play" class="hidden">
       <div class="top">
         <button class="pill" onclick="back()">← Menu</button>
         <span id="roundTag" class="pill">Rodada 1</span>
-        <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
+        <div class="row">
+          <button class="pill" id="musicPlayBtn" onclick="toggleMusic()">🎵</button>
+          <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
+        </div>
       </div>
 
       <div class="scores" id="scores" style="margin-top:10px;"></div>
 
       <div class="card-box" style="margin-top:10px;">
         <div>
-          <span class="badge badge-bug" id="badge">Bug secreto</span>
+          <span class="badge badge-bug" id="badge">Bug da rodada</span>
           <div class="who" id="who">Vez de ...</div>
         </div>
 
-        <div class="msg" id="msg">🔒 Só quem está na vez deve tocar para ver</div>
+        <div class="msg" id="msg">Carregando...</div>
 
-        <div id="bugControls">
-          <div class="grid-2">
-            <button class="soft" id="btnReveal" onclick="toggleReveal()">👁️ Ver meu bug</button>
-            <button class="soft" onclick="hideBug()">🙈 Esconder</button>
-          </div>
-          <div id="duelArea" style="margin-top:10px;">
-            <div class="sub" style="margin-bottom:6px;">Quer tentar passar no Jokenpô (pedra, papel, tesoura)?</div>
-            <div class="chips" id="duelBtns"></div>
-          </div>
+        <div id="duelArea">
+          <div class="sub" style="margin-bottom:6px;">Quer passar no Jokenpô (pedra, papel, tesoura)?</div>
+          <div class="chips" id="duelBtns"></div>
         </div>
       </div>
 
-      <button class="go" style="width:100%; margin-top:12px; padding:15px; font-size:1rem;" onclick="nextRound()">Próxima rodada →</button>
+      <button class="go" id="nextBtn" style="width:100%; margin-top:12px; padding:15px; font-size:1rem;" onclick="nextRound()">Próxima rodada →</button>
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Cole aqui os dados do seu projeto em supabase.com -> Settings -> API
+    const SUPABASE_URL = "COLE_AQUI_SUA_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "COLE_AQUI_SUA_ANON_KEY";
+
     const BUGS = [
       { t: "Não pode falar 'não', 'tipo' ou 'mano'.", m: ["mesa", "rua"] },
       { t: "Olhe pro teto por 1s antes de responder.", m: ["mesa", "rua"] },
       { t: "Se alguém rir, diga 'sem graça' sério.", m: ["mesa", "rua"] },
       { t: "Chame todo mundo por apelidos inventados.", m: ["mesa", "rua"] },
       { t: "Encoste num copo ou na mesa antes de falar.", m: ["mesa"] },
-      { t: "Termine frases com 'né?' sem sorrir.", m: ["mesa", "rua"] }
+      { t: "Termine frases com 'né?' sem sorrir.", m: ["mesa", "rua"] },
+      { t: "Responda qualquer pergunta começando com 'Depende...'.", m: ["mesa", "rua"] },
+      { t: "Só pode responder usando no máximo 4 palavras.", m: ["mesa", "rua"] },
+      { t: "Faça cara de espanto toda vez que alguém falar seu nome.", m: ["mesa", "rua"] },
+      { t: "Bata uma palma antes de dar qualquer opinião.", m: ["mesa"] },
+      { t: "Fale como narrador de futebol na próxima frase.", m: ["mesa", "rua"] },
+      { t: "Não pode apontar com o dedo; use o queixo.", m: ["mesa", "rua"] },
+      { t: "Fale sussurrando como se fosse fofoca.", m: ["mesa", "rua"] },
+      { t: "Repita a última palavra de quem falou antes de você.", m: ["mesa", "rua"] },
+      { t: "Mantenha os dois braços cruzados até a próxima rodada.", m: ["mesa"] },
+      { t: "Concorde exageradamente com a primeira ideia da mesa.", m: ["mesa", "rua"] },
+      { t: "Peça licença antes de começar a falar.", m: ["mesa", "rua"] },
+      { t: "Sorria sem mostrar os dentes quando discordar.", m: ["mesa", "rua"] },
+      { t: "Troque 'sim' por 'afirmativo' e 'não' por 'negativo'.", m: ["mesa", "rua"] },
+      { t: "Ajeite um óculos imaginário antes de responder.", m: ["mesa", "rua"] },
+      { t: "Sopre o ar antes de terminar qualquer frase.", m: ["mesa", "rua"] },
+      { t: "Fale em câmera lenta quando alguém te interromper.", m: ["mesa", "rua"] },
+      { t: "Só pode fazer perguntas em vez de afirmações.", m: ["mesa", "rua"] },
+      { t: "Levante a sobrancelha direita toda vez que concordar.", m: ["mesa", "rua"] },
+      { t: "Aponte com o cotovelo para quem você citar.", m: ["mesa"] },
+      { t: "Diga 'pausa dramática' em voz alta antes de responder.", m: ["mesa", "rua"] },
+      { t: "Não pode usar o nome próprio de ninguém; use 'chefe' ou 'parça'.", m: ["mesa", "rua"] },
+      { t: "Finja que está digitando no ar enquanto ouve.", m: ["mesa"] },
+      { t: "Responda sempre com um bocejo disfarçado.", m: ["mesa", "rua"] },
+      { t: "Repita a pergunta antes de dar a resposta.", m: ["mesa", "rua"] },
+      { t: "Fale com tom de anúncio de rádio antigo.", m: ["mesa", "rua"] },
+      { t: "Coloque a mão no peito como ofendido ao discordar.", m: ["mesa"] },
+      { t: "Use 'literalmente' em toda frase que disser.", m: ["mesa", "rua"] },
+      { t: "Fique imóvel por 2 segundos após rir.", m: ["mesa", "rua"] },
+      { t: "Responda olhando apenas para o nariz da pessoa.", m: ["mesa", "rua"] },
+      { t: "Fale como se estivesse apresentando um prêmio.", m: ["mesa", "rua"] },
+      { t: "Não pode dizer 'eu acho'; use 'meus dados indicam'.", m: ["mesa", "rua"] },
+      { t: "Bata de leve duas vezes na mesa antes de sair do assunto.", m: ["mesa"] },
+      { t: "Fale num ritmo robótico na primeira frase da vez.", m: ["mesa", "rua"] },
+      { t: "Agradeça quem te fizer uma pergunta antes de responder.", m: ["mesa", "rua"] },
+      { t: "Não pode balançar a cabeça de 'sim' nem de 'não'.", m: ["mesa", "rua"] },
+      { t: "Comente 'isso vai dar pano pra manga' após qualquer fofoca.", m: ["mesa", "rua"] },
+      { t: "Finja que está ouvindo um ponto eletrônico no ouvido.", m: ["mesa"] },
+      { t: "Fale com voz bem grave na primeira palavra.", m: ["mesa", "rua"] },
+      { t: "Use 'basicamente' em todas as explicações.", m: ["mesa", "rua"] },
+      { t: "Faça cara de dúvida mesmo quando entender tudo.", m: ["mesa", "rua"] },
+      { t: "Encerre sua fala dizendo 'câmbio, desligo'.", m: ["mesa", "rua"] },
+      { t: "Não pode rir com som; só riso silencioso.", m: ["mesa", "rua"] },
+      { t: "Cruze os tornozelos ou tire o pé do chão se puder.", m: ["mesa"] },
+      { t: "Fale como comentarista de luta antes de opinar.", m: ["mesa", "rua"] }
     ];
+
+    const INDISCREET_ASKS = [
+      { t: "Qual foi a mensagem mais vergonhosa que você já mandou e se arrependeu na hora?", m: ["mesa", "rua"] },
+      { t: "Quem desta roda você bloqueou ou silenciou recentemente — ou teria coragem de silenciar?", m: ["mesa", "rua"] },
+      { t: "Qual foi o maior vacilo que você cometeu com um ex ou crush?", m: ["mesa", "rua"] },
+      { t: "Se alguém abrisse seu histórico de pesquisa agora, qual seria a coisa mais difícil de explicar?", m: ["mesa", "rua"] },
+      { t: "Qual mentira inocente você mantém até hoje com a família ou amigos?", m: ["mesa", "rua"] },
+      { t: "Qual foi a pior fofoca que você já contou sem querer pra pessoa errada?", m: ["mesa", "rua"] },
+      { t: "Quem aqui você escolheria para apagar a memória de um rolê específico?", m: ["mesa", "rua"] },
+      { t: "Qual é o aplicativo que você mais esconde quando alguém pega seu celular?", m: ["mesa", "rua"] },
+      { t: "Você já fingiu que não viu alguém na rua para não cumprimentar? Como foi?", m: ["mesa", "rua"] },
+      { t: "Qual foi o fora mais engraçado ou dolorido que você já levou?", m: ["mesa", "rua"] },
+      { t: "Qual segredo de alguém da mesa você guarda a sete chaves (sem entregar o nome)?", m: ["mesa", "rua"] },
+      { t: "Se tivesse que ler em voz alta a última conversa arquivada, qual seria o assunto?", m: ["mesa", "rua"] },
+      { t: "Qual foi a coisa mais cara ou inútil que você comprou por impulso?", m: ["mesa", "rua"] },
+      { t: "Quem aqui tem mais chance de vazar um segredo depois de dois copos?", m: ["mesa", "rua"] },
+      { t: "Qual foi a desculpa mais baixa que você já usou pra faltar ao trabalho, aula ou encontro?", m: ["mesa", "rua"] },
+      { t: "Você já stalkeou alguém por mais de 30 minutos seguidos? Quem era o foco?", m: ["mesa", "rua"] },
+      { t: "Qual hábito seu você acha que faria um parceiro terminar com você?", m: ["mesa", "rua"] },
+      { t: "Qual foi o maior mico que você pagou tentando impressionar alguém?", m: ["mesa", "rua"] }
+    ];
+
     const TALKS = [
       "Todo mundo responde: qual opinião impopular você defenderia num bar?",
       "Todo mundo responde: qual foi a pior desculpa pra furar um rolê?",
@@ -224,97 +339,285 @@
       pesada: ["Mostre a última foto da galeria.", "Deixe a mesa escolher 1 emoji pro seu Story."]
     };
 
-    let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, card = null, open = false;
+    const clientId = crypto.randomUUID().slice(0, 8);
+    let supabase = null, channel = null, isOnline = false, myOnlineName = "";
+    let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
 
-    function addPlayer() {
+    const bgCanvas = document.getElementById("bgBugs");
+    const bgCtx = bgCanvas.getContext("2d");
+    let bugSprites = [];
+    function resizeBg() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      bgCanvas.width = innerWidth * dpr;
+      bgCanvas.height = innerHeight * dpr;
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!bugSprites.length) {
+        bugSprites = Array.from({ length: 18 }, (_, i) => ({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          vy: 14 + Math.random() * 24,
+          vx: (Math.random() - 0.5) * 18,
+          phase: Math.random() * Math.PI * 2,
+          size: 13 + Math.random() * 10,
+          color: i % 2 === 0 ? "rgba(52, 211, 153, 0.35)" : "rgba(56, 189, 248, 0.32)"
+        }));
+      }
+    }
+    resizeBg();
+    addEventListener("resize", resizeBg);
+    let lastBg = performance.now();
+    function loopBg(now) {
+      const dt = Math.min((now - lastBg) / 1000, 0.05);
+      lastBg = now;
+      bgCtx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const b of bugSprites) {
+        b.y -= b.vy * dt;
+        b.x += (b.vx + Math.sin(now * 0.003 + b.phase) * 14) * dt;
+        if (b.y < -30) { b.y = innerHeight + 30; b.x = Math.random() * innerWidth; }
+        if (b.x < -30) b.x = innerWidth + 30;
+        if (b.x > innerWidth + 30) b.x = -30;
+
+        bgCtx.save();
+        bgCtx.translate(b.x, b.y);
+        bgCtx.fillStyle = b.color;
+        bgCtx.strokeStyle = b.color;
+        bgCtx.lineWidth = 1.6;
+        bgCtx.beginPath();
+        bgCtx.ellipse(0, 0, b.size * 0.45, b.size * 0.62, 0, 0, Math.PI * 2);
+        bgCtx.fill();
+        for (const side of [-1, 1]) {
+          for (const ly of [-0.35, 0, 0.35]) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(side * b.size * 0.4, b.size * ly);
+            bgCtx.lineTo(side * b.size * 0.85, b.size * (ly + 0.12));
+            bgCtx.stroke();
+          }
+        }
+        bgCtx.restore();
+      }
+      requestAnimationFrame(loopBg);
+    }
+    requestAnimationFrame(loopBg);
+
+    let audioCtx = null, musicTimer = null, musicOn = false;
+    const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0];
+    let noteIdx = 0;
+    window.toggleMusic = () => {
+      musicOn = !musicOn;
+      if (musicOn) {
+        audioCtx = audioCtx || new (AudioContext || webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const playStep = () => {
+          if (!musicOn) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = notes[noteIdx % notes.length];
+          noteIdx++;
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        };
+        playStep();
+        musicTimer = setInterval(playStep, 280);
+      } else {
+        clearInterval(musicTimer);
+      }
+      [musicSetupBtn, musicPlayBtn].forEach(btn => {
+        if (!btn) return;
+        btn.classList.toggle("on", musicOn);
+        btn.textContent = btn.id === "musicSetupBtn" ? (musicOn ? "🎵 On" : "🎵 Som") : (musicOn ? "🎵" : "🔇");
+      });
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("sala")) {
+      roomCode.value = params.get("sala").toUpperCase().slice(0, 4);
+      switchTab("online");
+    }
+
+    function hasSupabaseConfig() {
+      return SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("COLE_AQUI");
+    }
+
+    window.switchTab = (t) => {
+      tabMesa.classList.toggle("on", t === "mesa");
+      tabOnline.classList.toggle("on", t === "online");
+      panelMesa.classList.toggle("hidden", t !== "mesa");
+      panelOnline.classList.toggle("hidden", t !== "online");
+      isOnline = t === "online";
+      startBtn.textContent = isOnline ? "Começar sala online" : "Começar";
+    };
+
+    window.addPlayer = () => {
       const v = nameInp.value.trim();
       if (!v) return;
-      players.push({ name: v, hp: 5, bugs: 0 });
+      players.push({ id: crypto.randomUUID().slice(0, 8), name: v, hp: 5, bugs: 0 });
       nameInp.value = "";
       renderChips();
-    }
+    };
     function renderChips() {
-      chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button onclick="players.splice(${i},1);renderChips()">×</button></span>`).join("");
+      chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button onclick="removeLocal(${i})">×</button></span>`).join("");
     }
-    function setMode(m) { mode = m; ["mesa","rua"].forEach(k => document.getElementById("m-"+k).classList.toggle("on", k===m)); }
-    function setPun(p) { pun = p; ["off","leve","pesada"].forEach(k => document.getElementById("p-"+k).classList.toggle("on", k===p)); }
+    window.removeLocal = (i) => { players.splice(i, 1); renderChips(); };
 
-    function startGame() {
-      if (players.length < 2) return alert("Adicione pelo menos 2 pessoas.");
-      players.forEach(p => { p.hp = 5; p.bugs = 0; });
-      round = 0;
-      setup.classList.add("hidden");
-      play.classList.remove("hidden");
-      nextRound();
-    }
-    function back() { if (rec) stopRec(); play.classList.add("hidden"); setup.classList.remove("hidden"); }
+    window.setMode = (m) => { mode = m; ["mesa","rua"].forEach(k => document.getElementById("m-"+k).classList.toggle("on", k===m)); };
+    window.setPun = (p) => { pun = p; ["off","leve","pesada"].forEach(k => document.getElementById("p-"+k).classList.toggle("on", k===p)); };
 
-    function nextRound() {
-      round++;
-      owner = (round - 1) % players.length;
-      roundTag.textContent = `Rodada ${round}`;
-      const isBug = round % 2 === 1;
-      const pool = BUGS.filter(b => b.m.includes(mode));
-      card = isBug
-        ? { kind: "bug", text: pool[Math.floor(Math.random()*pool.length)].t }
-        : { kind: "talk", text: TALKS[Math.floor(Math.random()*TALKS.length)] };
+    window.connectOnline = async (create) => {
+      if (!hasSupabaseConfig()) {
+        onlineStatus.textContent = "Configure SUPABASE_URL e SUPABASE_ANON_KEY no código.";
+        return;
+      }
+      myOnlineName = onlineName.value.trim() || "Jogador";
+      const code = (roomCode.value.trim() || Math.random().toString(36).slice(2, 6)).toUpperCase();
+      roomCode.value = code;
 
-      if (isBug) {
-        badge.className = "badge badge-bug";
-        badge.textContent = "Bug individual";
-        who.textContent = `Vez de ${players[owner].name}`;
-        msg.className = "msg";
-        bugControls.classList.remove("hidden");
-        hideBug();
+      if (!supabase) supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (channel) await supabase.removeChannel(channel);
+
+      channel = supabase.channel(`bug-humano-${code}`, { config: { presence: { key: clientId } } });
+      channel.on("presence", { event: "sync" }, () => {
+        const state = channel.presenceState();
+        players = Object.entries(state).map(([id, arr]) => {
+          const prev = players.find(p => p.id === id);
+          return { id, name: arr[0]?.name || "Amigo", hp: prev?.hp ?? 5, bugs: prev?.bugs ?? 0 };
+        });
+        onlineChips.innerHTML = players.map(p => `<span class="chip">${p.name}</span>`).join("");
+        onlineStatus.textContent = `Sala ${code} conectada (${players.length} no ar).`;
+        renderScores();
+      });
+      channel.on("broadcast", { event: "round" }, ({ payload }) => applyRemoteRound(payload));
+      channel.on("broadcast", { event: "state" }, ({ payload }) => {
+        players = payload.players;
+        round = payload.round;
+        owner = payload.owner;
+        duelDone = payload.duelDone;
+        roundTag.textContent = `Rodada ${round}`;
+        renderScores();
         renderDuel();
+      });
+      await channel.subscribe(async (status) => {
+        if (status === "SUBSCRIBED") {
+          await channel.track({ name: myOnlineName, joinedAt: Date.now() });
+          if (create) {
+            const url = new URL(location.href);
+            url.searchParams.set("sala", code);
+            history.replaceState({}, "", url);
+          }
+        }
+      });
+    };
+
+    function applyRemoteRound(payload) {
+      round = payload.round;
+      owner = payload.owner;
+      mode = payload.mode;
+      pun = payload.pun;
+      duelDone = false;
+      roundTag.textContent = `Rodada ${round}`;
+
+      const target = players[owner] || { name: "Jogador" };
+      const receiver = players[payload.targetIndex ?? ((owner + 1) % Math.max(1, players.length))] || { name: "a mesa" };
+
+      if (payload.kind === "bug") {
+        const pool = BUGS.filter(b => b.m.includes(mode));
+        const picked = pool[payload.bugIndex % pool.length];
+        badge.className = "badge badge-bug";
+        badge.textContent = "Bug da rodada";
+        who.textContent = `Vez de ${target.name}`;
+        msg.className = "msg";
+        msg.textContent = picked.t;
+        duelArea.classList.remove("hidden");
+        renderDuel();
+      } else if (payload.kind === "ask") {
+        const askPool = INDISCREET_ASKS.filter(a => a.m.includes(mode));
+        const pickedAsk = askPool[payload.askIndex % askPool.length];
+        badge.className = "badge badge-ask";
+        badge.textContent = "Pergunta indiscreta";
+        who.textContent = `${target.name} pergunta para ${receiver.name}`;
+        msg.className = "msg ask";
+        msg.textContent = pickedAsk.t;
+        duelArea.classList.add("hidden");
       } else {
         badge.className = "badge badge-talk";
         badge.textContent = "Resenha da mesa";
         who.textContent = "Todo mundo participa";
         msg.className = "msg talk";
-        msg.textContent = card.text;
-        bugControls.classList.add("hidden");
+        msg.textContent = TALKS[payload.talkIndex % TALKS.length];
+        duelArea.classList.add("hidden");
       }
       renderScores();
     }
 
-    function toggleReveal() {
-      open = !open;
-      msg.textContent = open && card ? card.text : "🔒 Só quem está na vez deve tocar para ver";
-      btnReveal.textContent = open ? "🙈 Ocultar" : "👁️ Ver meu bug";
-    }
-    function hideBug() {
-      open = false;
-      msg.textContent = "🔒 Só quem está na vez deve tocar para ver";
-      btnReveal.textContent = "👁️ Ver meu bug";
-    }
+    window.startGame = async () => {
+      if (players.length < 2) return alert("Adicione pelo menos 2 pessoas (ou entre na mesma sala).");
+      players.forEach(p => { p.hp = 5; p.bugs = 0; });
+      round = 0;
+      setup.classList.add("hidden");
+      play.classList.remove("hidden");
+      await window.nextRound();
+    };
+    window.back = () => { if (rec) stopRec(); play.classList.add("hidden"); setup.classList.remove("hidden"); };
+
+    window.nextRound = async () => {
+      round++;
+      owner = (round - 1) % players.length;
+      const cycle = round % 3;
+      const kind = cycle === 1 ? "bug" : cycle === 2 ? "ask" : "talk";
+      const bugPool = BUGS.filter(b => b.m.includes(mode));
+      const askPool = INDISCREET_ASKS.filter(a => a.m.includes(mode));
+      const targetIndex = (owner + 1 + Math.floor(Math.random() * Math.max(1, players.length - 1))) % players.length;
+
+      const payload = {
+        round, owner, targetIndex, mode, pun, kind,
+        bugIndex: Math.floor(Math.random() * bugPool.length),
+        askIndex: Math.floor(Math.random() * askPool.length),
+        talkIndex: Math.floor(Math.random() * TALKS.length)
+      };
+      applyRemoteRound(payload);
+      if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
+    };
+
     function renderDuel() {
+      if (duelDone) return duelArea.classList.add("hidden");
+      duelArea.classList.remove("hidden");
       duelBtns.innerHTML = players.map((p, i) =>
         `<button class="chip" onclick="giveBug(${i})">${i === owner ? `Manter com ${p.name}` : `Perdeu no Jokenpô: ${p.name}`}</button>`
       ).join("");
     }
-    function giveBug(i) {
+    window.giveBug = async (i) => {
       players[i].bugs++;
-      hideBug();
+      duelDone = true;
       duelArea.classList.add("hidden");
-      who.textContent = `Bug guardado com ${players[i].name}`;
+      who.textContent = `Bug atribuído a ${players[i].name}`;
       renderScores();
-    }
+      if (isOnline && channel) {
+        await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone } });
+      }
+    };
 
     function renderScores() {
       scores.innerHTML = players.map((p, i) =>
         `<div class="score-row"><span><b>${p.name}</b> · ${p.hp} ❤️ · ${p.bugs} bug(s)</span><button class="vacilo" onclick="bugged(${i})">Vacilou</button></div>`
       ).join("");
     }
-    function bugged(i) {
+    window.bugged = async (i) => {
       players[i].hp = Math.max(0, players[i].hp - 1);
       const list = PUNS[pun];
       alert(`${players[i].name} perdeu 1 vida.\n${list[Math.floor(Math.random()*list.length)]}`);
       renderScores();
-    }
+      if (isOnline && channel) {
+        await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone } });
+      }
+    };
 
     let rec = false, mr = null, chunks = [], streamCam = null, raf = 0;
-    async function toggleRec() {
+    window.toggleRec = async () => {
       if (rec) return stopRec();
       try {
         streamCam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1080 }, height: { ideal: 1920 } }, audio: true });
@@ -344,7 +647,7 @@
         };
         mr.start(1000); rec = true; setRecUI(true);
       } catch { alert("Ative a permissão de câmera no HTTPS."); }
-    }
+    };
     function stopRec() {
       if (mr && mr.state !== "inactive") mr.stop();
       streamCam?.getTracks().forEach(t => t.stop());
