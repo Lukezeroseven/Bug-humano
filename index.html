@@ -7,7 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090a12' stroke='%2339ff14' stroke-width='4'/%3E%3Ccircle cx='32' cy='35' r='17' fill='%232b1742' stroke='%2332e853' stroke-width='2.5'/%3E%3Ccircle cx='26' cy='33' r='4' fill='%2380ff44'/%3E%3Ccircle cx='38' cy='33' r='4' fill='%2380ff44'/%3E%3C/svg%3E" />
+  <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='b' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='50%25' stop-color='%233b1d5e'/%3E%3Cstop offset='100%25' stop-color='%23140b24'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%2307080f' stroke='%2332e853' stroke-width='2.5'/%3E%3Ccircle cx='31' cy='37' r='20' fill='url(%23b)' stroke='%23a855f7' stroke-width='1.6'/%3E%3Cpath d='M21 20v7l-7 5M41 21l3 7 7 2' stroke='%234eff2a' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Cg transform='rotate(14 36 16)'%3E%3Crect x='29' y='12' width='14' height='6' rx='2' fill='%233b215e' stroke='%23c084fc' stroke-width='1.4'/%3E%3C/g%3E%3Cpath d='M38 11q6-7 13-2' stroke='%234eff2a' stroke-width='2.4' stroke-dasharray='2 2' fill='none'/%3E%3Cpolygon points='52,2 54,7 59,6 55,10 58,15 53,12 50,17 49,11 44,12 49,8' fill='%2380ff44'/%3E%3Ccircle cx='52' cy='9' r='2.3' fill='%23fff'/%3E%3Cellipse cx='23' cy='34' rx='4.8' ry='5.6' fill='%2380ff44'/%3E%3Cpath d='M34 32q5 3.5 10-.5q-.5 8-6.5 8q-4 0-3.5-7.5z' fill='%2380ff44'/%3E%3Cpath d='M23 43q8 3.5 15-.5q-2 9.5-8 9.5q-6 0-7-9z' fill='%2312091f'/%3E%3Cellipse cx='31' cy='49.5' rx='4.2' ry='2' fill='%2332e853'/%3E%3C/svg%3E" />
+  <link id="appleFavicon" rel="apple-touch-icon" href="mascote.png" />
+  <script>
+    (function() {
+      const img = new Image();
+      img.onload = () => {
+        const fav = document.getElementById("siteFavicon");
+        if (fav) { fav.type = "image/png"; fav.href = "mascote.png"; }
+      };
+      img.src = "mascote.png";
+    })();
+  </script>
   <style>
     :root {
       --bg-dark: #07080f;
@@ -89,7 +100,6 @@
     #setup, #play { display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .hidden { display: none !important; }
 
-    /* ================= LOGO BUG BANG (MENU E PARTIDA) ================= */
     .hero-logo {
       position: relative;
       display: flex;
@@ -249,11 +259,7 @@
       50% { transform: scale(1.04) rotate(0.4deg); }
     }
 
-    /* ================= MASCOTE DISCRETO (PEEK & MINI BADGE) ================= */
-    .mascot-peek-wrap {
-      position: relative;
-      margin-top: 8px;
-    }
+    .mascot-peek-wrap { position: relative; margin-top: 8px; }
     .mascot-peek {
       position: absolute;
       right: 10px;
@@ -325,9 +331,7 @@
       50% { transform: translate(1px, -2px) rotate(6deg) scale(1.12); }
     }
 
-    /* ================= PAINÉIS, BOTÕES E COMO JOGAR ================= */
     .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-
     .seg {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -351,7 +355,6 @@
       backdrop-filter: blur(12px);
     }
 
-    /* Acordeão Como Jogar */
     .howto-box {
       background: rgba(13, 15, 25, 0.9);
       border: 1px solid rgba(24, 242, 229, 0.25);
@@ -393,6 +396,7 @@
 
     .row { display: flex; gap: 8px; align-items: center; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-mode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     input {
@@ -470,7 +474,6 @@
     }
     .chip button { padding: 0; background: none; border: 0; color: var(--lime); font-weight: 900; }
 
-    /* Placar 1 Bug por Jogador */
     .scores { display: flex; flex-direction: column; gap: 6px; max-height: 178px; overflow-y: auto; }
     .score-row {
       display: flex;
@@ -494,7 +497,6 @@
       font-size: 0.73rem;
     }
 
-    /* Barra Carga do Bang + Mascote Mini */
     .bang-bar {
       display: flex;
       align-items: center;
@@ -511,27 +513,10 @@
     }
     .bang-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .bang-lbl { display: flex; justify-content: space-between; font-size: 0.73rem; font-weight: 800; color: #f5d0fe; }
-    .bang-track {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bang-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #32e853, #d946ef, #ff2bd6);
-      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .bang-track { height: 6px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; overflow: hidden; }
+    .bang-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #32e853, #d946ef, #ff2bd6); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* ================= CARD CENTRAL + MANETA DE CASSINO ================= */
-    .arena-stage {
-      position: relative;
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-    }
-
+    .arena-stage { position: relative; display: flex; align-items: stretch; gap: 8px; }
     .card-box {
       flex: 1;
       background: rgba(15, 14, 26, 0.95);
@@ -564,7 +549,6 @@
 
     .who { font-size: 1.08rem; font-weight: 900; margin-top: 6px; color: #fff; }
 
-    /* Visor de Roleta / Slot de Bug */
     .msg {
       background: rgba(50, 232, 83, 0.07);
       border: 1px solid rgba(50, 232, 83, 0.34);
@@ -609,7 +593,6 @@
       font-weight: 800;
     }
 
-    /* Maneta lateral de Cassino */
     .slot-lever {
       width: 34px;
       background: rgba(14, 15, 26, 0.92);
@@ -625,14 +608,7 @@
       position: relative;
       flex-shrink: 0;
     }
-    .lever-track {
-      width: 6px;
-      height: 112px;
-      background: #090a12;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      position: relative;
-    }
+    .lever-track { width: 6px; height: 112px; background: #090a12; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); position: relative; }
     .lever-arm {
       position: absolute;
       left: 50%;
@@ -650,18 +626,8 @@
       background: radial-gradient(circle at 32% 30%, #fae8ff, #d946ef 55%, #7e22ce);
       box-shadow: 0 0 18px rgba(217, 70, 239, 0.9);
     }
-    .lever-lbl {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      font-size: 0.62rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-top: 8px;
-      text-transform: uppercase;
-    }
+    .lever-lbl { writing-mode: vertical-rl; text-orientation: mixed; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.12em; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
 
-    /* Caixinha Sim ou Não -> Jokenpô */
     .sub { font-size: 0.8rem; color: var(--muted); text-align: center; }
     .yn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .btn-yes { background: rgba(50, 232, 83, 0.16); border: 1px solid var(--lime); color: #dcfce7; padding: 10px; }
@@ -684,7 +650,6 @@
     .meter > i { display: block; height: 100%; width: 35%; background: var(--lime); transition: width 0.14s ease; }
     body.in-game .meter > i { background: var(--magenta); }
 
-    /* ================= OVERLAY DE EXPLOSÃO DO MODO BANG + PRENDA ================= */
     .bang-overlay {
       position: fixed;
       inset: 0;
@@ -698,41 +663,16 @@
       padding: 20px;
       overflow: hidden;
     }
-
-    .bang-flash {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, #ffffff 0%, #f0abfc 35%, #32e853 65%, transparent 80%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .bang-overlay.detonating .bang-flash {
-      animation: flashBang 0.55s ease-out forwards;
-    }
+    .bang-flash { position: absolute; inset: 0; background: radial-gradient(circle, #ffffff 0%, #f0abfc 35%, #32e853 65%, transparent 80%); opacity: 0; pointer-events: none; }
+    .bang-overlay.detonating .bang-flash { animation: flashBang 0.55s ease-out forwards; }
     @keyframes flashBang {
       0% { opacity: 0; transform: scale(0.3); }
       18% { opacity: 1; transform: scale(1.3); }
       100% { opacity: 0; transform: scale(2); }
     }
-
-    .explosion-stage {
-      position: relative;
-      width: 220px;
-      height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .explosion-mascot {
-      width: 150px;
-      height: 150px;
-      z-index: 3;
-      filter: drop-shadow(0 0 28px rgba(50, 232, 83, 0.65)) drop-shadow(0 0 34px rgba(217, 70, 239, 0.7));
-    }
-    .bang-overlay.priming .explosion-mascot {
-      animation: bombPrime 0.95s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
-    }
+    .explosion-stage { position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; }
+    .explosion-mascot { width: 150px; height: 150px; z-index: 3; filter: drop-shadow(0 0 28px rgba(50, 232, 83, 0.65)) drop-shadow(0 0 34px rgba(217, 70, 239, 0.7)); }
+    .bang-overlay.priming .explosion-mascot { animation: bombPrime 0.95s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards; }
     @keyframes bombPrime {
       0% { transform: scale(0.4) rotate(-15deg); opacity: 0; }
       35% { transform: scale(1.08) rotate(4deg); opacity: 1; }
@@ -741,69 +681,28 @@
       90% { transform: scale(1.38) rotate(-8deg); filter: brightness(1.85) drop-shadow(0 0 48px #ffffff); }
       100% { transform: scale(0.1) rotate(12deg); opacity: 0; }
     }
-
-    .shock-ring {
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 5px solid #f0abfc;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .shock-ring { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 5px solid #f0abfc; opacity: 0; pointer-events: none; }
     .shock-ring.r2 { border-color: #32e853; border-width: 3px; }
-    .bang-overlay.detonating .shock-ring {
-      animation: ringExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .bang-overlay.detonating .shock-ring.r2 {
-      animation: ringExpand 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .bang-overlay.detonating .shock-ring { animation: ringExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .bang-overlay.detonating .shock-ring.r2 { animation: ringExpand 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes ringExpand {
       0% { transform: scale(0.3); opacity: 1; }
       100% { transform: scale(9.5); opacity: 0; }
     }
-
-    .shard-particle {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 14px;
-      height: 14px;
-      background: var(--c, #d946ef);
-      clip-path: polygon(50% 0%, 100% 60%, 35% 100%, 0% 40%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .bang-overlay.detonating .shard-particle {
-      animation: shardFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .shard-particle { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; background: var(--c, #d946ef); clip-path: polygon(50% 0%, 100% 60%, 35% 100%, 0% 40%); opacity: 0; pointer-events: none; }
+    .bang-overlay.detonating .shard-particle { animation: shardFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes shardFly {
       0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
       100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot)); opacity: 0; }
     }
-
-    .boom-word {
-      position: absolute;
-      font-family: 'Russo One', Impact, sans-serif;
-      font-size: 3.3rem;
-      letter-spacing: 0.04em;
-      color: #fff;
-      text-shadow: 0 0 24px #e838ff, 4px 5px 0 #3b0764, -3px -3px 0 #32e853;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .bang-overlay.detonating .boom-word {
-      animation: boomPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .boom-word { position: absolute; font-family: 'Russo One', Impact, sans-serif; font-size: 3.3rem; letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 24px #e838ff, 4px 5px 0 #3b0764, -3px -3px 0 #32e853; opacity: 0; pointer-events: none; z-index: 5; }
+    .bang-overlay.detonating .boom-word { animation: boomPop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes boomPop {
       0% { transform: scale(0.2) rotate(-12deg); opacity: 0; }
       35% { transform: scale(1.25) rotate(4deg); opacity: 1; }
       75% { transform: scale(1.05) rotate(-2deg); opacity: 1; }
       100% { transform: scale(1.4) rotate(0deg); opacity: 0; }
     }
-
-    /* Card que surge da explosão com o Bang + Prenda */
     .bang-reveal-card {
       width: 100%;
       max-width: 390px;
@@ -823,89 +722,19 @@
       from { opacity: 0; transform: scale(0.8) translateY(20px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .bang-reveal-head {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Russo One', sans-serif;
-      font-size: 1.35rem;
-      color: #f5d0fe;
-      text-shadow: 0 0 14px rgba(217, 70, 239, 0.8);
-    }
-    .bang-event-box {
-      background: rgba(217, 70, 239, 0.12);
-      border: 1px solid rgba(240, 171, 252, 0.4);
-      border-radius: 16px;
-      padding: 13px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      line-height: 1.4;
-      color: #fdf4ff;
-    }
-    .bang-prenda-box {
-      background: rgba(50, 232, 83, 0.1);
-      border: 1px solid rgba(50, 232, 83, 0.45);
-      border-radius: 16px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .bang-prenda-lbl {
-      font-size: 0.72rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--lime);
-    }
-    .bang-prenda-txt {
-      font-size: 0.93rem;
-      font-weight: 800;
-      color: #ecfdf5;
-      line-height: 1.38;
-    }
+    .bang-reveal-head { display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Russo One', sans-serif; font-size: 1.35rem; color: #f5d0fe; text-shadow: 0 0 14px rgba(217, 70, 239, 0.8); }
+    .bang-event-box { background: rgba(217, 70, 239, 0.12); border: 1px solid rgba(240, 171, 252, 0.4); border-radius: 16px; padding: 13px; font-size: 0.96rem; font-weight: 800; line-height: 1.4; color: #fdf4ff; }
+    .bang-prenda-box { background: rgba(50, 232, 83, 0.1); border: 1px solid rgba(50, 232, 83, 0.45); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 5px; }
+    .bang-prenda-lbl { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lime); }
+    .bang-prenda-txt { font-size: 0.93rem; font-weight: 800; color: #ecfdf5; line-height: 1.38; }
 
-    /* Modal Neon de Vacilo / Regras */
-    .modal-back {
-      position: fixed;
-      inset: 0;
-      z-index: 55;
-      background: rgba(5, 6, 12, 0.84);
-      backdrop-filter: blur(7px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 380px;
-      background: #111220;
-      border: 1px solid rgba(217, 70, 239, 0.5);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75);
-      animation: revealAfterBoom 0.25s ease-out;
-    }
+    .modal-back { position: fixed; inset: 0; z-index: 55; background: rgba(5, 6, 12, 0.84); backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .modal-card { width: 100%; max-width: 380px; background: #111220; border: 1px solid rgba(217, 70, 239, 0.5); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75); animation: revealAfterBoom 0.25s ease-out; }
     .modal-title { font-family: 'Russo One', sans-serif; font-size: 1.2rem; color: #f5d0fe; }
-    .modal-pun {
-      background: rgba(217, 70, 239, 0.11);
-      border: 1px solid rgba(217, 70, 239, 0.38);
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      line-height: 1.4;
-      color: #fdf4ff;
-    }
+    .modal-pun { background: rgba(217, 70, 239, 0.11); border: 1px solid rgba(217, 70, 239, 0.38); border-radius: 14px; padding: 13px; font-size: 0.95rem; font-weight: 800; line-height: 1.4; color: #fdf4ff; white-space: pre-line; }
   </style>
 </head>
 <body>
-  <!-- Template SVG reutilizável do Mascote Bomba Cyber BUG BANG -->
   <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
     <defs>
       <radialGradient id="bombBodyGrad" cx="35%" cy="30%" r="68%">
@@ -918,61 +747,42 @@
         <stop offset="45%" stop-color="#80ff44"/>
         <stop offset="100%" stop-color="#16a34a"/>
       </radialGradient>
-
       <g id="bugBangMascotArt">
-        <!-- Tênis Esquerdo e Direito -->
         <ellipse cx="37" cy="98" rx="11" ry="6" fill="#2e1065" stroke="#a855f7" stroke-width="1.8"/>
         <path d="M29 97 Q36 91 46 97" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <ellipse cx="64" cy="100" rx="10" ry="5.5" fill="#2e1065" stroke="#a855f7" stroke-width="1.8"/>
         <path d="M56 100 Q64 95 72 100" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-
-        <!-- Braço Esquerdo acenando + Luva Branca -->
         <path d="M25 56 Q13 48 14 38" stroke="#25133d" stroke-width="6" stroke-linecap="round" fill="none"/>
         <path d="M25 56 Q15 49 15 40" stroke="#32e853" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
         <circle cx="13" cy="34" r="7.5" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
         <circle cx="8" cy="29" r="3" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
         <circle cx="13" cy="26.5" r="3" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
         <circle cx="18" cy="28" r="2.8" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
-
-        <!-- Corpo da Bomba Cyber -->
         <circle cx="51" cy="60" r="31" fill="url(#bombBodyGrad)" stroke="#1e1b4b" stroke-width="2.2"/>
-
-        <!-- Trilhas de Circuito Verde Neon -->
         <path d="M38 32 L38 42 L28 49" stroke="#4eff2a" stroke-width="2" fill="none" stroke-linecap="round"/>
         <circle cx="28" cy="49" r="2.2" fill="#80ff44"/>
         <path d="M64 33 L68 44 L79 47" stroke="#4eff2a" stroke-width="2" fill="none" stroke-linecap="round"/>
         <circle cx="79" cy="47" r="2.2" fill="#80ff44"/>
         <path d="M54 90 L61 81 L74 80" stroke="#4eff2a" stroke-width="2" fill="none" stroke-linecap="round"/>
         <circle cx="61" cy="81" r="2.1" fill="#80ff44"/>
-        <!-- Pixels de Glitch Laterais -->
         <rect x="17" y="61" width="6" height="3.5" fill="#32e853" opacity="0.9"/>
         <rect x="78" y="57" width="7" height="3.5" fill="#d946ef" opacity="0.9"/>
         <rect x="81" y="63" width="5" height="3" fill="#18f2e5" opacity="0.85"/>
-
-        <!-- Bocal Metálico da Bomba -->
         <g transform="rotate(14 57 28)">
           <rect x="47" y="21" width="20" height="9" rx="3.5" fill="#3b215e" stroke="#a855f7" stroke-width="1.8"/>
           <ellipse cx="57" cy="21" rx="10" ry="3.2" fill="#1e1035" stroke="#c084fc" stroke-width="1.5"/>
         </g>
-
-        <!-- Pavio Pixelado + Faísca Verde/Roxa -->
         <path d="M59 19 Q66 9 76 15" stroke="#a855f7" stroke-width="4" stroke-dasharray="3 2" fill="none" stroke-linecap="round"/>
         <path d="M59 19 Q66 9 76 15" stroke="#4eff2a" stroke-width="2" stroke-dasharray="2 3" fill="none"/>
         <g class="fuse-spark">
           <polygon points="76,4 79,12 88,10 81,16 87,23 78,19 74,27 73,18 65,19 72,14" fill="#80ff44"/>
           <circle cx="76" cy="15" r="3.6" fill="#ffffff"/>
         </g>
-
-        <!-- Olhos Neon Travessos -->
         <ellipse cx="39" cy="55" rx="7.2" ry="8.4" fill="url(#eyeGlowGrad)"/>
         <path d="M55 52 Q63 57 70 51 Q69 63 60 63 Q54 62 55 52 Z" fill="url(#eyeGlowGrad)"/>
-
-        <!-- Sorriso com Dentinhos e Língua Verde -->
         <path d="M39 68 Q51 73 62 67 Q59 81 49 81 Q40 80 39 68 Z" fill="#12091f" stroke="#4c1d95" stroke-width="1.5"/>
         <path d="M41 69 L45 72 L49 69 L56 69 L59 72 L61 68" fill="#f8fafc"/>
         <ellipse cx="51" cy="78" rx="6.5" ry="3.2" fill="#32e853"/>
-
-        <!-- Braço Direito + Pergaminho Neon "?" -->
         <path d="M79 66 Q88 71 87 79" stroke="#25133d" stroke-width="5.5" stroke-linecap="round" fill="none"/>
         <rect x="78" y="81" width="14" height="17" rx="3" fill="#1e293b" stroke="#32e853" stroke-width="1.8"/>
         <text x="85" y="94" text-anchor="middle" fill="#80ff44" font-size="11" font-weight="900" font-family="sans-serif">?</text>
@@ -986,7 +796,6 @@
   <canvas id="recCanvas" class="hidden"></canvas>
 
   <div class="app" id="appRoot">
-    <!-- ==================== TELA INICIAL (SETUP) ==================== -->
     <div id="setup">
       <div class="top" style="justify-content: flex-end;">
         <div class="row">
@@ -995,7 +804,6 @@
         </div>
       </div>
 
-      <!-- LOGO BUG BANG -->
       <div class="hero-logo" aria-label="BUG BANG">
         <img src="logo.png" alt="BUG BANG" class="custom-logo-img" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
         <div class="logo-stage">
@@ -1020,17 +828,16 @@
         </div>
       </div>
 
-      <!-- COMO JOGAR (EXPANSÍVEL E LIMPO) -->
       <div class="howto-box">
         <button class="howto-toggle" onclick="toggleHowTo()">
           <span>📖 Como jogar BUG BANG</span>
           <span class="tag" id="howtoTag">Ver regras ▾</span>
         </button>
         <div class="howto-body hidden" id="howtoBody">
-          <div class="howto-step"><b>1.</b><span><b>Largada na Maneta:</b> todo jogador começa puxando a maneta de cassino (3s) para receber <b>1 Bug</b> (uma regra cômica contínua).</span></div>
-          <div class="howto-step"><b>2.</b><span><b>Aceita ou Jokenpô:</b> caiu um Bug? Escolha <b>Sim</b> para assumir ou <b>Não</b> para disputar Pedra, Papel e Tesoura com alguém — quem perder fica com o Bug (substituindo o anterior).</span></div>
-          <div class="howto-step"><b>3.</b><span><b>Perguntas com Todo Mundo Bugado:</b> com a roda inteira bugada, rolam <b>Fogo Direto</b> e <b>Roda Exposta</b>. Esqueceu seu Bug enquanto interagia? Aperte <b>Vacilou</b> (-1 ❤️, paga Prenda e gira um Bug novo).</span></div>
-          <div class="howto-step"><b>4.</b><span><b>Explosão BANG:</b> cada vacilo e rodada enche a barra do mascote. Em <b>4/4</b> (ou quando quiserem), dispare o <b>Modo Bang</b> para detonar a bomba com evento global + prenda explosiva!</span></div>
+          <div class="howto-step"><b>1.</b><span><b>Largada na Maneta:</b> todo jogador começa puxando a maneta de cassino (3s) para receber <b>1 Bug</b>.</span></div>
+          <div class="howto-step"><b>2.</b><span><b>Aceita ou Jokenpô:</b> caiu um Bug? Escolha <b>Sim</b> para assumir ou <b>Não</b> para disputar Pedra, Papel e Tesoura (substitui o Bug anterior).</span></div>
+          <div class="howto-step"><b>3.</b><span><b>Perguntas com Todo Mundo Bugado:</b> rolam <b>Fogo Direto</b> e <b>Roda Exposta</b>. Errou? <b>Vacilou</b> (-1 ❤️, prenda e novo Bug).</span></div>
+          <div class="howto-step"><b>4.</b><span><b>Explosão BANG:</b> em <b>4/4</b> (ou quando quiserem), dispare o <b>Modo Bang</b> para detonar a bomba com evento + prenda!</span></div>
         </div>
       </div>
 
@@ -1056,11 +863,10 @@
           <button class="btn-add" onclick="connectOnline(true)">Criar sala</button>
           <button class="soft" onclick="connectOnline(false)">Entrar</button>
         </div>
-        <div class="status" id="onlineStatus">Desconectado — conecte ao Supabase Realtime.</div>
+        <div class="status" id="onlineStatus">Desconectado — pronto para conectar no Supabase Realtime.</div>
         <div class="chips" id="onlineChips"></div>
       </div>
 
-      <!-- PAINEL DE MODOS COM O MASCOTE ESPIANDO SEM POLUIR -->
       <div class="mascot-peek-wrap">
         <div class="mascot-tip" id="mascotTip">Pavio aceso! Bora bugar a roda 💣</div>
         <div class="mascot-peek" onclick="pokeMascot()" title="Mascote Bug Bang">
@@ -1071,9 +877,10 @@
         </div>
 
         <div class="panel">
-          <div class="grid-2">
+          <div class="grid-mode">
             <button class="opt on" id="m-mesa" onclick="setMode('mesa')">Mesa / Bar</button>
             <button class="opt" id="m-rua" onclick="setMode('rua')">Carro / Fila</button>
+            <button class="opt" id="m-online" onclick="setMode('online')">Online</button>
           </div>
           <div class="grid-3">
             <button class="opt" id="p-off" onclick="setPun('off')">Só vidas</button>
@@ -1086,13 +893,12 @@
       <div class="dock">
         <button class="go" id="startBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="startGame()">COMEÇAR PARTIDA</button>
         <div class="feed-strip">
-          <span><b>1 Bug por pessoa</b> + perguntas e explosão Bang</span>
+          <span><b>1 Bug por pessoa</b> + 100+ cartas sem repetir</span>
           <span class="meter"><i id="beatBarSetup"></i></span>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TELA DE JOGO (ARENA) ==================== -->
     <div id="play" class="hidden">
       <div class="top">
         <button class="pill" onclick="back()">← Menu</button>
@@ -1103,7 +909,6 @@
         </div>
       </div>
 
-      <!-- MESMA LOGO DA TELA INICIAL (SEM R1) -->
       <div class="hero-logo in-arena" aria-label="BUG BANG">
         <img src="logo.png" alt="BUG BANG" class="custom-logo-img" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
         <div class="logo-stage">
@@ -1116,10 +921,8 @@
         </div>
       </div>
 
-      <!-- PLACAR (1 BUG POR PESSOA) -->
       <div class="scores" id="scores"></div>
 
-      <!-- BARRA CARGA DO BANG COM MINI-MASCOTE DISCRETO -->
       <div class="bang-bar" id="bangBar">
         <div class="mascot-mini" onclick="triggerBang()" title="Mascote Bomba — Clique para explodir no Bang!">
           <img src="mascote.png" alt="Mascote" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
@@ -1136,7 +939,6 @@
         </div>
       </div>
 
-      <!-- CARD CENTRAL + MANETA DE CASSINO LATERAL -->
       <div class="arena-stage">
         <div class="card-box">
           <div>
@@ -1149,7 +951,6 @@
 
           <div class="msg" id="msg">Puxe a maneta...</div>
 
-          <!-- CAIXINHA SIM OU NÃO -> JOKENPÔ -->
           <div id="duelArea" class="hidden">
             <div id="ynBox">
               <div class="sub">Vai aceitar e ficar com esse Bug?</div>
@@ -1159,7 +960,7 @@
               </div>
             </div>
             <div id="jkpBox" class="hidden">
-              <div class="sub" style="margin-bottom:6px;">Jogue Pedra, Papel e Tesoura! Quem perdeu fica com o Bug:</div>
+              <div class="sub" style="margin-bottom:6px;">Pedra, Papel e Tesoura! Quem perdeu fica com o Bug:</div>
               <div class="chips" id="duelBtns"></div>
               <div style="text-align:center; margin-top:6px;">
                 <button class="pill" onclick="backToYesNo()">← Voltar</button>
@@ -1168,7 +969,6 @@
           </div>
         </div>
 
-        <!-- MANETA DE CASSINO -->
         <div class="slot-lever" id="slotLever" onclick="pullCasinoLever()" title="Puxar maneta de Bug">
           <div class="lever-track">
             <div class="lever-arm"></div>
@@ -1191,10 +991,8 @@
     </div>
   </div>
 
-  <!-- ==================== OVERLAY DE EXPLOSÃO DO BANG + PRENDA ==================== -->
   <div class="bang-overlay hidden" id="bangOverlay">
     <div class="bang-flash"></div>
-
     <div class="explosion-stage" id="explosionStage">
       <div class="shock-ring"></div>
       <div class="shock-ring r2"></div>
@@ -1207,7 +1005,6 @@
         </svg>
       </div>
     </div>
-
     <div class="bang-reveal-card hidden" id="bangRevealCard">
       <div class="bang-reveal-head">💥 EXPLOSÃO BUG BANG!</div>
       <div class="bang-event-box" id="bangModalEvent">...</div>
@@ -1219,7 +1016,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL NEON (VACILO / REGRAS) ==================== -->
   <div class="modal-back hidden" id="neonModal">
     <div class="modal-card">
       <div class="modal-title" id="modalTitle">💥 Vacilou!</div>
@@ -1232,182 +1028,298 @@
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-    const SUPABASE_URL = "COLE_AQUI_SUA_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "COLE_AQUI_SUA_ANON_KEY";
+    const SUPABASE_URL = "https://qbgheyeluenosbtoqwmj.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_jZU6NLRyjj3H4ZhvU3zFsw_zHlt6rwY";
 
-    // ==================== CATÁLOGOS AMPLIADOS (SEM REPETIÇÃO) ====================
-    const BUGS_LEVES = [
-      { t: "Piscadinha fatal: toda vez que alguém olhar pra você, mande uma piscada lenta de sedução.", m: ["mesa", "rua"] },
-      { t: "Proibido dizer 'NÃO', 'SIM' e 'TIPO'. Se escapar um só, já era.", m: ["mesa", "rua"] },
-      { t: "Delay de 3s: trave congelado por 3 segundos antes de responder qualquer pergunta.", m: ["mesa", "rua"] },
-      { t: "Advogado do caos: defenda com unhas e dentes qualquer absurdo que a pessoa à sua direita falar.", m: ["mesa", "rua"] },
-      { t: "Riso de vilão rico: proibido rir mostrando os dentes (tampe a boca fazendo 'hohoho').", m: ["mesa", "rua"] },
-      { t: "Fofoqueira de plantão: só fale sussurrando e olhando pros lados como segredo de Estado.", m: ["mesa", "rua"] },
-      { t: "Foco errado: proibido olhar nos olhos; fale encarando fixamente a testa ou a orelha da pessoa.", m: ["mesa", "rua"] },
-      { t: "Subordinado: antes de beber um gole ou tocar no celular, peça 'autoriza, chefia?' pra esquerda.", m: ["mesa"] },
-      { t: "Sotaque gringo: fale português enrolando o 'R' como um gringo recém-chegado.", m: ["mesa", "rua"] },
-      { t: "Suspiro dramático: termine toda frase soltando um suspiro longo ou 'ai, que perigo'.", m: ["mesa", "rua"] },
-      { t: "Mãos ocupadas: você só pode falar enquanto estiver segurando o próprio queixo como pensador.", m: ["mesa", "rua"] },
-      { t: "Fiscal de hidratação: toda vez que alguém beber algo, diga 'hidrata mesmo, guerreiro(a)'.", m: ["mesa"] },
-      { t: "Eco irritante: repita as duas últimas palavras de quem falou imediatamente antes de você.", m: ["mesa", "rua"] },
-      { t: "Sem nomes: proibido chamar qualquer pessoa pelo nome; use só 'docinho', 'fera' ou 'meu ex'.", m: ["mesa", "rua"] },
-      { t: "Coach quântico: transforme qualquer resposta sua numa lição de moral milionária.", m: ["mesa", "rua"] },
-      { t: "Dublagem atrasada: mexa a boca sem som por 1 segundo antes de soltar a voz.", m: ["mesa", "rua"] },
-      { t: "Locutor de futebol: narre em tom épico qualquer movimento brusco na mesa.", m: ["mesa", "rua"] },
-      { t: "Mordomo britânico: trate todo mundo por 'Vossa Excelência' antes de responder.", m: ["mesa", "rua"] },
-      { t: "Estátua de museu: proibido mexer as mãos ou gesticular enquanto estiver falando.", m: ["mesa", "rua"] },
-      { t: "Detetive desconfiado: estreite os olhos e diga 'isso aí tá mal contado' ao fim das respostas alheias.", m: ["mesa", "rua"] },
-      { t: "Cantor de chuveiro: fale a última palavra de cada frase sua cantando em ritmo sertanejo.", m: ["mesa", "rua"] },
-      { t: "Alergia a celular: se encostar no seu celular sem cruzar os dedos antes, toma vacilo.", m: ["mesa"] },
-      { t: "Terceira pessoa: proibido dizer 'EU'; refira-se a si mesmo apenas pelo próprio nome.", m: ["mesa", "rua"] },
-      { t: "Jurado de reality: dê uma nota de 0 a 10 para toda resposta que alguém der na roda.", m: ["mesa", "rua"] },
-      { t: "Sorriso colado: você precisa manter um sorriso largo de comercial de pasta de dente até quando levar bronca.", m: ["mesa", "rua"] },
-      { t: "Realeza cansada: abane o rosto com a mão toda vez que dirigirem a palavra a você.", m: ["mesa", "rua"] },
-      { t: "Tradutor simultâneo: invente uma palavra em 'idioma alienígena' antes de responder em português.", m: ["mesa", "rua"] },
-      { t: " Brinde fantasma: faça gesto de tim-tim no ar antes de começar qualquer frase.", m: ["mesa"] }
+    const ALL_MODES = ["mesa", "rua", "online"];
+    const PRESENCIAL_MODES = ["mesa", "rua"];
+    const ONLINE_ONLY = ["online"];
+
+    const BUG_LEVE_TEMPLATES = [
+      "Piscadinha fatal: toda vez que alguém falar com você, mande uma piscada lenta.",
+      "Proibido dizer 'NÃO', 'SIM' e 'TIPO'. Escapou um, já era.",
+      "Delay de 3s: trave congelado por 3 segundos antes de responder qualquer coisa.",
+      "Advogado do caos: defenda com unhas e dentes qualquer absurdo que a pessoa à direita falar.",
+      "Riso de vilão rico: proibido rir mostrando os dentes (tampe a boca fazendo 'hohoho').",
+      "Fofoqueira de plantão: só fale sussurrando como se fosse segredo de Estado.",
+      "Foco errado: proibido olhar pros olhos/câmera; fale encarando a testa ou o canto da tela.",
+      "Sotaque gringo: fale português enrolando o 'R' como gringo recém-chegado.",
+      "Suspiro dramático: termine toda frase com um suspiro longo ou 'ai, que perigo'.",
+      "Mãos ocupadas: só fale segurando o próprio queixo como pensador.",
+      "Eco irritante: repita as duas últimas palavras de quem falou antes de você.",
+      "Sem nomes: proibido chamar alguém pelo nome; use só 'docinho', 'fera' ou 'meu ex'.",
+      "Coach quântico: transforme qualquer resposta numa lição de moral milionária.",
+      "Dublagem atrasada: mexa a boca sem som por 1 segundo antes de soltar a voz.",
+      "Locutor de futebol: narre em tom épico qualquer movimento brusco.",
+      "Mordomo britânico: trate todo mundo por 'Vossa Excelência' antes de responder.",
+      "Estátua: proibido gesticular ou mexer as mãos enquanto fala.",
+      "Detetive desconfiado: estreite os olhos e diga 'isso aí tá mal contado'.",
+      "Cantor de chuveiro: cante a última palavra de cada frase em ritmo sertanejo.",
+      "Terceira pessoa: proibido dizer 'EU'; chame a si mesmo pelo próprio nome.",
+      "Jurado de reality: dê nota de 0 a 10 para toda resposta da roda.",
+      "Sorriso colado: mantenha sorriso de comercial até quando levar bronca.",
+      "Realeza cansada: abane o rosto com a mão toda vez que falarem com você.",
+      "Tradutor alienígena: invente uma palavra sem sentido antes de responder.",
+      "Rádio chiando: finja interferência quando quiser ganhar tempo.",
+      "Narrador de documentário: fale como se explicasse um animal raro.",
+      "Repórter urgente: comece toda fala com 'AO VIVO, plantão da rodada!'.",
+      "Juiz de VAR: peça 'revisão no monitor' antes de concordar com qualquer acusação.",
+      "Político em campanha: responda tudo desviando para 'infraestrutura e transparência'.",
+      "Poeta sofrido: termine frases com uma rima forçada e ruim.",
+      "Dublê de ação: faça som de impacto antes de começar a falar.",
+      "Vendedor de TV: use 'mas espere, tem mais!' antes de completar seu raciocínio.",
+      "Cronista esportivo: chame qualquer erro alheio de 'frango histórico'.",
+      "Filósofo de boteco: feche os olhos e diga 'é sobre isso' após responder.",
+      "Testemunha de defesa: jure 'pela minha mãe' antes de qualquer opinião.",
+      "Sussurro ASMR: fale bem baixo por toda a rodada.",
+      "Modo robô: responda com pausas mecânicas e tom flat.",
+      "Defensor do absurdo: concorde com a teoria mais sem pé nem cabeça da roda.",
+      "Pergunta eco: repita a pergunta em tom de dúvida antes de responder.",
+      "Câmera lenta: fale arrastando as vogais como se estivesse em 0.5x."
     ];
 
-    const BUGS_PESADOS = [
-      { t: "Modo Gado Supremo: toda vez que a pessoa à sua esquerda falar, morda o lábio e diga 'para que eu tenho fraco'.", m: ["mesa", "rua"] },
-      { t: "Celular na Roda: deixe seu celular desbloqueado na tela inicial virado pra cima na mesa enquanto durar seu bug.", m: ["mesa"] },
-      { t: "Carente crônico: termine TODA frase sua olhando pra alguém e perguntando 'mas você me pegaria hoje?'.", m: ["mesa", "rua"] },
-      { t: "Réu confesso: proibido se defender; qualquer acusação sobre você, responda 'pior que é verdade, eu não presto'.", m: ["mesa", "rua"] },
-      { t: "Voz de quarto: só responda às pessoas fazendo voz rouca de sussurro sensual de madrugada.", m: ["mesa", "rua"] },
-      { t: "Coleira curta: antes de beber, levantar ou rir alto, peça 'deixa eu, minha vida?' pra quem jogou antes de você.", m: ["mesa", "rua"] },
-      { t: "Saudade do ex: sempre que alguém citar romance, beijo ou festa, suspire e diga 'tudo me lembra ela(e)...'.", m: ["mesa", "rua"] },
-      { t: "Toque íntimo: só dirija a palavra a alguém encostando um dedo no ombro da pessoa com olhar 43.", m: ["mesa"] },
-      { t: "Indireta viva: toda vez que você rir, aponte pra alguém da roda e solte 'eu sei o que você fez, viu?'.", m: ["mesa", "rua"] },
-      { t: "Apelido humilhante: a mesa escolhe um apelido ridículo agora. Se atender pelo nome real, vacilou.", m: ["mesa", "rua"] },
-      { t: "Flertador de centavos: antes de responder qualquer um, solte um elogio físico descarado pra pessoa.", m: ["mesa", "rua"] },
-      { t: "Sem esconderijo: proibido cruzar os braços ou tapar o rosto quando ficar com vergonha.", m: ["mesa", "rua"] },
-      { t: "Ex-tóxico dramático: comece toda frase dizendo 'não quero brigar, mas você sempre faz isso comigo...'.", m: ["mesa", "rua"] },
-      { t: "Olhar predador: mantenha contato visual sem desviar enquanto falarem com você. Desviou, vacilou.", m: ["mesa", "rua"] },
-      { t: "Pedinte de beijo: toda vez que alguém errar ou beber, faça biquinho na direção da pessoa por 2 segundos.", m: ["mesa", "rua"] },
-      { t: "Sinceridade ácida: proibido concordar educadamente; dê sempre uma resposta atravessada.", m: ["mesa", "rua"] },
-      { t: "Fã número 1: aplauda devagar e diga 'lindo(a) e inteligente' sempre que a pessoa à sua frente terminar de falar.", m: ["mesa", "rua"] },
-      { t: "Ciumento possessivo: toda vez que duas pessoas rirem juntas, pergunte 'tão rindo do quê? Já tão de rolo?'.", m: ["mesa", "rua"] },
-      { t: "Confissão ocular: antes de responder sim ou não, olhe fixamente para a boca da pessoa por 2 segundos.", m: ["mesa", "rua"] },
-      { t: "Tentação da mesa: sente inclinado pra frente apoiando o rosto nas duas mãos olhando apaixonado pra quem fala.", m: ["mesa"] },
-      { t: "Arrependido da noite: termine suas frases dizendo '...mas se der errado a culpa é do álcool'.", m: ["mesa", "rua"] },
-      { t: "Fiscal de química: sempre que alguém responder uma pergunta, diga se você sentiu tensão sexual ou não.", m: ["mesa", "rua"] },
-      { t: "Submisso VIP: chame quem tem mais vidas na mesa de 'meu patrão / minha patroa' em toda resposta.", m: ["mesa", "rua"] },
-      { t: "Sem filtro facial: proibido desviar o olhar quando citarem seu nome ou contatinho.", m: ["mesa", "rua"] }
+    const BUG_PESADO_TEMPLATES = [
+      "Modo Gado Supremo: toda vez que a pessoa à esquerda falar, morda o lábio e diga 'pra que eu tenho fraco'.",
+      "Carente crônico: termine TODA frase perguntando 'mas você me pegaria hoje?'.",
+      "Réu confesso: proibido se defender; responda 'pior que é verdade, eu não presto'.",
+      "Voz de quarto: responda sempre com voz rouca de sussurro de madrugada.",
+      "Saudade do ex: ao ouvir romance, beijo ou festa, suspire e diga 'tudo me lembra ela(e)...'.",
+      "Indireta viva: ao rir, aponte pra alguém e solte 'eu sei o que você fez, viu?'.",
+      "Apelido humilhante: a roda escolhe um apelido ridículo; atender pelo nome real = vacilo.",
+      "Flertador de centavos: solte um elogio físico descarado antes de responder.",
+      "Sem esconderijo: proibido cruzar os braços ou tapar o rosto com vergonha.",
+      "Ex-tóxico: comece toda frase com 'não quero brigar, mas você sempre faz isso...'.",
+      "Olhar predador: mantenha contato visual sem desviar enquanto falam com você.",
+      "Pedinte de beijo: toda vez que alguém errar, faça biquinho por 2 segundos.",
+      "Sinceridade ácida: proibido concordar educadamente; dê resposta atravessada.",
+      "Fã número 1: bata palmas devagar e diga 'lindo(a) e inteligente' após a fala alheia.",
+      "Ciumento possessivo: se dois rirem juntos, pergunte 'já tão de rolo?'.",
+      "Confissão ocular: encare a boca/lente por 2 segundos antes de responder.",
+      "Arrependido da noite: termine frases com '...se der errado, a culpa é do álcool'.",
+      "Fiscal de química: avalie se houve 'tensão sexual' após cada resposta.",
+      "Submisso VIP: chame quem tem mais ❤️ de 'meu patrão / patroa'.",
+      "Sem filtro facial: proibido desviar o olhar quando citarem seu nome ou ex.",
+      "Promessa perigosa: toda vez que errar uma palavra, diga 'eu mereço castigo'.",
+      "Modo stalker assumido: cite um detalhe aleatório como se soubesse tudo.",
+      "Culpado profissional: assuma 'fui eu' antes de saberem qual foi a acusação.",
+      "Coração partido: finja chorar por 2 segundos sempre que levarem o seu Bug na brincadeira.",
+      "Dono do deboche: solte 'coitado(a), tenta de novo' após toda resposta fraca."
     ];
 
-    const INDISCREET_ASKS = [
-      { t: "Se fosse obrigado(a) a beijar alguém desta roda agora e bloquear outra pessoa pra sempre, quem seriam os dois?", m: ["mesa", "rua"] },
-      { t: "Quem aqui da roda você já imaginou pegando no sigilo (ou pegaria fácil numa noite de bebedeira)?", m: ["mesa", "rua"] },
-      { t: "Qual foi o lugar mais arriscado ou absurdo onde você já transou ou deu uns amassos pesados?", m: ["mesa", "rua"] },
-      { t: "Você já traiu, foi amante sabendo ou ficou com ex/contatinho de amigo(a)? Entrega a história.", m: ["mesa", "rua"] },
-      { t: "Se espelhassem suas conversas arquivadas na parede agora, qual nome acabaria com a sua paz?", m: ["mesa", "rua"] },
-      { t: "Qual foi a maior canalhice emocional que você já fez com alguém que gostava de verdade de você?", m: ["mesa", "rua"] },
-      { t: "Quem desta roda faz mais pose de santo(a), mas você sabe que não presta no off?", m: ["mesa", "rua"] },
-      { t: "Qual foi a maior vergonha ou falha que já aconteceu com você na hora H?", m: ["mesa", "rua"] },
-      { t: "Qual foi a coisa mais humilhante que você já fez só porque estava com muito tesão ou apego?", m: ["mesa", "rua"] },
-      { t: "Olhando pra roda: quem você acha que entrega tudo na cama e quem tem cara de ser só marketing?", m: ["mesa", "rua"] },
-      { t: "Qual nude (enviado ou recebido) já te deu suor frio de medo de vazar?", m: ["mesa", "rua"] },
-      { t: "Qual foi a mentira mais suja que você inventou pra ir embora logo depois de ficar com alguém?", m: ["mesa", "rua"] },
-      { t: "Quem do nosso círculo social você não suporta, mas sorri e abraça por pura falsidade?", m: ["mesa", "rua"] },
-      { t: "Qual foi a recaída mais patética que você escondeu dos amigos pra não levar esporro?", m: ["mesa", "rua"] },
-      { t: "Qual é o fetiche ou curiosidade que você nunca teve coragem de pedir pra um contatinho?", m: ["mesa", "rua"] },
-      { t: "Qual foi o motivo mais raso ou cruel pelo qual você deu ghosting em alguém?", m: ["mesa", "rua"] },
-      { t: "Você já fingiu orgasmo, fingiu sentimento ou usou alguém só pra fazer ciúme em outra pessoa?", m: ["mesa", "rua"] },
-      { t: "Qual foi o maior valor em dinheiro que você gastou à toa só pra tentar impressionar alguém?", m: ["mesa", "rua"] },
-      { t: "Se seu último ex te avaliasse de 0 a 10 hoje, qual seria a pior crítica real que faria?", m: ["mesa", "rua"] },
-      { t: "Quem foi a pessoa mais improvável ou proibida com quem você já teve um sonho erótico?", m: ["mesa", "rua"] },
-      { t: "Qual mensagem você apagou recentemente antes de enviar porque ia destruir sua reputação?", m: ["mesa", "rua"] },
-      { t: "Quem aqui da mesa você levaria pra uma noite sem regras se ninguém nunca fosse descobrir?", m: ["mesa", "rua"] },
-      { t: "Qual foi a maior stalkeada psicopata que você já deu e descobriu algo que não devia?", m: ["mesa", "rua"] },
-      { t: "Você já ficou com duas pessoas do mesmo grupo na mesma semana sem elas saberem?", m: ["mesa", "rua"] },
-      { t: "Qual é a maior red flag sua que você esconde no primeiro mês ficando com alguém?", m: ["mesa", "rua"] },
-      { t: "Quem foi o maior 'erro de uma noite só' que até hoje você nega quando perguntam?", m: ["mesa", "rua"] },
-      { t: "Se pudesse ler as DMs do Instagram de uma pessoa desta roda por 1 minuto, de quem seria?", m: ["mesa", "rua"] },
-      { t: "Qual elogio você faz da boca pra fora, mas no fundo acha o contrário?", m: ["mesa", "rua"] },
-      { t: "Qual foi o áudio ou mensagem mais bêbado(a) e humilhante que você já mandou de madrugada?", m: ["mesa", "rua"] },
-      { t: "Entre as pessoas da roda, quem você acha que cairia mais fácil num papo seu hoje?", m: ["mesa", "rua"] }
-    ];
+    function buildBugCatalog(templates, onlineExtras, presencialExtras) {
+      const list = [];
+      for (const t of templates) {
+        list.push({ t, m: ALL_MODES });
+        list.push({ t: `${t} (Valendo até o próximo giro!)`, m: ALL_MODES });
+      }
+      for (const t of presencialExtras) {
+        list.push({ t, m: PRESENCIAL_MODES });
+        list.push({ t: `${t} (Sem vacilar na mesa!)`, m: PRESENCIAL_MODES });
+      }
+      for (const t of onlineExtras) {
+        list.push({ t, m: ONLINE_ONLY });
+        list.push({ t: `${t} (Na call ou no chat!)`, m: ONLINE_ONLY });
+      }
+      return list;
+    }
 
-    const TALKS = [
-      "NO 3 APONTEM O DEDO: quem aqui cairia na lábia de um ex tóxico hoje mesmo se recebesse 'oi, sumido(a)'?",
-      "NO 3 APONTEM O DEDO: quem desta roda não duraria 2 minutos com a galeria do celular aberta na mão do grupo?",
-      "CONFISSÃO RELÂMPAGO: cada um fala o maior 'livramento' que já beijou e hoje sente arrepio só de lembrar.",
-      "NO 3 APONTEM O DEDO: quem aqui é o maior 'late muito e não morde nada' na hora do flerte?",
-      "RODA DA DISCÓRDIA: qual casal conhecido todo mundo finge que apoia, mas sabe que é cilada?",
-      "CONFISSÃO RELÂMPAGO: qual é a coisa que mais te broxa instantaneamente num encontro?",
-      "NO 3 APONTEM O DEDO: quem da mesa seria o primeiro a virar amante de rico(a) sem peso na consciência?",
-      "CONFISSÃO RELÂMPAGO: qual foi o maior papelão que cada um aqui já deu por ciúme ou bebida?",
-      "NO 3 APONTEM O DEDO: quem aqui tem o dedo mais podre pra escolher gente problemática?",
-      "SEM FILTRO: cada um revela há quanto tempo está na seca ou qual foi o último rolo duvidoso.",
-      "NO 3 APONTEM O DEDO: quem da roda mente melhor olhando nos olhos?",
-      "CONFISSÃO RELÂMPAGO: qual foi a desculpa mais esfarrapada que cada um já deu pra furar um rolê?",
-      "NO 3 APONTEM O DEDO: se o grupo fosse preso junto hoje, quem entregaria todo mundo primeiro no interrogatório?",
-      "CONFISSÃO RELÂMPAGO: qual famoso(a) ou conhecido(a) de gosto duvidoso é o seu 'crush vergonha alheia'?",
-      "NO 3 APONTEM O DEDO: quem aqui se apaixona em 48 horas por qualquer migalha de atenção?",
-      "RODA EXPOSTA: cada um diz uma primeira impressão errada (ou ácida) que teve de alguém aqui quando conheceu."
+    const BUGS_LEVES = buildBugCatalog(
+      BUG_LEVE_TEMPLATES,
+      [
+        "Microfone de lata: aproxime o fone e responda como se falasse de dentro de um balde.",
+        "Legenda ao vivo: digite a palavra-chave da sua resposta no chat antes de falar.",
+        "Frame drop: finja que sua câmera travou por 2 segundos sempre que levarem um fora.",
+        "Reação atrasada: mande uma reação/emoji na call 3 segundos depois de todo mundo.",
+        "Compartilha o clima: descreva a parede atrás de você como cenário de cinema."
+      ],
+      [
+        "Subordinado: antes de beber ou pegar no celular, peça 'autoriza, chefia?' pra esquerda.",
+        "Fiscal de hidratação: toda vez que alguém beber algo, diga 'hidrata mesmo, guerreiro(a)'.",
+        "Alergia a celular: encostou no celular sem cruzar os dedos antes, vacilou.",
+        "Brinde fantasma: faça tim-tim no ar antes de começar qualquer frase.",
+        "Celular virado: deixe a tela bloqueada pra baixo até perder o Bug."
+      ]
+    );
+
+    const BUGS_PESADOS = buildBugCatalog(
+      BUG_PESADO_TEMPLATES,
+      [
+        "DM exposta: antes de responder, diga qual foi a última reação que você mandou nos Stories.",
+        "Modo live de madrugada: fale como streamer pedindo 'presente/PIX' pra sobreviver na call.",
+        "Chamada fantasma: finja que entrou uma ligação do seu ex no meio da resposta.",
+        "Filtro mental: aja como se estivesse usando filtro de beleza máximo o tempo todo.",
+        "Confissão no chat: escreva 'EU ERREI' no chat toda vez que alguém rir de você."
+      ],
+      [
+        "Celular na roda: deixe o celular desbloqueado na tela inicial virado pra cima na mesa.",
+        "Toque íntimo: só dirija a palavra encostando um dedo no ombro de quem fala.",
+        "Tentação da mesa: incline-se apoiando o rosto nas duas mãos olhando pra quem fala."
+      ]
+    );
+
+    const ASK_BASES = [
+      "Se fosse obrigado(a) a beijar alguém desta roda e bloquear outra pessoa, quem seriam?",
+      "Quem aqui você já imaginou pegando no sigilo?",
+      "Qual foi o lugar mais arriscado onde você já ficou ou deu amassos?",
+      "Você já traiu, foi amante sabendo ou ficou com ex de amigo(a)?",
+      "Se espelhassem suas conversas arquivadas agora, qual nome acabaria com a sua paz?",
+      "Qual foi a maior canalhice emocional que você já fez?",
+      "Quem desta roda faz mais pose de santo(a), mas não presta no off?",
+      "Qual foi a maior vergonha ou falha que já aconteceu com você na hora H?",
+      "Qual foi a coisa mais humilhante que você já fez por tesão ou apego?",
+      "Quem você acha que entrega tudo na cama e quem é só marketing?",
+      "Qual nude já te deu suor frio de medo de vazar?",
+      "Qual foi a mentira mais suja pra ir embora logo depois de ficar com alguém?",
+      "Quem do círculo social você não suporta, mas sorri na frente?",
+      "Qual foi a recaída mais patética que você escondeu dos amigos?",
+      "Qual fetiche ou curiosidade você nunca teve coragem de pedir?",
+      "Qual foi o motivo mais raso pelo qual você deu ghosting?",
+      "Você já fingiu sentimento ou usou alguém pra fazer ciúme?",
+      "Qual foi o maior valor gasto à toa tentando impressionar alguém?",
+      "Qual seria a pior crítica real do seu último ex hoje?",
+      "Com quem da roda você teria um sonho proibido?",
+      "Qual mensagem você apagou antes de enviar pra não destruir sua reputação?",
+      "Quem você levaria pra uma noite sem regras se ninguém descobrisse?",
+      "Qual foi a maior stalkeada que você deu e achou o que não devia?",
+      "Já ficou com duas pessoas do mesmo grupo na mesma semana?",
+      "Qual é a sua maior red flag no primeiro mês?",
+      "Qual 'erro de uma noite só' você nega até hoje?",
+      "De quem da roda você leria as DMs por 1 minuto?",
+      "Qual elogio você faz da boca pra fora?",
+      "Qual foi a mensagem mais bêbada que você já mandou de madrugada?",
+      "Quem aqui cairia mais fácil no seu papo hoje?",
+      "Qual foi o fora mais cruel que você já deu?",
+      "Qual foi a mentira mais longa que você já sustentou num relacionamento?",
+      "Você já deu em cima de alguém que namorava?",
+      "Qual foi o pior date da sua vida em 1 frase?",
+      "Quem aqui tem mais cara de ter perfil fake?",
+      "Qual segredo seu faria seu grupo mudar de assunto na hora?",
+      "Você já voltou com ex só por carência?",
+      "Qual foi a coisa mais impulsiva que você fez por ciúme?"
     ];
+    const ASK_ANGLES = [
+      "Entrega os detalhes sem cortar nada.",
+      "Responda em 10 segundos sem fugir.",
+      "Vale citar nomes ou iniciais?",
+      "Sem 'depende' — manda a real."
+    ];
+    const INDISCREET_ASKS = [];
+    for (const base of ASK_BASES) {
+      for (const ang of ASK_ANGLES) INDISCREET_ASKS.push({ t: `${base} ${ang}`, m: ALL_MODES });
+    }
+
+    const TALK_BASES = [
+      "NO 3 APONTEM O DEDO: quem cairia na lábia de um ex tóxico hoje?",
+      "NO 3 APONTEM O DEDO: quem não duraria 2 minutos com a galeria aberta?",
+      "CONFISSÃO RELÂMPAGO: o maior livramento que já beijou.",
+      "NO 3 APONTEM O DEDO: quem late muito e não morde nada no flerte?",
+      "RODA DA DISCÓRDIA: qual casal todo mundo finge apoiar, mas é cilada?",
+      "CONFISSÃO RELÂMPAGO: o que mais te broxa num encontro?",
+      "NO 3 APONTEM O DEDO: quem viraria amante de rico(a) sem peso na consciência?",
+      "CONFISSÃO RELÂMPAGO: o maior papelão por ciúme ou bebida.",
+      "NO 3 APONTEM O DEDO: quem tem o dedo mais podre pra gente problemática?",
+      "SEM FILTRO: há quanto tempo está na seca ou qual foi o último rolo?",
+      "NO 3 APONTEM O DEDO: quem mente melhor olhando nos olhos?",
+      "CONFISSÃO RELÂMPAGO: a desculpa mais esfarrapada pra furar rolê.",
+      "NO 3 APONTEM O DEDO: quem entregaria todo mundo primeiro num interrogatório?",
+      "CONFISSÃO RELÂMPAGO: seu 'crush vergonha alheia' famoso ou conhecido.",
+      "NO 3 APONTEM O DEDO: quem se apaixona em 48h por migalha de atenção?",
+      "RODA EXPOSTA: primeira impressão mais ácida de alguém aqui.",
+      "NO 3 APONTEM O DEDO: quem manda mais indireta disfarçada de meme?",
+      "CONFISSÃO RELÂMPAGO: qual foi o pior vácuo que você já tomou?",
+      "NO 3 APONTEM O DEDO: quem sobreviveria menos num reality de pegação?",
+      "CONFISSÃO RELÂMPAGO: qual foi o maior 'fui moleque/fui otário' do seu histórico?",
+      "NO 3 APONTEM O DEDO: quem esconde melhor um contatinho fixo?",
+      "CONFISSÃO RELÂMPAGO: qual regra de relacionamento você já quebrou?",
+      "NO 3 APONTEM O DEDO: quem tem mais chance de mandar 'oi sumido' às 3h?",
+      "RODA EXPOSTA: qual foi a maior fofoca que você repassou sabendo que era duvidosa?",
+      "NO 3 APONTEM O DEDO: quem gastaria dinheiro que não tem num encontro?",
+      "CONFISSÃO RELÂMPAGO: qual foi o elogio mais estranho que já recebeu?"
+    ];
+    const TALKS = [];
+    for (const base of TALK_BASES) {
+      for (const ang of ASK_ANGLES) TALKS.push(`${base} ${ang}`);
+    }
 
     const BANG_EVENTS = [
-      { t: "💥 TROCA DE PODRES: os Bugs de todo mundo giraram automaticamente para a pessoa da direita AGORA!", fx: "rotateRight" },
-      { t: "💥 EMBARALHAMENTO CAÓTICO: a bomba misturou os Bugs ativos entre todos os jogadores da roda!", fx: "shuffleBugs" },
-      { t: "💥 BLITZ DA LUPA: todo mundo mostra os 3 últimos perfis buscados no Instagram pra pessoa à esquerda! Quem recusar cumpre a Prenda Explosiva abaixo!", fx: "none" },
-      { t: "💥 ROLETA DO EXPOSED: no 3-2-1 apontem o dedo! O mais votado paga a Prenda Explosiva abaixo imediatamente!", fx: "none" },
-      { t: "💥 PERGUNTA SEM LIMITE: quem tem menos ❤️ faz UMA pergunta sem filtro pra qualquer um. Se o alvo pipocar, paga a Prenda Explosiva!", fx: "none" },
-      { t: "💥 DUELO KAMIKAZE: o jogador da vez escolhe um rival pro Jokenpô de 1 tiro só — quem perder leva -1 ❤️ e cumpre a Prenda Explosiva!", fx: "none" },
-      { t: "💥 TRIBUNAL DO SABONETE: apontem quem está jogando mais 'morno' na mesa. O escolhido encara a Prenda Explosiva agora!", fx: "none" },
-      { t: "💥 ESPELHO INVERTIDO: os Bugs da mesa foram invertidos de ponta a ponta e o mais votado da roda paga a Prenda Explosiva!", fx: "reverseBugs" }
+      { t: "💥 TROCA DE PODRES: os Bugs de todo mundo giraram para a direita AGORA!", fx: "rotateRight" },
+      { t: "💥 EMBARALHAMENTO CAÓTICO: a bomba misturou os Bugs ativos da roda!", fx: "shuffleBugs" },
+      { t: "💥 ESPELHO INVERTIDO: os Bugs da mesa foram invertidos de ponta a ponta!", fx: "reverseBugs" },
+      { t: "💥 BLITZ DA LUPA: mostrem os 3 últimos perfis buscados (ou compartilhem tela). Quem recusar paga a Prenda!", fx: "none" },
+      { t: "💥 ROLETA DO EXPOSED: no 3-2-1 apontem o dedo! O mais votado paga a Prenda Explosiva!", fx: "none" },
+      { t: "💥 PERGUNTA SEM LIMITE: quem tem menos ❤️ faz UMA pergunta sem filtro.", fx: "none" },
+      { t: "💥 DUELO KAMIKAZE: o jogador da vez escolhe um rival no Jokenpô — quem perder leva -1 ❤️ e a Prenda!", fx: "none" },
+      { t: "💥 TRIBUNAL DO SABONETE: apontem quem está jogando mais morno. O escolhido encara a Prenda!", fx: "none" }
     ];
 
-    const PUNS = {
-      off: [
-        "Perdeu 1 ❤️ na explosão! Segue o jogo com sangue nos olhos.",
-        "Impacto direto: -1 ❤️ no placar da rodada."
-      ],
-      leve: [
-        "Mande um áudio no grupo de amigos suspirando de cansaço por 3 segundos sem explicar nada.",
-        "Fique fazendo pose dramática de capa de novela até a próxima pergunta terminar.",
-        "Elogie 3 detalhes do rosto de quem te dedurou olhando nos olhos sem rir.",
-        "Deixe a pessoa à direita escolher uma palavra proibida extra pra você por 2 rodadas.",
-        "Conte em 15 segundos o fora mais humilhante que você já levou.",
-        "Imite exatamente a cara e o jeito que você faz quando está dando em cima de alguém.",
-        "Fale pelos próximos 60 segundos como narrador de trailer de filme de ação.",
-        "Mostre a última foto comum (sem ser print bancário) que você tirou na câmera.",
-        "Faça uma declaração de amor exagerada e dramática para o copo ou objeto na sua frente.",
-        "Deixe a roda escolher um emoji para você mandar sem contexto pro 3º amigo do seu WhatsApp."
-      ],
-      pesada: [
-        "ROLETA DO DIRECT: deixe a pessoa à direita mandar 'Tive um sonho impublicável com você 👀' pra alguém entre seus 10 primeiros chats/DMs.",
-        "GALERIA RUSSA: abra a galeria de fotos e deixe o jogador da vez rolar pra cima por 5 segundos.",
-        "LIGAÇÃO KAMIKAZE: ligue no viva-voz pra um ex ou contatinho recente até chamar 3 vezes (se atender, improvise!).",
-        "LUPA EXPOSTA: mostre pra roda os últimos 5 perfis na busca do seu Instagram ou TikTok.",
-        "ARQUIVADAS ABERTO: abra as conversas arquivadas do WhatsApp e leia as últimas 2 mensagens do primeiro chat.",
-        "STORY DOS MELHORES AMIGOS: poste uma selfie fazendo bico nos Melhores Amigos escrito 'aceito currículo pra ser feito(a) de trouxa' por 15 min.",
-        "PIX OU VERDADE CRUA: mande R$ 5 no Pix pra quem te pegou no pulo (ou pague um gole) OU responda qualquer pergunta íntima sem filtro.",
-        "ÁUDIO PROIBIDO: grave 4s sussurrando 'hoje eu tô um perigo' e mande pro contato solteiro que a esquerda escolher.",
-        "FOGO NO STORY: deixe a mesa reagir com 🔥 nos 2 primeiros Stories de contatinhos/solteiros que aparecerem no seu Instagram.",
-        "BLOCO DE NOTAS: abra o app Notas do celular e leia em voz alta a anotação mais estranha ou desabafo salvo lá.",
-        "BEIJO, DOSE OU SANGUE: dê um beijo no rosto/pescoço (ou selinho consensual) em alguém da roda, vire um gole OU perca +1 ❤️ extra.",
-        "ÚLTIMO PRINT: mostre pra mesa o último print de conversa que está salvo na sua galeria agora."
-      ]
-    };
+    const PUN_OFF = [
+      "Perdeu 1 ❤️ na explosão! Segue o jogo.",
+      "Impacto direto: -1 ❤️ no placar.",
+      "Bomba pegou em cheio: -1 ❤️ e sem choro.",
+      "Sobreviveu por pouco, mas perdeu 1 ❤️."
+    ];
+    const PUN_LEVE_BASE = [
+      "Mande um áudio suspirando de cansaço por 3s sem explicar nada.",
+      "Faça pose dramática até a próxima rodada começar.",
+      "Elogie 3 detalhes de quem te dedurou sem rir.",
+      "Deixe a direita escolher uma palavra proibida por 2 rodadas.",
+      "Conte em 15s o fora mais humilhante que já levou.",
+      "Imite como você age flertando.",
+      "Fale por 60s como narrador de trailer de ação.",
+      "Mostre a última foto comum da câmera (ou tela).",
+      "Faça declaração dramática para um objeto por perto.",
+      "Escolha um emoji pra mandar sem contexto ao 3º chat."
+    ];
+    const PUN_PESADA_BASE = [
+      "ROLETA DO DIRECT: mande 'Tive um sonho impublicável com você 👀' pra alguém do top 10.",
+      "GALERIA RUSSA: role a galeria/tela por 5s sob fiscalização da roda.",
+      "LIGAÇÃO KAMIKAZE: ligue no viva-voz pra um ex/contatinho até 3 toques.",
+      "LUPA EXPOSTA: mostre os últimos 5 perfis buscados no Instagram/TikTok.",
+      "ARQUIVADAS ABERTO: abra as arquivadas e leia as 2 últimas mensagens do 1º chat.",
+      "STORY MELHORES AMIGOS: poste selfie fazendo bico com 'aceito currículo de trouxa' por 15min.",
+      "PIX OU VERDADE: R$ 5 / gole pra quem pegou no pulo OU responda pergunta sem filtro.",
+      "ÁUDIO PROIBIDO: grave 4s sussurrando 'hoje eu tô um perigo' pro contato escolhido.",
+      "FOGO NO STORY: reaja com 🔥 nos 2 primeiros Stories de solteiros.",
+      "BLOCO DE NOTAS: leia em voz alta a nota mais estranha ou desabafo salvo.",
+      "ÚLTIMO PRINT: mostre o último print de conversa salvo."
+    ];
 
-    // ==================== ESTADO & BARALHOS SEM REPETIÇÃO (LOCALSTORAGE) ====================
+    function getPunPool(currentPun, currentMode) {
+      if (currentPun === "off") return PUN_OFF;
+      const base = currentPun === "pesada" ? PUN_PESADA_BASE : PUN_LEVE_BASE;
+      const onlineAdapt = currentMode === "online"
+        ? [
+            "Mostre na câmera/tela a última aba aberta antes do jogo.",
+            "Mande uma figurinha/GIF aleatório no chat da call sem explicar.",
+            "Leia em voz alta o último e-mail ou notificação não lida (sem dados sensíveis)."
+          ]
+        : [
+            "Deixe a pessoa à sua frente escolher o próximo gole/brinde da mesa.",
+            "Troque de lugar com a pessoa à sua esquerda até a próxima explosão."
+          ];
+      const expanded = [];
+      for (const p of base) {
+        expanded.push(p);
+        expanded.push(`${p} (Valendo agora!)`);
+      }
+      return [...expanded, ...onlineAdapt];
+    }
+
     const clientId = crypto.randomUUID().slice(0, 8);
     let supabase = null, channel = null, isOnline = false, myOnlineName = "";
     let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, duelDone = false;
     let currentBugText = "", turnQueue = [];
     let inGameBg = false, isRollingSlot = false;
-    let phase = "boot"; // "boot" (largada 1 bug cada) | "arena" (perguntas + interação)
+    let phase = "boot";
     let bangCharge = 0;
     const BANG_MAX = 4;
     let pendingVaciloPlayer = -1;
 
-    const STORAGE_KEY = "bugbang_decks_v3";
+    const STORAGE_KEY = "bugbang_decks_v4";
     let savedDecks = {};
     try { savedDecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { savedDecks = {}; }
 
-    function saveDecks() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedDecks)); } catch {}
-    }
+    function saveDecks() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedDecks)); } catch {} }
 
     function drawUniqueIndex(deckKey, list) {
       if (!list.length) return 0;
@@ -1422,12 +1334,11 @@
           const j = Math.floor(Math.random() * (i + 1));
           [all[i], all[j]] = [all[j], all[i]];
         }
-        // Evita que as últimas cartas saiam logo no topo do novo embaralhamento
         if (state.recent?.length && list.length > 4) {
           const recentSet = new Set(state.recent);
           const fresh = all.filter(i => !recentSet.has(i));
           const old = all.filter(i => recentSet.has(i));
-          state.bag = [...old, ...fresh]; // pop() puxa do final (fresh primeiro)
+          state.bag = [...old, ...fresh];
         } else {
           state.bag = all;
         }
@@ -1463,7 +1374,6 @@
       [beatBarSetup, beatBarPlay].forEach(el => { if (el) el.style.width = `${Math.min(100, Math.max(12, pct))}%`; });
     }
 
-    // ==================== INTERAÇÃO DO MASCOTE E REGRAS ====================
     const mascotLines = [
       "Pavio aceso! Bora bugar a roda 💣",
       "1 Bug pra cada um e zero paz! 🔥",
@@ -1490,19 +1400,16 @@
       showNeonModal(
         "📖 Regras Rápidas",
         "Todo mundo bugado ao mesmo tempo!",
-        "1️⃣ Cada jogador mantém 1 Bug ativo (novo Bug substitui o antigo).\n\n2️⃣ Ao girar a maneta (3s), escolha SIM para assumir ou NÃO para decidir no Jokenpô.\n\n3️⃣ Esqueceu seu Bug durante as perguntas? Clique em 'Vacilou': perde 1 ❤️, paga Prenda e já gira um Bug novo.\n\n4️⃣ A barra do mascote enche até 4/4 para liberar a Explosão BANG com Prenda Explosiva!"
+        "1️⃣ Cada jogador mantém 1 Bug ativo (novo Bug substitui o antigo).\n\n2️⃣ Ao girar a maneta (3s), escolha SIM para assumir ou NÃO para decidir no Jokenpô.\n\n3️⃣ Esqueceu seu Bug? Clique em 'Vacilou': perde 1 ❤️, paga Prenda e gira um Bug novo.\n\n4️⃣ Em 4/4 (ou quando quiserem), dispare a Explosão BANG!"
       );
     };
 
-    // ==================== SONS: MANETA DE CASSINO (3s) + EXPLOSÃO BANG ====================
     let audioCtx = null, musicTimer = null, musicOn = false, step = 0, noiseBuf = null;
-
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
-
     function getNoiseBuffer() {
       const ctx = ensureAudio();
       if (noiseBuf) return noiseBuf;
@@ -1512,102 +1419,59 @@
       for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       return noiseBuf;
     }
-
     function playLeverPullSound() {
       try {
-        const ctx = ensureAudio();
-        const t = ctx.currentTime;
+        const ctx = ensureAudio(), t = ctx.currentTime;
         const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(280, t);
-        osc.frequency.exponentialRampToValueAtTime(95, t + 0.16);
-        g.gain.setValueAtTime(0.09, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(t); osc.stop(t + 0.18);
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(280, t); osc.frequency.exponentialRampToValueAtTime(95, t + 0.16);
+        g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.18);
       } catch {}
     }
-
     function playSlotTick(progress01) {
       try {
-        const ctx = ensureAudio();
-        const t = ctx.currentTime;
+        const ctx = ensureAudio(), t = ctx.currentTime;
         const notes = [330, 392, 440, 523.25, 587.33, 659.25, 783.99];
         const f = notes[Math.floor(progress01 * 14) % notes.length];
         const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(f, t);
-        g.gain.setValueAtTime(0.055, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(t); osc.stop(t + 0.06);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.055, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 0.06);
       } catch {}
     }
-
     function playSlotJackpot() {
       try {
-        const ctx = ensureAudio();
-        const t = ctx.currentTime;
+        const ctx = ensureAudio(), t = ctx.currentTime;
         [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
           const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = "square";
-          const st = t + idx * 0.065;
-          osc.frequency.setValueAtTime(freq, st);
-          g.gain.setValueAtTime(0.05, st);
-          g.gain.exponentialRampToValueAtTime(0.001, st + 0.16);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(st); osc.stop(st + 0.17);
+          osc.type = "square"; const st = t + idx * 0.065;
+          osc.frequency.setValueAtTime(freq, st); g.gain.setValueAtTime(0.05, st); g.gain.exponentialRampToValueAtTime(0.001, st + 0.16);
+          osc.connect(g); g.connect(ctx.destination); osc.start(st); osc.stop(st + 0.17);
         });
       } catch {}
     }
-
     function playFuseAndExplosionSound() {
       try {
-        const ctx = ensureAudio();
-        const t = ctx.currentTime;
-        // Chiado do pavio (0.9s)
-        const fuseSrc = ctx.createBufferSource();
-        fuseSrc.buffer = getNoiseBuffer();
-        fuseSrc.loop = true;
-        const hp = ctx.createBiquadFilter();
-        hp.type = "bandpass";
-        hp.frequency.setValueAtTime(3600, t);
-        hp.frequency.linearRampToValueAtTime(6200, t + 0.9);
-        const fg = ctx.createGain();
-        fg.gain.setValueAtTime(0.04, t);
-        fg.gain.linearRampToValueAtTime(0.11, t + 0.88);
-        fg.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
-        fuseSrc.connect(hp); hp.connect(fg); fg.connect(ctx.destination);
-        fuseSrc.start(t); fuseSrc.stop(t + 0.96);
+        const ctx = ensureAudio(), t = ctx.currentTime;
+        const fuseSrc = ctx.createBufferSource(); fuseSrc.buffer = getNoiseBuffer(); fuseSrc.loop = true;
+        const hp = ctx.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.setValueAtTime(3600, t); hp.frequency.linearRampToValueAtTime(6200, t + 0.9);
+        const fg = ctx.createGain(); fg.gain.setValueAtTime(0.04, t); fg.gain.linearRampToValueAtTime(0.11, t + 0.88); fg.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
+        fuseSrc.connect(hp); hp.connect(fg); fg.connect(ctx.destination); fuseSrc.start(t); fuseSrc.stop(t + 0.96);
 
-        // BOOM grave + impacto aos 0.92s
         const bt = t + 0.92;
         const sub = ctx.createOscillator(), sg = ctx.createGain();
-        sub.type = "sine";
-        sub.frequency.setValueAtTime(160, bt);
-        sub.frequency.exponentialRampToValueAtTime(28, bt + 0.55);
-        sg.gain.setValueAtTime(0.34, bt);
-        sg.gain.exponentialRampToValueAtTime(0.001, bt + 0.58);
-        sub.connect(sg); sg.connect(ctx.destination);
-        sub.start(bt); sub.stop(bt + 0.6);
+        sub.type = "sine"; sub.frequency.setValueAtTime(160, bt); sub.frequency.exponentialRampToValueAtTime(28, bt + 0.55);
+        sg.gain.setValueAtTime(0.34, bt); sg.gain.exponentialRampToValueAtTime(0.001, bt + 0.58);
+        sub.connect(sg); sg.connect(ctx.destination); sub.start(bt); sub.stop(bt + 0.6);
 
-        const blast = ctx.createBufferSource();
-        blast.buffer = getNoiseBuffer();
-        const lp = ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.frequency.setValueAtTime(1400, bt);
-        lp.frequency.exponentialRampToValueAtTime(180, bt + 0.45);
-        const bg = ctx.createGain();
-        bg.gain.setValueAtTime(0.24, bt);
-        bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.46);
-        blast.connect(lp); lp.connect(bg); bg.connect(ctx.destination);
-        blast.start(bt); blast.stop(bt + 0.47);
+        const blast = ctx.createBufferSource(); blast.buffer = getNoiseBuffer();
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1400, bt); lp.frequency.exponentialRampToValueAtTime(180, bt + 0.45);
+        const bg = ctx.createGain(); bg.gain.setValueAtTime(0.24, bt); bg.gain.exponentialRampToValueAtTime(0.001, bt + 0.46);
+        blast.connect(lp); lp.connect(bg); bg.connect(ctx.destination); blast.start(bt); blast.stop(bt + 0.47);
       } catch {}
     }
 
-    // ==================== MANETA DE CASSINO DE 3 SEGUNDOS ====================
     let slotRollTimer = null;
-
     function runCasinoBugSpin(finalText, onFinish) {
       clearTimeout(slotRollTimer);
       isRollingSlot = true;
@@ -1623,7 +1487,7 @@
       msg.className = "msg rolling";
       const pool = getActiveBugCatalog();
       const start = performance.now();
-      const duration = 3000; // 3 segundos de suspense
+      const duration = 3000;
       let stepCount = 0;
 
       const stepSpin = () => {
@@ -1631,13 +1495,11 @@
         const p = Math.min(1, elapsed / duration);
         if (p < 1) {
           const preview = pool[(stepCount + Math.floor(Math.random() * pool.length)) % pool.length];
-          const snippet = preview.t.split(":")[0];
-          msg.textContent = `🎰 ${snippet}...`;
+          msg.textContent = `🎰 ${preview.t.split(":")[0]}...`;
           playSlotTick(p);
           pulseMeter(40 + Math.sin(elapsed * 0.03) * 45);
           stepCount++;
-          const nextDelay = 55 + Math.pow(p, 2.1) * 240;
-          slotRollTimer = setTimeout(stepSpin, nextDelay);
+          slotRollTimer = setTimeout(stepSpin, 55 + Math.pow(p, 2.1) * 240);
         } else {
           isRollingSlot = false;
           msg.className = "msg locked";
@@ -1652,12 +1514,8 @@
       stepSpin();
     }
 
-    window.pullCasinoLever = () => {
-      if (isRollingSlot) return;
-      window.rerollCurrent();
-    };
+    window.pullCasinoLever = () => { if (!isRollingSlot) window.rerollCurrent(); };
 
-    // ==================== EXPLOSÃO DO MODO BANG COM MASCOTE + PRENDA ====================
     function spawnExplosionShards() {
       const box = document.getElementById("shardContainer");
       const colors = ["#32e853", "#d946ef", "#18f2e5", "#fde047", "#ffffff"];
@@ -1665,11 +1523,7 @@
       for (let i = 0; i < 18; i++) {
         const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
         const dist = 110 + Math.random() * 110;
-        const tx = Math.round(Math.cos(angle) * dist);
-        const ty = Math.round(Math.sin(angle) * dist);
-        const rot = Math.round((Math.random() - 0.5) * 520);
-        const c = colors[i % colors.length];
-        html += `<span class="shard-particle" style="--tx:${tx}px; --ty:${ty}px; --rot:${rot}deg; --c:${c};"></span>`;
+        html += `<span class="shard-particle" style="--tx:${Math.round(Math.cos(angle) * dist)}px; --ty:${Math.round(Math.sin(angle) * dist)}px; --rot:${Math.round((Math.random() - 0.5) * 520)}deg; --c:${colors[i % colors.length]};"></span>`;
       }
       box.innerHTML = html;
     }
@@ -1678,16 +1532,13 @@
       const overlay = document.getElementById("bangOverlay");
       const stage = document.getElementById("explosionStage");
       const card = document.getElementById("bangRevealCard");
-
       spawnExplosionShards();
       overlay.classList.remove("hidden", "detonating");
       stage.classList.remove("hidden");
       card.classList.add("hidden");
       overlay.classList.add("priming");
-
       playFuseAndExplosionSound();
 
-      // Aos 0.92s a bomba explode!
       setTimeout(() => {
         overlay.classList.remove("priming");
         overlay.classList.add("detonating");
@@ -1695,7 +1546,6 @@
         triggerArenaWave("#ff2bd6");
       }, 920);
 
-      // Aos 1.5s revela o evento Bang + a Prenda Explosiva na fumaça
       setTimeout(() => {
         stage.classList.add("hidden");
         document.getElementById("bangModalEvent").textContent = eventObj.t;
@@ -1706,9 +1556,7 @@
       }, 1520);
     }
 
-    window.closeBangOverlay = () => {
-      document.getElementById("bangOverlay").classList.add("hidden");
-    };
+    window.closeBangOverlay = () => document.getElementById("bangOverlay").classList.add("hidden");
 
     function updateBangBarUI() {
       const pct = Math.min(100, (bangCharge / BANG_MAX) * 100);
@@ -1724,24 +1572,21 @@
     function applyBangEffectOnBugs(fx) {
       if (players.length < 2) return;
       if (fx === "rotateRight") {
-        const snapshot = players.map(p => p.bug || "");
-        players.forEach((p, idx) => {
-          p.bug = snapshot[(idx - 1 + players.length) % players.length];
-        });
+        const snap = players.map(p => p.bug || "");
+        players.forEach((p, idx) => { p.bug = snap[(idx - 1 + players.length) % players.length]; });
       } else if (fx === "reverseBugs") {
-        const snapshot = players.map(p => p.bug || "").reverse();
-        players.forEach((p, idx) => { p.bug = snapshot[idx]; });
+        const snap = players.map(p => p.bug || "").reverse();
+        players.forEach((p, idx) => { p.bug = snap[idx]; });
       } else if (fx === "shuffleBugs") {
-        const snapshot = players.map(p => p.bug || "");
-        for (let i = snapshot.length - 1; i > 0; i--) {
+        const snap = players.map(p => p.bug || "");
+        for (let i = snap.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [snapshot[i], snapshot[j]] = [snapshot[j], snapshot[i]];
+          [snap[i], snap[j]] = [snap[j], snap[i]];
         }
-        players.forEach((p, idx) => { p.bug = snapshot[idx]; });
+        players.forEach((p, idx) => { p.bug = snap[idx]; });
       }
     }
 
-    // ==================== FUNDOS CANVAS (MENU GLITCH vs ARENA) ====================
     const bgCanvas = document.getElementById("bgGlitch");
     const bgCtx = bgCanvas.getContext("2d");
     const appRoot = document.getElementById("appRoot");
@@ -1751,44 +1596,28 @@
 
     function resizeBg() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      bgCanvas.width = innerWidth * dpr;
-      bgCanvas.height = innerHeight * dpr;
+      bgCanvas.width = innerWidth * dpr; bgCanvas.height = innerHeight * dpr;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!slices.length) {
         slices = Array.from({ length: 16 }, () => ({ y: Math.random() * innerHeight, h: 2 + Math.random() * 11, shift: (Math.random() - 0.5) * 60, speed: 32 + Math.random() * 80 }));
         blocks = Array.from({ length: 12 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, w: 22 + Math.random() * 95, h: 5 + Math.random() * 20, life: Math.random() * 1.2 }));
         drops = Array.from({ length: 18 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vy: 44 + Math.random() * 85, label: hexTokens[Math.floor(Math.random() * hexTokens.length)], alpha: 0.14 + Math.random() * 0.26 }));
-        sparks = Array.from({ length: 34 }, () => ({
-          x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-          r: 1.2 + Math.random() * 2.6, vy: 22 + Math.random() * 55,
-          drift: (Math.random() - 0.5) * 24,
-          hue: Math.random() > 0.35 ? "217, 70, 239" : "50, 232, 83",
-          alpha: 0.25 + Math.random() * 0.55
-        }));
+        sparks = Array.from({ length: 34 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1.2 + Math.random() * 2.6, vy: 22 + Math.random() * 55, drift: (Math.random() - 0.5) * 24, hue: Math.random() > 0.35 ? "217, 70, 239" : "50, 232, 83", alpha: 0.25 + Math.random() * 0.55 }));
       }
     }
     resizeBg();
     addEventListener("resize", resizeBg);
 
-    function triggerArenaWave(color = "#d946ef") {
-      waves.push({ r: 20, maxR: Math.max(innerWidth, innerHeight) * 0.78, alpha: 0.6, color });
-    }
-    function triggerGlitchBurst(ms = 300) {
-      burstUntil = Math.max(burstUntil, performance.now() + ms);
-      shakeTimer = 8;
-      if (inGameBg) triggerArenaWave("#e838ff");
-    }
+    function triggerArenaWave(color = "#d946ef") { waves.push({ r: 20, maxR: Math.max(innerWidth, innerHeight) * 0.78, alpha: 0.6, color }); }
+    function triggerGlitchBurst(ms = 300) { burstUntil = Math.max(burstUntil, performance.now() + ms); shakeTimer = 8; if (inGameBg) triggerArenaWave("#e838ff"); }
 
     let lastBg = performance.now();
     function loopBg(now) {
-      const dt = Math.min((now - lastBg) / 1000, 0.05);
-      lastBg = now;
+      const dt = Math.min((now - lastBg) / 1000, 0.05); lastBg = now;
       bgCtx.clearRect(0, 0, innerWidth, innerHeight);
-
       if (!inGameBg) {
         bgCtx.fillStyle = "rgba(255, 255, 255, 0.025)";
         for (let y = 0; y < innerHeight; y += 4) bgCtx.fillRect(0, y, innerWidth, 1);
-
         bgCtx.font = "800 11px ui-monospace, SFMono-Regular, Menlo, monospace";
         for (const d of drops) {
           d.y += d.vy * dt;
@@ -1797,146 +1626,76 @@
           bgCtx.fillStyle = isRight ? `rgba(217, 70, 239, ${d.alpha})` : `rgba(50, 232, 83, ${d.alpha})`;
           bgCtx.fillText(d.label, d.x, d.y);
         }
-
         if (Math.random() < 0.04) triggerGlitchBurst(160);
         const burst = now < burstUntil;
-
         for (const s of slices) {
           s.y += s.speed * dt * (burst ? 2.2 : 1);
           if (s.y > innerHeight + 24) s.y = -18;
           const offset = burst ? s.shift * (0.7 + Math.random() * 1.3) : s.shift * 0.4;
-          bgCtx.fillStyle = `rgba(50, 232, 83, ${burst ? 0.22 : 0.07})`;
-          bgCtx.fillRect(offset - 8, s.y, innerWidth * 0.56, s.h);
-          bgCtx.fillStyle = `rgba(217, 70, 239, ${burst ? 0.24 : 0.08})`;
-          bgCtx.fillRect(innerWidth * 0.44 - offset, s.y + 2, innerWidth * 0.6, s.h * 0.8);
+          bgCtx.fillStyle = `rgba(50, 232, 83, ${burst ? 0.22 : 0.07})`; bgCtx.fillRect(offset - 8, s.y, innerWidth * 0.56, s.h);
+          bgCtx.fillStyle = `rgba(217, 70, 239, ${burst ? 0.24 : 0.08})`; bgCtx.fillRect(innerWidth * 0.44 - offset, s.y + 2, innerWidth * 0.6, s.h * 0.8);
         }
-
         for (const b of blocks) {
           b.life -= dt * (burst ? 4.2 : 1.4);
           if (b.life <= 0) { b.x = Math.random() * innerWidth; b.y = Math.random() * innerHeight; b.w = 22 + Math.random() * 95; b.h = 5 + Math.random() * 20; b.life = 0.25 + Math.random() * 1.1; }
           if (burst || Math.random() < 0.28) {
-            const isRight = b.x > innerWidth * 0.5;
-            bgCtx.fillStyle = isRight ? "rgba(217, 70, 239, 0.2)" : "rgba(24, 242, 229, 0.18)";
+            bgCtx.fillStyle = b.x > innerWidth * 0.5 ? "rgba(217, 70, 239, 0.2)" : "rgba(24, 242, 229, 0.18)";
             bgCtx.fillRect(b.x, b.y, b.w, b.h);
           }
         }
       } else {
-        const gridSize = 44;
-        const offsetY = (now * 0.018) % gridSize;
-        bgCtx.strokeStyle = "rgba(168, 85, 247, 0.07)";
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
+        const gridSize = 44, offsetY = (now * 0.018) % gridSize;
+        bgCtx.strokeStyle = "rgba(168, 85, 247, 0.07)"; bgCtx.lineWidth = 1; bgCtx.beginPath();
         for (let x = 0; x <= innerWidth; x += gridSize) { bgCtx.moveTo(x, 0); bgCtx.lineTo(x, innerHeight); }
         for (let y = offsetY; y <= innerHeight; y += gridSize) { bgCtx.moveTo(0, y); bgCtx.lineTo(innerWidth, y); }
         bgCtx.stroke();
-
         const cx = innerWidth * 0.5, cy = innerHeight * 0.52;
         for (let i = waves.length - 1; i >= 0; i--) {
-          const w = waves[i];
-          w.r += 360 * dt;
-          w.alpha -= 0.72 * dt;
+          const w = waves[i]; w.r += 360 * dt; w.alpha -= 0.72 * dt;
           if (w.alpha <= 0 || w.r >= w.maxR) { waves.splice(i, 1); continue; }
-          bgCtx.save();
-          bgCtx.strokeStyle = w.color;
-          bgCtx.globalAlpha = Math.max(0, w.alpha);
-          bgCtx.lineWidth = 2.4;
-          bgCtx.beginPath();
-          bgCtx.arc(cx, cy, w.r, 0, Math.PI * 2);
-          bgCtx.stroke();
-          bgCtx.restore();
+          bgCtx.save(); bgCtx.strokeStyle = w.color; bgCtx.globalAlpha = Math.max(0, w.alpha); bgCtx.lineWidth = 2.4;
+          bgCtx.beginPath(); bgCtx.arc(cx, cy, w.r, 0, Math.PI * 2); bgCtx.stroke(); bgCtx.restore();
         }
-
         for (const sp of sparks) {
-          sp.y -= sp.vy * dt;
-          sp.x += Math.sin(now * 0.002 + sp.y * 0.02) * sp.drift * dt;
+          sp.y -= sp.vy * dt; sp.x += Math.sin(now * 0.002 + sp.y * 0.02) * sp.drift * dt;
           if (sp.y < -12) { sp.y = innerHeight + 12; sp.x = Math.random() * innerWidth; }
-          bgCtx.fillStyle = `rgba(${sp.hue}, ${sp.alpha})`;
-          bgCtx.beginPath();
-          bgCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-          bgCtx.fill();
+          bgCtx.fillStyle = `rgba(${sp.hue}, ${sp.alpha})`; bgCtx.beginPath(); bgCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); bgCtx.fill();
         }
       }
-
       if (shakeTimer > 0) {
         shakeTimer--;
         appRoot.style.setProperty("--gx", `${(Math.random() - 0.5) * 9}px`);
         appRoot.style.setProperty("--gy", `${(Math.random() - 0.5) * 6}px`);
         appRoot.classList.add("glitch-shake");
-      } else {
-        appRoot.classList.remove("glitch-shake");
-      }
+      } else appRoot.classList.remove("glitch-shake");
       requestAnimationFrame(loopBg);
     }
     requestAnimationFrame(loopBg);
 
-    // ==================== BEAT TECH-FUNK ====================
     const bassGroove = [55.0, 0, 55.0, 65.41, 73.42, 0, 65.41, 82.41, 55.0, 0, 55.0, 98.0, 87.31, 0, 73.42, 65.41];
-    const stabChords = [
-      [220.0, 261.63, 329.63],
-      [246.94, 293.66, 369.99],
-      [261.63, 329.63, 392.0],
-      [293.66, 369.99, 440.0]
-    ];
-    function playKick(t) {
-      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-      osc.type = "sine"; osc.frequency.setValueAtTime(145, t); osc.frequency.exponentialRampToValueAtTime(44, t + 0.11);
-      g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-      osc.connect(g); g.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.19);
-    }
-    function playClap(t) {
-      const src = audioCtx.createBufferSource(); src.buffer = getNoiseBuffer();
-      const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1650; bp.Q.value = 1.1;
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination); src.start(t); src.stop(t + 0.1);
-    }
-    function playHat(t, open = false) {
-      const src = audioCtx.createBufferSource(); src.buffer = getNoiseBuffer();
-      const hp = audioCtx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6500;
-      const dur = open ? 0.085 : 0.03;
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(open ? 0.035 : 0.018, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      src.connect(hp); hp.connect(g); g.connect(audioCtx.destination); src.start(t); src.stop(t + dur + 0.01);
-    }
-    function playSubBass(freq, t) {
-      if (!freq) return;
-      const osc = audioCtx.createOscillator(), lp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-      osc.type = "sawtooth"; osc.frequency.setValueAtTime(freq, t);
-      lp.type = "lowpass"; lp.frequency.setValueAtTime(420, t); lp.frequency.exponentialRampToValueAtTime(140, t + 0.11);
-      g.gain.setValueAtTime(0.065, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-      osc.connect(lp); lp.connect(g); g.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.13);
-    }
-    function playHouseStab(notes, t) {
-      const lp = audioCtx.createBiquadFilter(); lp.type = "lowpass";
-      lp.frequency.setValueAtTime(1900, t); lp.frequency.exponentialRampToValueAtTime(600, t + 0.18);
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.022, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.2);
-      lp.connect(g); g.connect(audioCtx.destination);
-      for (const f of notes) {
-        const osc = audioCtx.createOscillator(); osc.type = "sawtooth"; osc.frequency.setValueAtTime(f, t);
-        osc.connect(lp); osc.start(t); osc.stop(t + 0.21);
-      }
-    }
+    const stabChords = [[220.0, 261.63, 329.63], [246.94, 293.66, 369.99], [261.63, 329.63, 392.0], [293.66, 369.99, 440.0]];
+    function playKick(t) { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(145, t); o.frequency.exponentialRampToValueAtTime(44, t + 0.11); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.19); }
+    function playClap(t) { const s = audioCtx.createBufferSource(); s.buffer = getNoiseBuffer(); const bp = audioCtx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1650; bp.Q.value = 1.1; const g = audioCtx.createGain(); g.gain.setValueAtTime(0.075, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09); s.connect(bp); bp.connect(g); g.connect(audioCtx.destination); s.start(t); s.stop(t + 0.1); }
+    function playHat(t, open = false) { const s = audioCtx.createBufferSource(); s.buffer = getNoiseBuffer(); const hp = audioCtx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6500; const dur = open ? 0.085 : 0.03; const g = audioCtx.createGain(); g.gain.setValueAtTime(open ? 0.035 : 0.018, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); s.connect(hp); hp.connect(g); g.connect(audioCtx.destination); s.start(t); s.stop(t + dur + 0.01); }
+    function playSubBass(freq, t) { if (!freq) return; const o = audioCtx.createOscillator(), lp = audioCtx.createBiquadFilter(), g = audioCtx.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(freq, t); lp.type = "lowpass"; lp.frequency.setValueAtTime(420, t); lp.frequency.exponentialRampToValueAtTime(140, t + 0.11); g.gain.setValueAtTime(0.065, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); o.connect(lp); lp.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.13); }
+    function playHouseStab(notes, t) { const lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(1900, t); lp.frequency.exponentialRampToValueAtTime(600, t + 0.18); const g = audioCtx.createGain(); g.gain.setValueAtTime(0.022, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.2); lp.connect(g); g.connect(audioCtx.destination); for (const f of notes) { const o = audioCtx.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); o.connect(lp); o.start(t); o.stop(t + 0.21); } }
     window.toggleMusic = () => {
       musicOn = !musicOn;
       if (musicOn) {
         ensureAudio();
         const tick = () => {
           if (!musicOn) return;
-          const t = audioCtx.currentTime;
-          const s = step % 16;
-          if (s % 4 === 0) {
-            playKick(t); pulseMeter(96);
-            if (inGameBg && s === 0) triggerArenaWave("rgba(168, 85, 247, 0.45)");
-          } else if (s % 2 === 0) { pulseMeter(62); } else { pulseMeter(34); }
+          const t = audioCtx.currentTime, s = step % 16;
+          if (s % 4 === 0) { playKick(t); pulseMeter(96); if (inGameBg && s === 0) triggerArenaWave("rgba(168, 85, 247, 0.45)"); }
+          else if (s % 2 === 0) pulseMeter(62); else pulseMeter(34);
           if (s === 4 || s === 12) playClap(t);
           if (s % 2 === 1) playHat(t, s % 4 === 2);
           playSubBass(bassGroove[s], t);
           if (s === 2 || s === 6 || s === 11 || s === 14) playHouseStab(stabChords[Math.floor(s / 4) % stabChords.length], t);
           step++;
         };
-        tick();
-        musicTimer = setInterval(tick, 119);
-      } else {
-        clearInterval(musicTimer);
-      }
+        tick(); musicTimer = setInterval(tick, 119);
+      } else clearInterval(musicTimer);
       [musicSetupBtn, musicPlayBtn].forEach(btn => {
         if (!btn) return;
         btn.classList.toggle("on", musicOn);
@@ -1944,15 +1703,17 @@
       });
     };
 
-    // ==================== CONFIGURAÇÃO & SUPABASE ONLINE ====================
     const params = new URLSearchParams(location.search);
     if (params.get("sala")) { roomCode.value = params.get("sala").toUpperCase().slice(0, 4); switchTab("online"); }
-    function hasSupabaseConfig() { return SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("COLE_AQUI"); }
+    function hasSupabaseConfig() { return SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10; }
 
     window.switchTab = (t) => {
       tabMesa.classList.toggle("on", t === "mesa"); tabOnline.classList.toggle("on", t === "online");
       panelMesa.classList.toggle("hidden", t !== "mesa"); panelOnline.classList.toggle("hidden", t !== "online");
-      isOnline = t === "online"; startBtn.textContent = isOnline ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
+      isOnline = t === "online";
+      if (isOnline) setMode("online");
+      else if (mode === "online") setMode("mesa");
+      startBtn.textContent = isOnline ? "INICIAR SALA ONLINE" : "COMEÇAR PARTIDA";
     };
     window.addPlayer = () => {
       const v = nameInp.value.trim(); if (!v) return;
@@ -1961,7 +1722,7 @@
     };
     function renderChips() { chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button onclick="removeLocal(${i})">×</button></span>`).join(""); }
     window.removeLocal = (i) => { players.splice(i, 1); renderChips(); };
-    window.setMode = (m) => { mode = m; ["mesa", "rua"].forEach(k => document.getElementById("m-" + k).classList.toggle("on", k === m)); };
+    window.setMode = (m) => { mode = m; ["mesa", "rua", "online"].forEach(k => document.getElementById("m-" + k).classList.toggle("on", k === m)); };
     window.setPun = (p) => { pun = p; ["off", "leve", "pesada"].forEach(k => document.getElementById("p-" + k).classList.toggle("on", k === p)); };
 
     window.connectOnline = async (create) => {
@@ -1989,40 +1750,40 @@
       });
       channel.on("broadcast", { event: "state" }, ({ payload }) => {
         players = payload.players; round = payload.round; owner = payload.owner;
-        duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? bangCharge;
-        phase = payload.phase ?? phase;
+        duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? bangCharge; phase = payload.phase ?? phase;
+        if (payload.note) lastEvent.textContent = payload.note;
+        updateBangBarUI(); renderScores(); updateNextButtonLabel();
+      });
+      channel.on("broadcast", { event: "request_sync" }, async () => {
+        if (players.length && round > 0) {
+          await channel.send({
+            type: "broadcast",
+            event: "sync_state",
+            payload: { players, round, owner, duelDone, bangCharge, phase, note: lastEvent.textContent }
+          });
+        }
+      });
+      channel.on("broadcast", { event: "sync_state" }, ({ payload }) => {
+        players = payload.players; round = payload.round; owner = payload.owner;
+        duelDone = payload.duelDone; bangCharge = payload.bangCharge ?? 0; phase = payload.phase || "arena";
         if (payload.note) lastEvent.textContent = payload.note;
         updateBangBarUI(); renderScores(); updateNextButtonLabel();
       });
       await channel.subscribe(async (status) => {
         if (status === "SUBSCRIBED") {
           await channel.track({ name: myOnlineName, joinedAt: Date.now() });
+          await channel.send({ type: "broadcast", event: "request_sync", payload: {} });
           if (create) { const url = new URL(location.href); url.searchParams.set("sala", code); history.replaceState({}, "", url); }
         }
       });
     };
 
-    // ==================== FLUXO DE PARTIDA: LARGADA 1 BUG CADA -> INTERAÇÃO ====================
-    function enterArenaMode() {
-      inGameBg = true;
-      document.body.classList.add("in-game");
-      setup.classList.add("hidden");
-      play.classList.remove("hidden");
-      triggerArenaWave("#32e853");
-    }
-
-    function getFirstUnbuggedIndex() {
-      return players.findIndex(p => !p.bug);
-    }
-
+    function enterArenaMode() { inGameBg = true; document.body.classList.add("in-game"); setup.classList.add("hidden"); play.classList.remove("hidden"); triggerArenaWave("#32e853"); }
+    function getFirstUnbuggedIndex() { return players.findIndex(p => !p.bug); }
     function updateNextButtonLabel() {
       if (phase === "boot") {
         const missing = players.filter(p => !p.bug).length;
-        if (missing > 0) {
-          nextBtn.textContent = `PRÓXIMO JOGADOR DA LARGADA (${players.length - missing}/${players.length}) →`;
-        } else {
-          nextBtn.textContent = "🔥 TODOS BUGADOS! COMEÇAR PERGUNTAS →";
-        }
+        nextBtn.textContent = missing > 0 ? `PRÓXIMO JOGADOR DA LARGADA (${players.length - missing}/${players.length}) →` : "🔥 TODOS BUGADOS! COMEÇAR PERGUNTAS →";
       } else {
         nextBtn.textContent = bangCharge >= BANG_MAX ? "💥 PRÓXIMA (OU EXPLODA O BANG!) →" : "PRÓXIMA INTERAÇÃO →";
       }
@@ -2031,188 +1792,116 @@
     function applyRemoteRound(payload) {
       triggerGlitchBurst(200);
       round = payload.round; owner = payload.owner; mode = payload.mode; pun = payload.pun;
-      phase = payload.phase || phase;
-      bangCharge = payload.bangCharge ?? bangCharge;
-      duelDone = false;
+      phase = payload.phase || phase; bangCharge = payload.bangCharge ?? bangCharge; duelDone = false;
       updateBangBarUI();
 
       const target = players[owner] || { name: "Jogador" };
       const receiver = players[payload.targetIndex ?? ((owner + 1) % Math.max(1, players.length))] || { name: "a roda" };
 
       if (payload.kind === "bang") {
-        currentBugText = "";
-        duelArea.classList.add("hidden");
+        currentBugText = ""; duelArea.classList.add("hidden");
         const ev = BANG_EVENTS[payload.bangIndex % BANG_EVENTS.length];
-        const punList = PUNS[pun];
+        const punList = getPunPool(pun, mode);
         const prendaTxt = punList[(payload.punIndex ?? 0) % punList.length];
-
         if (ev.fx && ev.fx !== "none") applyBangEffectOnBugs(ev.fx);
-
-        badge.className = "badge badge-ask";
-        badge.textContent = "💥 MODO BANG";
-        phaseTag.textContent = "Bomba Detonada!";
-        who.textContent = "Ninguém está salvo agora";
-        msg.className = "msg ask";
+        badge.className = "badge badge-ask"; badge.textContent = "💥 MODO BANG"; phaseTag.textContent = "Bomba Detonada!";
+        who.textContent = "Ninguém está salvo agora"; msg.className = "msg ask";
         msg.innerHTML = `<div>${ev.t}</div><div class="bang-pun-inline">🔥 Prenda Explosiva: ${prendaTxt}</div>`;
-
-        bangCharge = 0;
-        updateBangBarUI();
-        renderScores();
-        updateNextButtonLabel();
+        bangCharge = 0; updateBangBarUI(); renderScores(); updateNextButtonLabel();
         playBangExplosionSequence(ev, prendaTxt);
       } else if (payload.kind === "bug") {
         const pool = getActiveBugCatalog();
         const picked = pool[payload.bugIndex % pool.length];
         currentBugText = picked.t;
-        badge.className = "badge badge-bug";
-        badge.textContent = pun === "pesada" ? "🔥 Maneta sem filtro" : "🎰 Maneta de Bug";
+        badge.className = "badge badge-bug"; badge.textContent = pun === "pesada" ? "🔥 Maneta sem filtro" : "🎰 Maneta de Bug";
         phaseTag.textContent = phase === "boot" ? `Largada (${players.filter(p => p.bug).length}/${players.length})` : "Troca de Bug";
         who.textContent = `Girando Bug para ${target.name}...`;
-
-        runCasinoBugSpin(picked.t, () => {
-          who.textContent = `Caiu para ${target.name}`;
-          showYesNoChoice();
-          updateNextButtonLabel();
-        });
+        runCasinoBugSpin(picked.t, () => { who.textContent = `Caiu para ${target.name}`; showYesNoChoice(); updateNextButtonLabel(); });
       } else if (payload.kind === "ask") {
-        currentBugText = "";
-        duelArea.classList.add("hidden");
+        currentBugText = ""; duelArea.classList.add("hidden");
         const askPool = INDISCREET_ASKS.filter(a => a.m.includes(mode));
         const pickedAsk = askPool[payload.askIndex % askPool.length];
-        badge.className = "badge badge-ask";
-        badge.textContent = "🔥 Fogo Direto";
-        phaseTag.textContent = "Respondam mantendo seus Bugs!";
-        who.textContent = `${target.name} pergunta para ${receiver.name}`;
-        msg.className = "msg ask";
-        msg.textContent = pickedAsk.t;
+        badge.className = "badge badge-ask"; badge.textContent = "🔥 Fogo Direto"; phaseTag.textContent = "Respondam mantendo seus Bugs!";
+        who.textContent = `${target.name} pergunta para ${receiver.name}`; msg.className = "msg ask"; msg.textContent = pickedAsk.t;
         updateNextButtonLabel();
       } else {
-        currentBugText = "";
-        duelArea.classList.add("hidden");
-        badge.className = "badge badge-talk";
-        badge.textContent = "⚡ Roda Exposta";
-        phaseTag.textContent = "Todo mundo com seu Bug ativo!";
-        who.textContent = "Mesa inteira na berlinda";
-        msg.className = "msg talk";
-        msg.textContent = TALKS[payload.talkIndex % TALKS.length];
+        currentBugText = ""; duelArea.classList.add("hidden");
+        badge.className = "badge badge-talk"; badge.textContent = "⚡ Roda Exposta"; phaseTag.textContent = "Todo mundo com seu Bug ativo!";
+        who.textContent = "Mesa inteira na berlinda"; msg.className = "msg talk"; msg.textContent = TALKS[payload.talkIndex % TALKS.length];
         updateNextButtonLabel();
       }
       renderScores();
     }
 
-    // ==================== CAIXINHA SIM OU NÃO -> JOKENPÔ ====================
     function showYesNoChoice() {
       if (duelDone || !currentBugText) return;
       duelArea.classList.remove("hidden");
       document.getElementById("ynBox").classList.remove("hidden");
       document.getElementById("jkpBox").classList.add("hidden");
     }
-
-    window.acceptCurrentBug = () => {
-      window.giveBug(owner);
-    };
-
+    window.acceptCurrentBug = () => window.giveBug(owner);
     window.openJokenpoList = () => {
       document.getElementById("ynBox").classList.add("hidden");
       document.getElementById("jkpBox").classList.remove("hidden");
-      duelBtns.innerHTML = players.map((p, i) =>
-        `<button class="chip" onclick="giveBug(${i})">${i === owner ? `${p.name} (perdi no Jokenpô)` : `Ganhei de ${p.name} (fica com ele)`}</button>`
-      ).join("");
+      duelBtns.innerHTML = players.map((p, i) => `<button class="chip" onclick="giveBug(${i})">${i === owner ? `${p.name} (perdi no Jokenpô)` : `Ganhei de ${p.name} (fica com ele)`}</button>`).join("");
     };
-
-    window.backToYesNo = () => {
-      document.getElementById("jkpBox").classList.add("hidden");
-      document.getElementById("ynBox").classList.remove("hidden");
-    };
-
+    window.backToYesNo = () => { document.getElementById("jkpBox").classList.add("hidden"); document.getElementById("ynBox").classList.remove("hidden"); };
     window.giveBug = async (i) => {
       if (!currentBugText) return;
-      players[i].bug = currentBugText; // 1 Bug apenas por pessoa (substitui o antigo)
-      duelDone = true;
-      duelArea.classList.add("hidden");
+      players[i].bug = currentBugText;
+      duelDone = true; duelArea.classList.add("hidden");
       who.textContent = `🐞 Bug travado em ${players[i].name}`;
       const note = `${players[i].name} assumiu novo Bug!`;
-      lastEvent.textContent = note;
-      renderScores();
-      updateNextButtonLabel();
-      if (isOnline && channel) {
-        await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone, bangCharge, phase, note } });
-      }
+      lastEvent.textContent = note; renderScores(); updateNextButtonLabel();
+      if (isOnline && channel) await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone, bangCharge, phase, note } });
     };
 
-    // ==================== CONSTRUÇÃO DE RODADAS (SÓ SORTEIA A CATEGORIA USADA) ====================
     function buildPayload({ keepRound = false, forceKind = null, forcedOwner = null } = {}) {
       if (!keepRound) round++;
-
       let kind = forceKind;
       if (!kind) {
         const unbuggedIdx = getFirstUnbuggedIndex();
-        if (phase === "boot" && unbuggedIdx !== -1) {
-          owner = unbuggedIdx;
-          kind = "bug";
-        } else {
+        if (phase === "boot" && unbuggedIdx !== -1) { owner = unbuggedIdx; kind = "bug"; }
+        else {
           if (phase === "boot") phase = "arena";
           owner = drawNextTurnIndex(owner);
           if (!keepRound && round % 2 === 0) bangCharge = Math.min(BANG_MAX, bangCharge + 1);
-
-          // Na arena todo mundo já tem 1 bug: foco em perguntas e roda aberta (bug surpresa a cada 5 rodadas)
-          if (round % 5 === 0) kind = "bug";
-          else if (round % 3 === 0) kind = "talk";
-          else kind = "ask";
+          if (round % 5 === 0) kind = "bug"; else if (round % 3 === 0) kind = "talk"; else kind = "ask";
         }
       }
-
       if (forcedOwner !== null) owner = forcedOwner;
       const targetIndex = drawNextTurnIndex(owner);
-
       const payload = { round, owner, targetIndex, mode, pun, kind, phase, bangCharge };
-
-      if (kind === "bug") {
-        const bugPool = getActiveBugCatalog();
-        payload.bugIndex = drawUniqueIndex(`bug-${mode}-${pun}`, bugPool);
-      } else if (kind === "ask") {
-        const askPool = INDISCREET_ASKS.filter(a => a.m.includes(mode));
-        payload.askIndex = drawUniqueIndex(`ask-${mode}`, askPool);
-      } else if (kind === "talk") {
-        payload.talkIndex = drawUniqueIndex("talk", TALKS);
-      } else if (kind === "bang") {
+      if (kind === "bug") payload.bugIndex = drawUniqueIndex(`bug-${mode}-${pun}`, getActiveBugCatalog());
+      else if (kind === "ask") payload.askIndex = drawUniqueIndex(`ask-${mode}`, INDISCREET_ASKS.filter(a => a.m.includes(mode)));
+      else if (kind === "talk") payload.talkIndex = drawUniqueIndex("talk", TALKS);
+      else if (kind === "bang") {
         payload.bangIndex = drawUniqueIndex("bang", BANG_EVENTS);
-        payload.punIndex = drawUniqueIndex(`pun-${pun}`, PUNS[pun]);
+        payload.punIndex = drawUniqueIndex(`pun-${pun}-${mode}`, getPunPool(pun, mode));
       }
       return payload;
     }
 
     window.startGame = async () => {
-      if (players.length < 2) {
-        showNeonModal("⚠️ Falta gente!", "Chame pelo menos 2 jogadores", "Adicione 2 ou mais pessoas na roda (ou conecte na mesma sala online) para começar.");
-        return;
-      }
+      if (players.length < 2) { showNeonModal("⚠️ Falta gente!", "Chame pelo menos 2 jogadores", "Adicione 2 ou mais pessoas na roda (ou conecte na mesma sala online) para começar."); return; }
       players.forEach(p => { p.hp = 5; p.bug = ""; });
       turnQueue = []; round = 0; bangCharge = 0; phase = "boot";
-      enterArenaMode();
-      await window.nextRound();
+      enterArenaMode(); await window.nextRound();
     };
-
     window.nextRound = async () => {
       if (isRollingSlot) return;
-      // Se estava na largada e o dono ainda não confirmou Sim/Não, assume para ele não ficar sem Bug
-      if (phase === "boot" && currentBugText && !duelDone && !players[owner]?.bug) {
-        players[owner].bug = currentBugText;
-      }
+      if (phase === "boot" && currentBugText && !duelDone && !players[owner]?.bug) players[owner].bug = currentBugText;
       const payload = buildPayload({ keepRound: false });
       applyRemoteRound(payload);
       if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
     };
-
     window.rerollCurrent = async () => {
       if (isRollingSlot) return;
-      const currentKind = currentBugText ? "bug" : (phase === "boot" ? "bug" : null);
-      const payload = buildPayload({ keepRound: true, forceKind: currentKind || "bug", forcedOwner: owner });
+      const payload = buildPayload({ keepRound: true, forceKind: currentBugText || phase === "boot" ? "bug" : null, forcedOwner: owner });
       lastEvent.textContent = "🎰 Maneta puxada de novo!";
       applyRemoteRound(payload);
       if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
     };
-
     window.triggerBang = async () => {
       if (isRollingSlot) return;
       const payload = buildPayload({ keepRound: true, forceKind: "bang", forcedOwner: owner });
@@ -2220,81 +1909,46 @@
       applyRemoteRound(payload);
       if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
     };
-
     window.back = () => {
-      clearTimeout(slotRollTimer);
-      isRollingSlot = false;
-      if (rec) stopRec();
-      inGameBg = false;
-      document.body.classList.remove("in-game");
-      play.classList.add("hidden");
-      setup.classList.remove("hidden");
+      clearTimeout(slotRollTimer); isRollingSlot = false; if (rec) stopRec();
+      inGameBg = false; document.body.classList.remove("in-game"); play.classList.add("hidden"); setup.classList.remove("hidden");
     };
 
-    // ==================== PLACAR & VACILOU (GIRA NOVO BUG APÓS PRENDA) ====================
     function renderScores() {
       scores.innerHTML = players.map((p, i) => {
-        const bugHtml = p.bug
-          ? `<div class="score-bug-one">🐞 ${p.bug}</div>`
-          : `<div class="score-bug-one empty">Aguardando girar a maneta...</div>`;
-        return `<div class="score-row">
-          <div class="score-top">
-            <span><b>${p.name}</b> · ${p.hp} ❤️</span>
-            <button class="vacilo" onclick="bugged(${i})">Vacilou</button>
-          </div>
-          ${bugHtml}
-        </div>`;
+        const bugHtml = p.bug ? `<div class="score-bug-one">🐞 ${p.bug}</div>` : `<div class="score-bug-one empty">Aguardando girar a maneta...</div>`;
+        return `<div class="score-row"><div class="score-top"><span><b>${p.name}</b> · ${p.hp} ❤️</span><button class="vacilo" onclick="bugged(${i})">Vacilou</button></div>${bugHtml}</div>`;
       }).join("");
     }
-
     function showNeonModal(title, sub, body, btnLabel = "FECHAR") {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalSub").textContent = sub;
-      document.getElementById("modalBody").textContent = body;
-      document.getElementById("modalBtn").textContent = btnLabel;
+      document.getElementById("modalTitle").textContent = title; document.getElementById("modalSub").textContent = sub;
+      document.getElementById("modalBody").textContent = body; document.getElementById("modalBtn").textContent = btnLabel;
       document.getElementById("neonModal").classList.remove("hidden");
     }
-
     window.closeNeonModal = async () => {
       document.getElementById("neonModal").classList.add("hidden");
       if (pendingVaciloPlayer !== -1) {
-        const idx = pendingVaciloPlayer;
-        pendingVaciloPlayer = -1;
-        // Após pagar a prenda do vacilo, já gira um Bug novinho para o jogador não ficar limpo
+        const idx = pendingVaciloPlayer; pendingVaciloPlayer = -1;
         const payload = buildPayload({ keepRound: true, forceKind: "bug", forcedOwner: idx });
         applyRemoteRound(payload);
         if (isOnline && channel) await channel.send({ type: "broadcast", event: "round", payload });
       }
     };
-
     window.bugged = async (i) => {
       if (isRollingSlot) return;
       triggerGlitchBurst(420);
       players[i].hp = Math.max(0, players[i].hp - 1);
-      bangCharge = Math.min(BANG_MAX, bangCharge + 1);
-      updateBangBarUI();
-
-      const list = PUNS[pun];
-      const msgPun = list[drawUniqueIndex(`pun-${pun}`, list)];
+      bangCharge = Math.min(BANG_MAX, bangCharge + 1); updateBangBarUI();
+      const list = getPunPool(pun, mode);
+      const msgPun = list[drawUniqueIndex(`pun-${pun}-${mode}`, list)];
       const ko = players[i].hp === 0 ? " 💀 NOCAUTE (0 ❤️)!" : "";
       const note = `${players[i].name} vacilou (-1 ❤️)${ko}`;
-      lastEvent.textContent = note;
-      renderScores();
-
+      lastEvent.textContent = note; renderScores();
       pendingVaciloPlayer = i;
-      showNeonModal(
-        `💥 ${players[i].name} vacilou! (-1 ❤️)${ko}`,
-        "Cumpra a prenda abaixo e depois gire seu novo Bug:",
-        msgPun,
-        "PRENDA PAGA → GIRAR NOVO BUG 🎰"
-      );
-
-      if (isOnline && channel) {
-        await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone, bangCharge, phase, note } });
-      }
+      showNeonModal(`💥 ${players[i].name} vacilou! (-1 ❤️)${ko}`, "Cumpra a prenda abaixo e depois gire seu novo Bug:", msgPun, "PRENDA PAGA → GIRAR NOVO BUG 🎰");
+      if (isOnline && channel) await channel.send({ type: "broadcast", event: "state", payload: { players, round, owner, duelDone, bangCharge, phase, note } });
     };
 
-    // ==================== GRAVAÇÃO DE VÍDEO COM HUD (SEM CRONÔMETRO) ====================
     let rec = false, mr = null, chunks = [], streamCam = null, raf = 0;
     window.toggleRec = async () => {
       if (rec) return stopRec();
@@ -2307,17 +1961,12 @@
         const ctx = recCanvas.getContext("2d");
         const loop = () => {
           ctx.save(); ctx.scale(-1, 1); ctx.drawImage(cam, -w, 0, w, h); ctx.restore();
-          ctx.fillStyle = "rgba(9, 10, 18, 0.78)";
-          ctx.fillRect(24, 24, w - 48, Math.round(h * 0.065));
-          ctx.fillStyle = "#32e853";
-          ctx.font = `900 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
-          ctx.fillText("BUG", 42, 24 + Math.round(h * 0.043));
+          ctx.fillStyle = "rgba(9, 10, 18, 0.78)"; ctx.fillRect(24, 24, w - 48, Math.round(h * 0.065));
+          ctx.fillStyle = "#32e853"; ctx.font = `900 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`; ctx.fillText("BUG", 42, 24 + Math.round(h * 0.043));
           const bugW = ctx.measureText("BUG ").width;
-          ctx.fillStyle = "#d946ef";
-          ctx.fillText("BANG", 42 + bugW, 24 + Math.round(h * 0.043));
+          ctx.fillStyle = "#d946ef"; ctx.fillText("BANG", 42 + bugW, 24 + Math.round(h * 0.043));
           const bangW = ctx.measureText("BANG ").width;
-          ctx.fillStyle = "#f4f4f8";
-          ctx.fillText(`· 💥 ${bangCharge}/${BANG_MAX}`, 42 + bugW + bangW, 24 + Math.round(h * 0.043));
+          ctx.fillStyle = "#f4f4f8"; ctx.fillText(`· 💥 ${bangCharge}/${BANG_MAX}`, 42 + bugW + bangW, 24 + Math.round(h * 0.043));
           raf = requestAnimationFrame(loop);
         };
         loop();
@@ -2328,21 +1977,12 @@
         mr.ondataavailable = e => e.data.size && chunks.push(e.data);
         mr.onstop = () => {
           const b = new Blob(chunks, { type: chunks[0]?.type || mime });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(b);
-          a.download = `bug-bang.${b.type.includes("mp4") ? "mp4" : "webm"}`;
-          a.click();
+          const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `bug-bang.${b.type.includes("mp4") ? "mp4" : "webm"}`; a.click();
         };
         mr.start(1000); rec = true; setRecUI(true);
-      } catch {
-        showNeonModal("🎥 Câmera bloqueada", "Permissão necessária", "Ative a permissão de câmera e microfone no navegador (HTTPS ou localhost).");
-      }
+      } catch { showNeonModal("🎥 Câmera bloqueada", "Permissão necessária", "Ative a permissão de câmera e microfone no navegador (HTTPS ou localhost)."); }
     };
-    function stopRec() {
-      if (mr && mr.state !== "inactive") mr.stop();
-      streamCam?.getTracks().forEach(t => t.stop());
-      cancelAnimationFrame(raf); cam.style.display = "none"; rec = false; setRecUI(false);
-    }
+    function stopRec() { if (mr && mr.state !== "inactive") mr.stop(); streamCam?.getTracks().forEach(t => t.stop()); cancelAnimationFrame(raf); cam.style.display = "none"; rec = false; setRecUI(false); }
     function setRecUI(on) { [recSetupBtn, recPlayBtn].forEach(b => { if (!b) return; b.textContent = on ? "⏹️" : "🎥"; b.classList.toggle("rec", on); }); }
   </script>
 </body>
