@@ -3,221 +3,569 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bug Bang</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 10L20 34h12l-4 20 16-24H32l4-20z' fill='%23041820'/%3E%3C/svg%3E" />
+  <title>BUG BANG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2339ff14'/%3E%3Cstop offset='50%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090a12' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M36 10L18 35h13l-4 19 19-25H33l3-19z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg-top: #0c3547;
-      --bg-bot: #06151d;
-      --panel: rgba(6, 21, 29, 0.78);
-      --line: rgba(164, 243, 224, 0.22);
-      --card: #f2fcf9;
-      --ink: #0a222b;
-      --muted: #4b6b73;
-      --teal: #0ea5e9;
-      --mint: #10b981;
-      --text: #ecfdf5;
+      --bg-dark: #070811;
+      --bg-mid: #100b1c;
+      --panel: rgba(14, 14, 26, 0.78);
+      --line-green: rgba(57, 255, 20, 0.28);
+      --line-purple: rgba(217, 70, 239, 0.32);
+      --lime: #4eff2a;
+      --cyan: #18f2e5;
+      --violet: #9333ea;
+      --magenta: #e838ff;
+      --text: #f5f3ff;
+      --card-bg: #111022;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
     body {
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% -10%, var(--bg-top), var(--bg-bot) 72%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(57, 255, 20, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(217, 70, 239, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(147, 51, 234, 0.16), transparent 55%),
+        var(--bg-dark);
       color: var(--text);
       display: flex;
       justify-content: center;
       overflow-x: hidden;
     }
+
     #bgGlitch {
-      position: fixed; inset: 0; width: 100vw; height: 100dvh;
-      z-index: 0; pointer-events: none; opacity: 0.78;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
     }
+
     #cam {
-      position: fixed; inset: 0; width: 100vw; height: 100dvh;
-      object-fit: cover; transform: scaleX(-1); opacity: 0.3;
-      display: none; pointer-events: none; z-index: 1;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      object-fit: cover;
+      transform: scaleX(-1);
+      opacity: 0.32;
+      display: none;
+      pointer-events: none;
+      z-index: 1;
     }
+
     .app {
-      width: 100%; max-width: 430px; min-height: 100dvh;
-      padding: 16px; display: flex; flex-direction: column; gap: 12px;
-      position: relative; z-index: 2; transition: transform 0.06s linear;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.06s linear;
     }
     .app.glitch-shake { transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0); }
     #setup, #play { display: flex; flex-direction: column; flex: 1; gap: 10px; }
     .hidden { display: none !important; }
 
-    /* Logo temática Bug Bang subindo ao abrir */
+    /* ================= LOGO BUG BANG FIEL À ARTE ================= */
     .hero-logo {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px 0 4px;
-      animation: bangRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      padding: 18px 4px 12px;
+      animation: heroEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      user-select: none;
     }
-    @keyframes bangRise {
-      0% { opacity: 0; transform: translateY(38px) scale(0.86); filter: blur(6px); }
-      65% { opacity: 1; transform: translateY(-4px) scale(1.03); filter: blur(0); }
+    @keyframes heroEnter {
+      0% { opacity: 0; transform: translateY(36px) scale(0.84); filter: blur(6px); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.03); filter: blur(0); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px 8px 10px;
-      border-radius: 18px;
-      background: rgba(6, 21, 29, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), 0 0 24px rgba(16, 185, 129, 0.22);
+
+    /* Se você subir a imagem original como logo.png na mesma pasta, ela aparece com os efeitos */
+    .custom-logo-img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: none;
+      filter: drop-shadow(0 0 18px rgba(78, 255, 42, 0.35)) drop-shadow(0 0 24px rgba(232, 56, 255, 0.4));
+      animation: imgPulse 2.4s ease-in-out infinite;
     }
-    .logo-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--mint), var(--teal));
-      display: grid;
-      place-items: center;
-      color: #041820;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-      animation: markPulse 2.6s ease-in-out infinite;
-    }
-    @keyframes markPulse {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(-3deg) scale(1.05); }
-    }
-    .brand {
-      font-size: 1.7rem;
-      font-weight: 950;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-    .brand span {
-      color: #38bdf8;
-      text-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
-    }
-    .tagline {
-      font-size: 0.76rem;
-      color: #a7f3d0;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 800;
-      margin-top: 6px;
-      opacity: 0.88;
+    @keyframes imgPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
     }
 
+    .logo-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: skewX(-10deg) rotate(-3deg);
+      padding: 12px 18px;
+    }
+
+    /* Estilhaços de explosão atrás do BANG */
+    .bang-burst-svg {
+      position: absolute;
+      right: -22px;
+      top: -28px;
+      width: 230px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+      animation: shardsBlast 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      transform-origin: 58% 54%;
+    }
+    @keyframes shardsBlast {
+      0% { transform: scale(0.82) rotate(-2deg); opacity: 0.75; filter: drop-shadow(0 0 10px #d946ef); }
+      28% { transform: scale(1.13) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 24px #f0abfc); }
+      60% { transform: scale(1.03) rotate(0deg); opacity: 0.9; }
+      100% { transform: scale(0.82) rotate(-2deg); opacity: 0.75; filter: drop-shadow(0 0 10px #d946ef); }
+    }
+
+    /* Rastro de pixels do BUG */
+    .bug-pixels {
+      position: absolute;
+      left: -14px;
+      top: 12px;
+      bottom: 10px;
+      width: 175px;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        linear-gradient(90deg, var(--lime), transparent) 0 18% / 38px 3px no-repeat,
+        linear-gradient(90deg, var(--cyan), transparent) 8px 46% / 52px 4px no-repeat,
+        linear-gradient(90deg, #ff2bd6, transparent) 4px 68% / 28px 2px no-repeat,
+        linear-gradient(90deg, var(--lime), transparent) 14px 84% / 44px 3px no-repeat;
+      animation: pixelBars 0.45s steps(2, end) infinite;
+      opacity: 0.85;
+    }
+    @keyframes pixelBars {
+      0% { transform: translateX(0); opacity: 0.85; }
+      50% { transform: translateX(-7px) scaleY(1.1); opacity: 0.45; }
+      100% { transform: translateX(4px); opacity: 0.95; }
+    }
+
+    .word-bug, .word-bang {
+      font-family: 'Russo One', Impact, sans-serif;
+      font-size: clamp(2.55rem, 11.5vw, 3.35rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Palavra BUG bugando */
+    .word-bug {
+      background: linear-gradient(180deg, #80ff44 10%, #2ef7a0 55%, #12e6f0 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2.2px #071b14;
+      filter:
+        drop-shadow(-3px 4px 0px #062b22)
+        drop-shadow(0 0 16px rgba(78, 255, 42, 0.55));
+      animation: bugJitter 2.2s infinite;
+    }
+    .word-bug::before,
+    .word-bug::after {
+      content: "BUG";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-text-stroke: 1.5px transparent;
+    }
+    .word-bug::before {
+      color: #4eff2a;
+      text-shadow: -3px 0 #ff2bd6;
+      clip-path: polygon(0 12%, 100% 12%, 100% 38%, 0 38%);
+      animation: bugSliceTop 1.1s steps(2, end) infinite;
+    }
+    .word-bug::after {
+      color: #18f2e5;
+      text-shadow: 3px 0 #4eff2a;
+      clip-path: polygon(0 58%, 100% 58%, 100% 84%, 0 84%);
+      animation: bugSliceBot 0.85s steps(2, end) infinite;
+    }
+    @keyframes bugSliceTop {
+      0%, 74%, 100% { transform: translate(0, 0); opacity: 0; }
+      76% { transform: translate(-6px, -1px); opacity: 0.95; }
+      84% { transform: translate(5px, 1px); opacity: 0.9; }
+      92% { transform: translate(-3px, 0); opacity: 0.85; }
+    }
+    @keyframes bugSliceBot {
+      0%, 68%, 100% { transform: translate(0, 0); opacity: 0; }
+      70% { transform: translate(6px, 1px); opacity: 0.95; }
+      80% { transform: translate(-5px, -1px); opacity: 0.9; }
+      90% { transform: translate(3px, 0); opacity: 0.75; }
+    }
+    @keyframes bugJitter {
+      0%, 86%, 100% { transform: translate(0, 0) skewX(0deg); }
+      88% { transform: translate(-2px, 1px) skewX(-4deg); }
+      91% { transform: translate(3px, -1px) skewX(4deg); }
+      94% { transform: translate(-1px, 0) skewX(-2deg); }
+    }
+
+    /* Palavra BANG explodindo */
+    .word-bang {
+      margin-left: 4px;
+      background: linear-gradient(180deg, #f5d0fe 0%, #c084fc 35%, #a855f7 65%, #e838ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2.2px #1a062b;
+      filter:
+        drop-shadow(3px 4px 0px #25083d)
+        drop-shadow(0 0 20px rgba(232, 56, 255, 0.72));
+      transform-origin: center center;
+      animation: bangExplode 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes bangExplode {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(3px 4px 0px #25083d) drop-shadow(0 0 14px rgba(217, 70, 239, 0.55));
+      }
+      22% {
+        transform: scale(1.13) rotate(1.6deg);
+        filter: drop-shadow(4px 6px 0px #25083d) drop-shadow(0 0 30px rgba(245, 208, 254, 0.95));
+      }
+      36% {
+        transform: scale(0.97) rotate(-1deg);
+      }
+      50% {
+        transform: scale(1.04) rotate(0.4deg);
+      }
+    }
+
+    .tagline {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      background: linear-gradient(90deg, var(--lime), var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Mini logo no topo durante a partida */
     .mini-brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
+      gap: 5px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      transform: skewX(-8deg);
     }
-    .mini-brand span { color: #38bdf8; }
+    .mini-brand .b-bug {
+      color: var(--lime);
+      text-shadow: 0 0 10px rgba(78, 255, 42, 0.5);
+      animation: bugJitter 2.2s infinite;
+      display: inline-block;
+    }
+    .mini-brand .b-bang {
+      color: var(--magenta);
+      text-shadow: 0 0 12px rgba(232, 56, 255, 0.65);
+      animation: bangExplode 1.9s infinite;
+      display: inline-block;
+    }
+    .mini-brand small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #cbd5e1;
+      font-weight: 800;
+      margin-left: 4px;
+    }
 
+    /* ================= COMPONENTES DO LAYOUT ================= */
     .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(6,21,29,0.65); padding: 4px; border-radius: 14px; border: 1px solid var(--line); }
-    .seg button { background: transparent; color: #bae6fd; padding: 9px; border-radius: 10px; }
-    .seg button.on { background: var(--card); color: var(--ink); }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(11, 11, 22, 0.85);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+    }
+    .seg button { background: transparent; color: #cbd5e1; padding: 9px; border-radius: 10px; }
+    .seg button.on {
+      background: linear-gradient(135deg, rgba(78, 255, 42, 0.22), rgba(232, 56, 255, 0.28));
+      color: #fff;
+      border: 1px solid rgba(24, 242, 229, 0.45);
+      box-shadow: 0 0 16px rgba(217, 70, 239, 0.22);
+    }
 
     .panel {
-      background: var(--panel); border: 1px solid var(--line);
-      border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
-      backdrop-filter: blur(10px);
+      background: var(--panel);
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(var(--panel), var(--panel)),
+        linear-gradient(135deg, rgba(78, 255, 42, 0.35), rgba(24, 242, 229, 0.2), rgba(232, 56, 255, 0.38));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(12px);
     }
+
     .row { display: flex; gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     input {
-      flex: 1; min-width: 0; border: 1px solid var(--line);
-      background: rgba(6, 21, 29, 0.65); color: var(--text);
-      border-radius: 12px; padding: 11px 12px; font-size: 0.95rem; outline: none;
+      flex: 1;
+      min-width: 0;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(7, 8, 17, 0.78);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      outline: none;
     }
-    input:focus { border-color: #38bdf8; }
+    input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(24, 242, 229, 0.22);
+    }
     .code-inp { max-width: 112px; text-align: center; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 900; }
 
     button {
-      border: 0; border-radius: 14px; padding: 12px 14px;
-      font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
     }
     button:active { transform: scale(0.97); }
-    .go {
-      background: linear-gradient(135deg, var(--mint), var(--teal));
-      color: #041820; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
-    }
-    .soft { background: rgba(255, 255, 255, 0.12); color: var(--text); }
-    .opt { background: rgba(6, 21, 29, 0.55); color: #bae6fd; padding: 9px 6px; font-size: 0.82rem; border: 1px solid transparent; }
-    .opt.on { border-color: #34d399; background: rgba(16, 185, 129, 0.22); color: #fff; }
 
-    .pill { padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--text); }
-    .pill.on { background: rgba(52, 211, 153, 0.26); border: 1px solid #34d399; }
-    .pill.rec { background: #0284c7; color: #fff; }
-    .status { font-size: 0.78rem; color: #6ee7b7; }
+    .go {
+      background: linear-gradient(95deg, var(--lime) 0%, var(--cyan) 46%, var(--magenta) 100%);
+      color: #090612;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(217, 70, 239, 0.3), 0 4px 16px rgba(78, 255, 42, 0.22);
+    }
+    .btn-bug {
+      background: rgba(78, 255, 42, 0.14);
+      color: #bbf7d0;
+      border: 1px solid rgba(78, 255, 42, 0.36);
+    }
+    .btn-bang {
+      background: rgba(232, 56, 255, 0.16);
+      color: #f5d0fe;
+      border: 1px solid rgba(232, 56, 255, 0.44);
+    }
+    .soft {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .opt {
+      background: rgba(7, 8, 17, 0.65);
+      color: #cbd5e1;
+      padding: 9px 6px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .opt.on {
+      border-color: var(--lime);
+      background: linear-gradient(135deg, rgba(78, 255, 42, 0.2), rgba(24, 242, 229, 0.16));
+      color: #fff;
+      box-shadow: 0 0 14px rgba(78, 255, 42, 0.18);
+    }
+    #p-pesada.on {
+      border-color: var(--magenta);
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(232, 56, 255, 0.25));
+      box-shadow: 0 0 14px rgba(232, 56, 255, 0.28);
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+    .pill.on { background: rgba(78, 255, 42, 0.2); border-color: var(--lime); color: #dcfce7; }
+    .pill.rec { background: var(--magenta); border-color: #f5d0fe; color: #fff; }
+    .status { font-size: 0.78rem; color: var(--cyan); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      background: rgba(6, 21, 29, 0.55); border: 1px solid var(--line);
-      padding: 6px 11px; border-radius: 999px; font-size: 0.85rem;
-      display: inline-flex; gap: 7px; align-items: center;
+      background: rgba(12, 14, 26, 0.85);
+      border: 1px solid rgba(24, 242, 229, 0.32);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: #ecfeff;
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
     }
-    .chip button { padding: 0; background: none; color: #6ee7b7; }
+    .chip button { padding: 0; background: none; color: var(--lime); font-weight: 900; }
 
+    /* Placar com bugs ativos embaixo do nome */
     .scores { display: flex; flex-direction: column; gap: 7px; max-height: 205px; overflow-y: auto; }
     .score-row {
-      display: flex; flex-direction: column; gap: 4px;
-      background: rgba(6, 21, 29, 0.68); border: 1px solid rgba(164,243,224,0.16);
-      padding: 9px 11px; border-radius: 13px; font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(12, 12, 24, 0.82);
+      border: 1px solid rgba(168, 85, 247, 0.26);
+      padding: 9px 11px;
+      border-radius: 13px;
+      font-size: 0.88rem;
     }
     .score-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .score-bugs { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; color: #a7f3d0; }
-    .score-bugs .empty { color: #7ca5b2; font-style: italic; }
-    .vacilo { background: #0284c7; color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; }
+    .score-bugs { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; color: #86efac; }
+    .score-bugs .empty { color: #94a3b8; font-style: italic; }
+    .vacilo {
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      box-shadow: 0 0 12px rgba(232, 56, 255, 0.35);
+    }
 
+    /* Card central dark neon */
     .card-box {
-      background: var(--card); color: var(--ink);
-      border-radius: 24px; padding: 18px; min-height: 225px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(165deg, rgba(18, 20, 38, 0.96), rgba(14, 10, 28, 0.96));
+      color: var(--text);
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1.5px solid transparent;
+      background-image:
+        linear-gradient(165deg, rgba(18, 20, 38, 0.96), rgba(14, 10, 28, 0.96)),
+        linear-gradient(135deg, var(--lime), var(--cyan), var(--magenta));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 26px rgba(147, 51, 234, 0.18);
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badge {
-      padding: 5px 11px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    .badge-bug { background: #0f766e; color: #ecfdf5; }
-    .badge-talk { background: #0369a1; color: #f0f9ff; }
-    .badge-ask { background: #0d9488; color: #f0fdfa; border: 1px solid #0284c7; }
-    .timer-pill {
-      background: #0a222b; color: #6ee7b7;
-      padding: 5px 10px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 900; font-variant-numeric: tabular-nums;
-    }
-    .timer-pill.urgent { background: #0284c7; color: #fff; }
-    .who { font-size: 1.2rem; font-weight: 900; margin-top: 8px; }
-    .msg {
-      background: #dcfce7; border: 1.5px solid #0d9488;
-      border-radius: 16px; padding: 16px 14px;
-      text-align: center; font-size: 1.05rem; font-weight: 800; line-height: 1.35;
-    }
-    .msg.talk { background: #e0f2fe; border-color: #0284c7; }
-    .msg.ask { background: #ccfbf1; border-color: #0369a1; }
-    .sub { font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .badge-bug { background: rgba(78, 255, 42, 0.18); color: var(--lime); border: 1px solid rgba(78, 255, 42, 0.45); }
+    .badge-ask { background: rgba(232, 56, 255, 0.2); color: #f5d0fe; border: 1px solid rgba(232, 56, 255, 0.5); }
+    .badge-talk { background: rgba(24, 242, 229, 0.16); color: var(--cyan); border: 1px solid rgba(24, 242, 229, 0.45); }
 
-    /* Rodapé útil ocupando a parte inferior */
+    .timer-pill {
+      background: rgba(7, 8, 17, 0.9);
+      color: var(--lime);
+      border: 1px solid rgba(78, 255, 42, 0.4);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.urgent {
+      background: var(--magenta);
+      border-color: #f5d0fe;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(232, 56, 255, 0.6);
+    }
+
+    .who { font-size: 1.18rem; font-weight: 900; margin-top: 8px; color: #fff; }
+
+    .msg {
+      background: rgba(78, 255, 42, 0.09);
+      border: 1.5px solid rgba(78, 255, 42, 0.42);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ecfdf5;
+    }
+    .msg.ask {
+      background: rgba(232, 56, 255, 0.11);
+      border-color: rgba(232, 56, 255, 0.5);
+      color: #fdf4ff;
+    }
+    .msg.talk {
+      background: rgba(24, 242, 229, 0.1);
+      border-color: rgba(24, 242, 229, 0.45);
+      color: #ecfeff;
+    }
+
+    .sub { font-size: 0.79rem; color: #cbd5e1; text-align: center; }
+
     .dock {
       margin-top: auto;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       padding-top: 6px;
     }
     .feed-strip {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(6, 21, 29, 0.72); border: 1px solid var(--line);
-      border-radius: 12px; padding: 9px 12px; font-size: 0.78rem; color: #bae6fd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10, 10, 20, 0.84);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
     }
-    .meter { width: 68px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; flex-shrink: 0; }
-    .meter > i { display: block; height: 100%; width: 35%; background: linear-gradient(90deg, var(--mint), var(--teal)); transition: width 0.14s ease; }
+    .meter {
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .meter > i {
+      display: block;
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, var(--lime), var(--cyan), var(--magenta));
+      transition: width 0.14s ease;
+    }
   </style>
 </head>
 <body>
@@ -234,17 +582,32 @@
         </div>
       </div>
 
-      <div class="hero-logo" aria-label="Bug Bang">
-        <div class="logo-badge">
-          <div class="logo-mark" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-              <path d="M14 2L16.9 8.2L23.5 5.8L19.8 11.8L26 15L19.3 16.9L21.5 23.5L15.3 19.9L12 26L10.4 19.2L3.8 21.2L7.7 15.2L2 11.8L8.8 10.1L6.8 3.5L12.8 7.4L14 2Z" fill="#041820" fill-opacity="0.24"/>
-              <path d="M16.5 4.5L9.5 15H15L11.5 23.5L19.5 13H14L16.5 4.5Z" fill="#041820" stroke="#ecfdf5" stroke-width="1.3" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="brand">BUG <span>BANG</span></div>
+      <!-- LOGO TEMÁTICA ANIMADA (BUG bugando + BANG explodindo) -->
+      <div class="hero-logo" aria-label="BUG BANG">
+        <!-- Opcional: se você subir sua imagem como logo.png no GitHub, basta tirar o display:none -->
+        <img src="logo.png" alt="BUG BANG" class="custom-logo-img" onload="this.style.display='block'; document.getElementById('vectorLogo').style.display='none';" onerror="this.style.display='none';" />
+
+        <div class="logo-stage" id="vectorLogo">
+          <div class="bug-pixels" aria-hidden="true"></div>
+          <svg class="bang-burst-svg" viewBox="0 0 240 150" fill="none" aria-hidden="true">
+            <polygon points="120,14 134,46 168,20 152,55 198,42 166,72 214,82 168,94 196,126 150,106 144,142 122,110 96,140 102,104 58,122 86,90 42,76 88,66 64,34 104,52" fill="url(#burstGrad)" opacity="0.88"/>
+            <polygon points="172,10 184,26 165,29" fill="#38bdf8"/>
+            <polygon points="212,56 228,62 214,70" fill="#e838ff"/>
+            <polygon points="184,132 198,142 178,144" fill="#c084fc"/>
+            <polygon points="82,16 94,28 76,30" fill="#18f2e5"/>
+            <defs>
+              <radialGradient id="burstGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="35%" stop-color="#e879f9"/>
+                <stop offset="75%" stop-color="#9333ea"/>
+                <stop offset="100%" stop-color="#581c87" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <span class="word-bug">BUG</span>
+          <span class="word-bang">BANG</span>
         </div>
-        <div class="tagline">Deu curto na resenha</div>
+        <div class="tagline">Glitch na fala · Explosão na mesa</div>
       </div>
 
       <div class="seg">
@@ -286,7 +649,7 @@
       </div>
 
       <div class="dock">
-        <button class="go" id="startBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="startGame()">Explodir rodada</button>
+        <button class="go" id="startBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="startGame()">EXPLODIR RODADA</button>
         <div class="feed-strip">
           <span>Modo <b>Prenda pesada</b> libera caos total</span>
           <span class="meter"><i id="beatBarSetup"></i></span>
@@ -297,7 +660,10 @@
     <div id="play" class="hidden">
       <div class="top">
         <button class="pill" onclick="back()">← Menu</button>
-        <div class="mini-brand">⚡ BUG <span>BANG</span> · <small id="roundTag">R1</small></div>
+        <div class="mini-brand">
+          <span class="b-bug">BUG</span><span class="b-bang">BANG</span>
+          <small id="roundTag">R1</small>
+        </div>
         <div class="row">
           <button class="pill" id="musicPlayBtn" onclick="toggleMusic()">🎧</button>
           <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
@@ -325,10 +691,10 @@
 
       <div class="dock">
         <div class="grid-2">
-          <button class="soft" onclick="rerollCurrent()">🔁 Trocar card</button>
-          <button class="soft" onclick="triggerBang()">💥 Modo Bang</button>
+          <button class="btn-bug" onclick="rerollCurrent()">🔁 Trocar card</button>
+          <button class="btn-bang" onclick="triggerBang()">💥 Modo Bang</button>
         </div>
-        <button class="go" id="nextBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="nextRound()">Próxima rodada →</button>
+        <button class="go" id="nextBtn" style="width:100%; padding:15px; font-size:1rem;" onclick="nextRound()">PRÓXIMA RODADA →</button>
         <div class="feed-strip">
           <span id="lastEvent">Mesa pronta — 10s no relógio</span>
           <span class="meter"><i id="beatBarPlay"></i></span>
@@ -344,7 +710,6 @@
     const SUPABASE_URL = "COLE_AQUI_SUA_PROJECT_URL";
     const SUPABASE_ANON_KEY = "COLE_AQUI_SUA_ANON_KEY";
 
-    // Bugs normais / engraçados (estilo Verdade ou Desafio)
     const BUGS_LEVES = [
       { t: "Imite a voz do seu crush lendo previsão do tempo até sua próxima vez.", m: ["mesa", "rua"] },
       { t: "Declare amor eterno ao objeto mais próximo de você.", m: ["mesa"] },
@@ -362,7 +727,6 @@
       { t: "Trave como vídeo sem internet por 2s no meio da frase.", m: ["mesa", "rua"] }
     ];
 
-    // Bugs pesados (ativados automaticamente quando "Prenda pesada" está marcada)
     const BUGS_PESADOS = [
       { t: "Leia em voz alta a última DM ou 'oi sumido' que você enviou (sem dizer o nome).", m: ["mesa", "rua"] },
       { t: "Olhe nos olhos de alguém da roda e faça uma cantada horrível sem rir.", m: ["mesa", "rua"] },
@@ -380,7 +744,6 @@
       { t: "Simule um áudio de 5s implorando pra voltar com um contatinho imaginário.", m: ["mesa", "rua"] }
     ];
 
-    // Perguntas indiscretas 100% vida pessoal / provocantes
     const INDISCREET_ASKS = [
       { t: "Qual foi a mensagem mais humilhante que você já mandou por carência ou bebida?", m: ["mesa", "rua"] },
       { t: "Quem do seu WhatsApp/Direct daria o maior escândalo se a mesa abrisse agora?", m: ["mesa", "rua"] },
@@ -402,7 +765,6 @@
       { t: "Qual foi o pior encontro da sua vida e em que minuto você quis fugir?", m: ["mesa", "rua"] }
     ];
 
-    // Resenha pessoal da roda
     const TALKS = [
       "Roda aberta: qual foi o maior mico que cada um pagou tentando seduzir alguém?",
       "Roda aberta: qual é a sua pior red flag que você jura que é 'personalidade forte'?",
@@ -416,7 +778,6 @@
       "Roda aberta: qual é a saudade proibida que você jamais admitiria sóbrio(a)?"
     ];
 
-    // Eventos surpresa do botão "Modo Bang" no rodapé
     const BANG_EVENTS = [
       "💥 BANG GERAL: todo mundo troca os bugs ativos com a pessoa à direita!",
       "💥 CURTO DUPLO: o próximo a rir nos próximos 10s perde 1 ❤️ na hora!",
@@ -442,7 +803,7 @@
         "Mande agora um 'sonhei com você 👀' pra alguém escolhido entre seus últimos 15 chats.",
         "Leia em voz alta as últimas 3 pesquisas do seu Instagram/TikTok sem pular nenhuma.",
         "Mostre o print ou resumo do seu Tempo de Tela e explique o app suspeito.",
-        "Ligue por 2 toques pra um contatinho/ex ou beba/pague a prenda em dobro.",
+        "Ligue por 2 toques pra um contatinho/ex ou pague a prenda em dobro.",
         "Leia a última mensagem recebida de quem não está na mesa (sem esconder o teor).",
         "Revele o nome completo ou @ da última pessoa que te deu fora ou vácuo.",
         "Mostre o último áudio enviado no WhatsApp dando play em viva-voz por 4 segundos.",
@@ -519,19 +880,19 @@
         const osc = ctx.createOscillator(), g = ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(520, t);
-        osc.frequency.exponentialRampToValueAtTime(220, t + 0.22);
+        osc.frequency.exponentialRampToValueAtTime(200, t + 0.24);
         g.gain.setValueAtTime(0.06, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
         osc.connect(g); g.connect(ctx.destination);
-        osc.start(t); osc.stop(t + 0.25);
+        osc.start(t); osc.stop(t + 0.26);
       } catch {}
     }
 
-    // Fundo glitch de computador
+    // Fundo glitch bicolor (Verde/Ciano à esquerda + Roxo/Magenta à direita)
     const bgCanvas = document.getElementById("bgGlitch");
     const bgCtx = bgCanvas.getContext("2d");
     const appRoot = document.getElementById("appRoot");
-    const hexTokens = ["BUG_BANG", "0xERR", "OVERLOAD", "SHORT_CIRCUIT", "PANIC!", "GLITCH", "BANG!", "404"];
+    const hexTokens = ["BUG_BANG", "0xERR", "BOOM!", "GLITCH", "PANIC!", "BLAST", "404", "CRASH"];
     let slices = [], blocks = [], drops = [], burstUntil = 0, shakeTimer = 0;
 
     function resizeBg() {
@@ -539,8 +900,8 @@
       bgCanvas.width = innerWidth * dpr; bgCanvas.height = innerHeight * dpr;
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!slices.length) {
-        slices = Array.from({ length: 20 }, () => ({ y: Math.random() * innerHeight, h: 2 + Math.random() * 14, shift: (Math.random() - 0.5) * 64, speed: 35 + Math.random() * 90 }));
-        blocks = Array.from({ length: 14 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, w: 24 + Math.random() * 95, h: 6 + Math.random() * 24, life: Math.random() * 1.2 }));
+        slices = Array.from({ length: 20 }, () => ({ y: Math.random() * innerHeight, h: 2 + Math.random() * 13, shift: (Math.random() - 0.5) * 68, speed: 35 + Math.random() * 90 }));
+        blocks = Array.from({ length: 16 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, w: 22 + Math.random() * 105, h: 5 + Math.random() * 24, life: Math.random() * 1.2 }));
         drops = Array.from({ length: 22 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vy: 48 + Math.random() * 95, label: hexTokens[Math.floor(Math.random() * hexTokens.length)], alpha: 0.16 + Math.random() * 0.34 }));
       }
     }
@@ -554,36 +915,42 @@
       const dt = Math.min((now - lastBg) / 1000, 0.05);
       lastBg = now;
       bgCtx.clearRect(0, 0, innerWidth, innerHeight);
-      bgCtx.fillStyle = "rgba(164, 243, 224, 0.055)";
+
+      bgCtx.fillStyle = "rgba(255, 255, 255, 0.03)";
       for (let y = 0; y < innerHeight; y += 4) bgCtx.fillRect(0, y, innerWidth, 1);
 
       bgCtx.font = "800 12px ui-monospace, SFMono-Regular, Menlo, monospace";
       for (const d of drops) {
         d.y += d.vy * dt;
         if (d.y > innerHeight + 28) { d.y = -24; d.x = Math.random() * innerWidth; d.label = hexTokens[Math.floor(Math.random() * hexTokens.length)]; }
-        bgCtx.fillStyle = `rgba(52, 211, 153, ${d.alpha})`;
+        const isRight = d.x > innerWidth * 0.5;
+        bgCtx.fillStyle = isRight ? `rgba(232, 56, 255, ${d.alpha})` : `rgba(78, 255, 42, ${d.alpha})`;
         bgCtx.fillText(d.label, d.x, d.y);
       }
 
       if (Math.random() < 0.045) triggerGlitchBurst(180);
       const burst = now < burstUntil;
+
       for (const s of slices) {
         s.y += s.speed * dt * (burst ? 2.4 : 1);
         if (s.y > innerHeight + 24) s.y = -18;
         const offset = burst ? s.shift * (0.7 + Math.random() * 1.4) : s.shift * 0.45;
-        bgCtx.fillStyle = `rgba(16, 185, 129, ${burst ? 0.34 : 0.12})`;
-        bgCtx.fillRect(offset - 6, s.y, innerWidth, s.h);
-        bgCtx.fillStyle = `rgba(14, 165, 233, ${burst ? 0.34 : 0.12})`;
-        bgCtx.fillRect(-offset + 6, s.y + 2, innerWidth, s.h * 0.75);
+        bgCtx.fillStyle = `rgba(78, 255, 42, ${burst ? 0.28 : 0.09})`;
+        bgCtx.fillRect(offset - 8, s.y, innerWidth * 0.58, s.h);
+        bgCtx.fillStyle = `rgba(232, 56, 255, ${burst ? 0.3 : 0.1})`;
+        bgCtx.fillRect(innerWidth * 0.42 - offset, s.y + 2, innerWidth * 0.62, s.h * 0.8);
       }
+
       for (const b of blocks) {
         b.life -= dt * (burst ? 4.5 : 1.5);
-        if (b.life <= 0) { b.x = Math.random() * innerWidth; b.y = Math.random() * innerHeight; b.w = 24 + Math.random() * 110; b.h = 6 + Math.random() * 28; b.life = 0.25 + Math.random() * 1.1; }
+        if (b.life <= 0) { b.x = Math.random() * innerWidth; b.y = Math.random() * innerHeight; b.w = 22 + Math.random() * 105; b.h = 5 + Math.random() * 26; b.life = 0.25 + Math.random() * 1.1; }
         if (burst || Math.random() < 0.35) {
-          bgCtx.fillStyle = Math.random() > 0.5 ? "rgba(52, 211, 153, 0.24)" : "rgba(56, 189, 248, 0.24)";
+          const isRight = b.x > innerWidth * 0.5;
+          bgCtx.fillStyle = isRight ? "rgba(217, 70, 239, 0.24)" : "rgba(24, 242, 229, 0.22)";
           bgCtx.fillRect(b.x, b.y, b.w, b.h);
         }
       }
+
       if (shakeTimer > 0) {
         shakeTimer--;
         appRoot.style.setProperty("--gx", `${(Math.random() - 0.5) * 8}px`);
@@ -596,7 +963,7 @@
     }
     requestAnimationFrame(loopBg);
 
-    // Beat House / Dance de festa (~126 BPM: kick encorpado, clap, hi-hat aberto e bass groove)
+    // Beat House / Dance animado (~126 BPM)
     let audioCtx = null, musicTimer = null, musicOn = false, step = 0, noiseBuf = null;
     const bassGroove = [55.0, 0, 55.0, 65.41, 73.42, 0, 65.41, 82.41, 55.0, 0, 55.0, 98.0, 87.31, 0, 73.42, 65.41];
     const stabChords = [
@@ -684,7 +1051,7 @@
           step++;
         };
         tick();
-        musicTimer = setInterval(tick, 119); // ~126 BPM em semicolcheias
+        musicTimer = setInterval(tick, 119);
       } else {
         clearInterval(musicTimer);
       }
@@ -702,7 +1069,7 @@
     window.switchTab = (t) => {
       tabMesa.classList.toggle("on", t === "mesa"); tabOnline.classList.toggle("on", t === "online");
       panelMesa.classList.toggle("hidden", t !== "mesa"); panelOnline.classList.toggle("hidden", t !== "online");
-      isOnline = t === "online"; startBtn.textContent = isOnline ? "Explodir sala online" : "Explodir rodada";
+      isOnline = t === "online"; startBtn.textContent = isOnline ? "EXPLODIR SALA ONLINE" : "EXPLODIR RODADA";
     };
     window.addPlayer = () => {
       const v = nameInp.value.trim(); if (!v) return;
@@ -886,9 +1253,17 @@
         const ctx = recCanvas.getContext("2d");
         const loop = () => {
           ctx.save(); ctx.scale(-1, 1); ctx.drawImage(cam, -w, 0, w, h); ctx.restore();
-          ctx.fillStyle = "rgba(6,21,29,0.74)"; ctx.fillRect(24, 24, w - 48, Math.round(h * 0.065));
-          ctx.fillStyle = "#ecfdf5"; ctx.font = `900 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
-          ctx.fillText(`BUG BANG · R${round || 0} · ${timeLeft}s`, 42, 24 + Math.round(h * 0.043));
+          ctx.fillStyle = "rgba(9, 10, 18, 0.78)";
+          ctx.fillRect(24, 24, w - 48, Math.round(h * 0.065));
+          ctx.fillStyle = "#4eff2a";
+          ctx.font = `900 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
+          ctx.fillText(`BUG`, 42, 24 + Math.round(h * 0.043));
+          const bugW = ctx.measureText("BUG ").width;
+          ctx.fillStyle = "#e838ff";
+          ctx.fillText(`BANG`, 42 + bugW, 24 + Math.round(h * 0.043));
+          const bangW = ctx.measureText("BANG ").width;
+          ctx.fillStyle = "#f5f3ff";
+          ctx.fillText(`· R${round || 0} · ${timeLeft}s`, 42 + bugW + bangW, 24 + Math.round(h * 0.043));
           raf = requestAnimationFrame(loop);
         };
         loop();
