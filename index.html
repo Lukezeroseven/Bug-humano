@@ -6,430 +6,315 @@
   <title>Bug Humano</title>
   <style>
     :root {
-      --bg: #141312;
-      --surface: #1e1c1a;
-      --surface-2: #282522;
-      --ink: #f3efe6;
-      --muted: #b5ada0;
-      --line: #3a3530;
-      --accent: #e05a36;
+      --bg: #190f16;
+      --bg-2: #2b1724;
+      --card: #fff4e2;
+      --ink: #1c1317;
+      --muted: #6e5d63;
+      --coral: #ff5c4d;
+      --gold: #ffbe3b;
+      --mint: #2ec49c;
+      --line: rgba(255,244,226,0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg);
-      color: var(--ink);
       min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, var(--bg-2), var(--bg) 70%);
+      color: var(--card);
       display: flex;
       justify-content: center;
     }
     .app {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       min-height: 100dvh;
-      position: relative;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      padding: 16px;
       gap: 12px;
-      overflow-x: hidden;
+      position: relative;
+      z-index: 2;
     }
-    #cameraPreview {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      object-fit: cover;
-      transform: scaleX(-1);
-      z-index: 0;
-      display: none;
-      opacity: 0.42;
-      pointer-events: none;
+    #cam {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      object-fit: cover; transform: scaleX(-1); opacity: 0.35;
+      display: none; pointer-events: none; z-index: 1;
     }
-    .ui { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; flex: 1; }
     .hidden { display: none !important; }
 
-    header h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
-    header p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; }
+    .brand span { color: var(--coral); }
 
-    .card {
-      background: rgba(30, 28, 26, 0.92);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      backdrop-filter: blur(10px);
-    }
-    .label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; display: block; font-weight: 700; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 14px; }
+    .seg button { border: 0; background: transparent; color: var(--card); padding: 9px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .seg button.on { background: var(--card); color: var(--ink); }
 
+    .panel { background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .row { display: flex; gap: 8px; }
+    input {
+      flex: 1; min-width: 0; border: 1px solid var(--line); background: rgba(0,0,0,0.28);
+      color: var(--card); border-radius: 12px; padding: 11px 12px; font-size: 0.95rem; outline: none;
+    }
+    .code-inp { text-transform: uppercase; letter-spacing: 0.2em; text-align: center; font-weight: 900; max-width: 120px; }
+
+    button { border: 0; border-radius: 14px; padding: 12px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    button:active { transform: scale(0.97); }
+    .go { background: linear-gradient(135deg, var(--coral), var(--gold)); color: var(--ink); }
+    .soft { background: rgba(255,255,255,0.12); color: var(--card); }
+    .pill { padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--card); }
+    .pill.rec { background: var(--coral); color: #fff; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: rgba(0,0,0,0.28); border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; font-size: 0.84rem; display: inline-flex; gap: 6px; align-items: center; }
+    .chip button { padding: 0; background: none; color: var(--gold); }
+
+    .deck {
+      background: var(--card); color: var(--ink); border-radius: 24px; padding: 20px;
+      min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .tag { align-self: flex-start; background: var(--ink); color: var(--card); padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
+    .who { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
+    .secret {
+      background: #f3e2c7; border: 2px dashed rgba(28,19,23,0.25); border-radius: 16px;
+      padding: 18px 14px; text-align: center; font-size: 1.12rem; font-weight: 800; line-height: 1.35;
+    }
+    .deck .soft { background: rgba(28,19,23,0.1); color: var(--ink); }
+    .deck .go { color: var(--ink); }
+
+    .mini-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+    .mini-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); padding: 8px 11px; border-radius: 12px; font-size: 0.86rem; }
+    .mini-row .pill { background: var(--coral); color: #fff; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-
-    input {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus { border-color: var(--accent); }
-
-    button {
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    button:active { transform: scale(0.98); }
-    .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .ghost { background: rgba(20, 19, 18, 0.72); }
-    .pill { border-radius: 999px; padding: 6px 11px; font-size: 0.78rem; }
-    .active { border-color: var(--ink); background: #36312c; }
-    .rec { background: #b83227; border-color: #e05a36; color: #fff; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 0.84rem; display: inline-flex; gap: 6px; align-items: center; }
-    .chip button { padding: 0 2px; border: none; background: none; color: var(--muted); }
-
-    .players { display: flex; flex-direction: column; gap: 7px; max-height: 190px; overflow-y: auto; }
-    .player-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(20, 19, 18, 0.78); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px;
-    }
-    .player-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .secret-box {
-      background: var(--bg);
-      border: 1px dashed var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      margin: 10px 0;
-    }
-    .secret-text { font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
-    .footer-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+    .opt { background: rgba(0,0,0,0.25); color: var(--card); padding: 9px 6px; font-size: 0.8rem; border: 1px solid transparent; }
+    .opt.on { border-color: var(--gold); background: rgba(255,190,59,0.16); }
+    .hint { font-size: 0.78rem; color: rgba(255,244,226,0.7); text-align: center; }
   </style>
 </head>
 <body>
-  <video id="cameraPreview" autoplay playsinline muted></video>
-  <canvas id="recordCanvas" class="hidden"></canvas>
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="recCanvas" class="hidden"></canvas>
 
   <div class="app">
-    <div class="ui" id="setupScreen">
-      <header>
-        <h1>Bug Humano</h1>
-        <p>Regras escondidas, duelo rápido e mesa sem cara de template.</p>
-      </header>
-
-      <section class="card">
-        <span class="label">Jogadores</span>
-        <div class="row">
-          <input id="nameInput" placeholder="Nome do amigo" onkeydown="if(event.key==='Enter') addPlayer()" />
-          <button class="primary" onclick="addPlayer()">Add</button>
-        </div>
-        <div class="chips" id="setupChips"></div>
-      </section>
-
-      <section class="card">
-        <span class="label">Ambiente</span>
-        <div class="grid-2">
-          <button class="active" id="mode-mesa" onclick="setMode('mesa')">Mesa / Bar</button>
-          <button id="mode-compacto" onclick="setMode('compacto')">Carro / Fila</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <span class="label">Prendas (opcional)</span>
-        <div class="grid-3">
-          <button id="pun-off" onclick="setPunishment('off')">Sem prenda</button>
-          <button class="active" id="pun-leve" onclick="setPunishment('leve')">Leves</button>
-          <button id="pun-pesada" onclick="setPunishment('pesada')">Pesadas</button>
-        </div>
-      </section>
-
-      <div class="footer-actions">
-        <button class="primary" onclick="startGame()">Começar partida</button>
+    <div id="setup">
+      <div class="top">
+        <div class="brand">Bug <span>Humano</span></div>
+        <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
       </div>
+
+      <div class="seg" style="margin-top:10px;">
+        <button class="on" id="tabLocal" onclick="switchTab('local')">🍻 Na Mesa</button>
+        <button id="tabOnline" onclick="switchTab('online')">📱 Sala Online</button>
+      </div>
+
+      <div class="panel" id="boxLocal" style="margin-top:10px;">
+        <div class="row">
+          <input id="nameInp" placeholder="Nome" onkeydown="if(event.key==='Enter') addPlayer()" />
+          <button class="go" onclick="addPlayer()">+ Add</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel hidden" id="boxOnline" style="margin-top:10px;">
+        <div class="row">
+          <input id="myName" placeholder="Seu nome" />
+          <input id="roomCode" class="code-inp" maxlength="4" placeholder="SALA" />
+        </div>
+        <div class="grid-2">
+          <button class="soft" onclick="onlineNotice('criar')">Criar sala</button>
+          <button class="soft" onclick="onlineNotice('entrar')">Entrar</button>
+        </div>
+        <div class="hint">Cada um lê seu card no próprio celular (requer Supabase/Firebase).</div>
+      </div>
+
+      <div class="panel" style="margin-top:10px;">
+        <div class="grid-2">
+          <button class="opt on" id="m-mesa" onclick="setMode('mesa')">Mesa / Bar</button>
+          <button class="opt" id="m-rua" onclick="setMode('rua')">Carro / Fila</button>
+        </div>
+        <div class="grid-3">
+          <button class="opt" id="p-off" onclick="setPun('off')">Sem prenda</button>
+          <button class="opt on" id="p-leve" onclick="setPun('leve')">Leves</button>
+          <button class="opt" id="p-pesada" onclick="setPun('pesada')">Pesadas</button>
+        </div>
+      </div>
+
+      <button class="go" style="width:100%; margin-top:12px; padding:15px; font-size:1rem;" onclick="startLocal()">Jogar agora</button>
     </div>
 
-    <div class="ui hidden" id="gameScreen">
-      <div class="row" style="justify-content: space-between; align-items: center;">
-        <button class="pill ghost" onclick="backToSetup()">Menu</button>
-        <span id="roundLabel" style="font-size:0.82rem; color:var(--muted); font-weight:700;">Rodada 1</span>
-        <button class="pill ghost" id="recBtn" onclick="toggleRecord()">Gravar</button>
+    <div id="play" class="hidden">
+      <div class="top">
+        <button class="pill" onclick="back()">←</button>
+        <span id="roundTag" class="pill">Rodada 1</span>
+        <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
       </div>
 
-      <section class="card">
-        <span class="label">Mesa (ninguém lê o bug do outro)</span>
-        <div class="players" id="playersList"></div>
-      </section>
+      <div class="mini-list" id="scores" style="margin-top:10px;"></div>
 
-      <section class="card" id="stageCard">
-        <span class="label" id="stageTag">Card secreto</span>
-        <div id="stageTitle" style="font-size:1.15rem; font-weight:800;"></div>
-
-        <div class="secret-box">
-          <div id="secretText" class="secret-text">🔒 Card oculto</div>
-          <div id="secretHint" class="player-meta" style="margin-top:6px;">Toque em "Revelar só pra mim" quando estiver sozinho com a tela.</div>
+      <div class="deck" style="margin-top:10px;">
+        <div>
+          <span class="tag" id="tag">Bug secreto</span>
+          <div class="who" id="who" style="margin-top:10px;">Vez de ...</div>
         </div>
 
-        <div class="grid-2" id="revealActions">
-          <button class="ghost" onclick="toggleReveal()">Revelar só pra mim</button>
-          <button class="ghost" onclick="hideSecret()">Esconder</button>
-        </div>
+        <div class="secret" id="secretBox">🔒 Toque para ver</div>
 
-        <div id="duelBox" class="hidden" style="margin-top:10px;">
-          <span class="label">Passar no Pedra, Papel e Tesoura</span>
-          <div class="chips" id="duelTargets"></div>
-        </div>
-      </section>
-
-      <div class="footer-actions">
         <div class="grid-2">
-          <button class="ghost" onclick="triggerPunishmentModal()">Marcar vacilo</button>
-          <button class="primary" onclick="nextRound()">Próximo card</button>
+          <button class="soft" onclick="toggleReveal()">👁️ Só pra mim</button>
+          <button class="soft" onclick="hideReveal()">🙈 Esconder</button>
         </div>
+
+        <div id="pptBox" class="hidden">
+          <div class="chips" id="pptBtns"></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="soft" onclick="bugged(owner)">🚨 Bugou</button>
+        <button class="go" onclick="nextRound()">Próximo →</button>
       </div>
     </div>
   </div>
 
   <script>
     const BUGS = [
-      { text: "Não pode falar 'não', 'tipo' ou 'mano'.", mode: ["mesa", "compacto"] },
-      { text: "Antes de responder, faça 1 segundo de silêncio olhando pro teto.", mode: ["mesa", "compacto"] },
-      { text: "Toda vez que alguém rir, diga 'sem graça' em tom baixo.", mode: ["mesa", "compacto"] },
-      { text: "Chame todo mundo por um apelido inventado na hora.", mode: ["mesa", "compacto"] },
-      { text: "Encoste uma mão no copo ou na mesa antes de falar.", mode: ["mesa"] },
-      { text: "Termine frases com 'né?' sem dar risada.", mode: ["mesa", "compacto"] }
+      { t: "Não pode falar 'não', 'tipo' ou 'mano'.", m: ["mesa", "rua"] },
+      { t: "1s de silêncio olhando pro teto antes de responder.", m: ["mesa", "rua"] },
+      { t: "Se alguém rir, diga 'sem graça' sério.", m: ["mesa", "rua"] },
+      { t: "Use apelidos inventados pra todo mundo.", m: ["mesa", "rua"] },
+      { t: "Encoste num copo ou na mesa antes de falar.", m: ["mesa"] },
+      { t: "Termine frases com 'né?' sem sorrir.", m: ["mesa", "rua"] }
     ];
     const PROMPTS = [
-      "Qual opinião impopular você defenderia numa mesa de bar?",
-      "Qual foi a pior desculpa que você já deu pra cancelar um rolê?",
-      "Se esse grupo fosse um filme, qual seria o gênero?"
+      "Qual opinião impopular você defenderia num bar?",
+      "Qual a pior desculpa pra furar um rolê?",
+      "Quem aqui seria o primeiro a vazar num apocalipse?"
     ];
-    const PUNISHMENTS = {
-      off: ["Perde 1 ponto de fôlego (vida)."],
-      leve: ["Fale com sotaque por 2 minutos.", "Elogie quem te dedurou sem sorrir."],
-      pesada: ["Mostre a última foto da galeria que você topa dividir.", "Deixe a mesa escolher 1 emoji para reagir a um story."]
+    const PUNS = {
+      off: ["Sem prenda — só -1 vida."],
+      leve: ["Sotaque por 2 min.", "Elogie quem te dedurou sem rir."],
+      pesada: ["Mostre a última foto da galeria.", "Deixe a mesa escolher 1 emoji pro seu Story."]
     };
 
-    let players = [];
-    let mode = "mesa";
-    let punishment = "leve";
-    let round = 0;
-    let currentOwner = 0;
-    let currentCard = null;
-    let revealed = false;
+    let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, card = null, open = false;
 
+    function switchTab(t) {
+      tabLocal.classList.toggle("on", t === "local");
+      tabOnline.classList.toggle("on", t === "online");
+      boxLocal.classList.toggle("hidden", t !== "local");
+      boxOnline.classList.toggle("hidden", t !== "online");
+    }
+    function onlineNotice(act) {
+      const code = (roomCode.value || "BUG4").toUpperCase();
+      alert(`Sala ${code} (${act}): para cada celular receber o próprio card à distância, conecte o Supabase Realtime nesse arquivo.`);
+    }
     function addPlayer() {
-      const inp = document.getElementById("nameInput");
-      const name = inp.value.trim();
-      if (!name) return;
-      players.push({ name, lives: 5, bugs: [] });
-      inp.value = "";
-      renderSetupChips();
+      const v = nameInp.value.trim();
+      if (!v) return;
+      players.push({ name: v, hp: 5, bugs: 0 });
+      nameInp.value = "";
+      renderChips();
     }
-    function renderSetupChips() {
-      document.getElementById("setupChips").innerHTML = players.map((p, i) =>
-        `<span class="chip">${p.name} <button onclick="players.splice(${i},1);renderSetupChips()">×</button></span>`
-      ).join("");
+    function renderChips() {
+      chips.innerHTML = players.map((p, i) => `<span class="chip">${p.name}<button onclick="players.splice(${i},1);renderChips()">×</button></span>`).join("");
     }
-    function setMode(m) {
-      mode = m;
-      document.getElementById("mode-mesa").classList.toggle("active", m === "mesa");
-      document.getElementById("mode-compacto").classList.toggle("active", m === "compacto");
-    }
-    function setPunishment(p) {
-      punishment = p;
-      ["off", "leve", "pesada"].forEach(k => document.getElementById("pun-" + k).classList.toggle("active", k === p));
-    }
-    function startGame() {
-      if (players.length < 2) return alert("Adicione pelo menos 2 pessoas.");
-      players.forEach(p => { p.lives = 5; p.bugs = []; });
+    function setMode(m) { mode = m; ["mesa","rua"].forEach(k => document.getElementById("m-"+k).classList.toggle("on", k===m)); }
+    function setPun(p) { pun = p; ["off","leve","pesada"].forEach(k => document.getElementById("p-"+k).classList.toggle("on", k===p)); }
+
+    function startLocal() {
+      if (players.length < 2) return alert("Ponha pelo menos 2 nomes.");
+      players.forEach(p => { p.hp = 5; p.bugs = 0; });
       round = 0;
-      document.getElementById("setupScreen").classList.add("hidden");
-      document.getElementById("gameScreen").classList.remove("hidden");
+      setup.classList.add("hidden");
+      play.classList.remove("hidden");
       nextRound();
     }
-    function backToSetup() {
-      if (recording) stopRecord();
-      document.getElementById("gameScreen").classList.add("hidden");
-      document.getElementById("setupScreen").classList.remove("hidden");
-    }
+    function back() { if (rec) stopRec(); play.classList.add("hidden"); setup.classList.remove("hidden"); }
 
     function nextRound() {
       round++;
-      revealed = false;
-      currentOwner = (round - 1) % players.length;
-      document.getElementById("roundLabel").textContent = `Rodada ${round}`;
-
+      owner = (round - 1) % players.length;
+      roundTag.textContent = `Rodada ${round}`;
       const isBug = round % 2 === 1;
-      const pool = BUGS.filter(b => b.mode.includes(mode));
-      currentCard = isBug
-        ? { type: "bug", text: pool[Math.floor(Math.random() * pool.length)].text }
-        : { type: "prompt", text: PROMPTS[Math.floor(Math.random() * PROMPTS.length)] };
+      const pool = BUGS.filter(b => b.m.includes(mode));
+      card = isBug ? { kind: "bug", text: pool[Math.floor(Math.random()*pool.length)].t } : { kind: "talk", text: PROMPTS[Math.floor(Math.random()*PROMPTS.length)] };
+      tag.textContent = isBug ? "Bug secreto" : "Resenha";
+      who.textContent = isBug ? `${players[owner].name} — pegue ou passe no PPT` : "Todo mundo na roda";
+      hideReveal();
+      renderPPT(isBug);
+      renderScores();
+    }
+    function toggleReveal() { open = !open; secretBox.textContent = open && card ? card.text : "🔒 Toque para ver"; }
+    function hideReveal() { open = false; secretBox.textContent = "🔒 Toque para ver"; }
 
-      document.getElementById("stageTag").textContent = isBug ? "Bug secreto" : "Puxador de conversa";
-      document.getElementById("stageTitle").textContent = isBug
-        ? `${players[currentOwner].name} pegou um card — decida se fica ou desafia no PPT`
-        : "Conversa aberta (fiquem atentos aos bugs escondidos)";
-
-      hideSecret();
-      renderDuelTargets(isBug);
-      renderPlayers();
+    function renderPPT(isBug) {
+      if (!isBug) return pptBox.classList.add("hidden");
+      pptBox.classList.remove("hidden");
+      pptBtns.innerHTML = players.map((p, i) =>
+        `<button class="pill" onclick="giveBug(${i})">${i === owner ? "Ficar: " : "PPT perdeu: "}${p.name}</button>`
+      ).join("");
+    }
+    function giveBug(i) {
+      players[i].bugs++;
+      hideReveal();
+      pptBox.classList.add("hidden");
+      who.textContent = `Bug escondido com ${players[i].name}`;
+      renderScores();
+    }
+    function renderScores() {
+      scores.innerHTML = players.map((p, i) =>
+        `<div class="mini-row"><span><b>${p.name}</b> · ${p.hp}❤️ · ${p.bugs}🐛</span><button class="pill" onclick="bugged(${i})">Bugou</button></div>`
+      ).join("");
+    }
+    function bugged(i) {
+      players[i].hp = Math.max(0, players[i].hp - 1);
+      const list = PUNS[pun];
+      alert(`${players[i].name} (-1❤️)\n${list[Math.floor(Math.random()*list.length)]}`);
+      renderScores();
     }
 
-    function toggleReveal() {
-      revealed = !revealed;
-      const el = document.getElementById("secretText");
-      const hint = document.getElementById("secretHint");
-      if (revealed && currentCard) {
-        el.textContent = currentCard.text;
-        hint.textContent = "Não conte em voz alta. Se quiser passar, desafie no Pedra, Papel e Tesoura.";
-      } else {
-        hideSecret();
-      }
+    let rec = false, mr = null, chunks = [], streamCam = null, raf = 0;
+    async function toggleRec() {
+      if (rec) return stopRec();
+      try {
+        streamCam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1080 }, height: { ideal: 1920 } }, audio: true });
+        cam.srcObject = streamCam; cam.style.display = "block"; await cam.play();
+        const s = streamCam.getVideoTracks()[0].getSettings?.() || {};
+        const w = s.width || cam.videoWidth || 720, h = s.height || cam.videoHeight || 1280;
+        recCanvas.width = w; recCanvas.height = h;
+        const ctx = recCanvas.getContext("2d");
+        const loop = () => {
+          ctx.save(); ctx.scale(-1, 1); ctx.drawImage(cam, -w, 0, w, h); ctx.restore();
+          ctx.fillStyle = "rgba(25,15,22,0.75)";
+          ctx.fillRect(24, 24, w - 48, Math.round(h * 0.07));
+          ctx.fillStyle = "#fff4e2"; ctx.font = `800 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
+          ctx.fillText(`Bug Humano · R${round || 0}`, 42, 24 + Math.round(h * 0.045));
+          raf = requestAnimationFrame(loop);
+        };
+        loop();
+        const out = new MediaStream([...recCanvas.captureStream(30).getVideoTracks(), ...streamCam.getAudioTracks()]);
+        chunks = [];
+        const mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+        mr = new MediaRecorder(out, { mimeType: mime });
+        mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+        mr.onstop = () => {
+          const b = new Blob(chunks, { type: chunks[0]?.type || mime });
+          const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+          a.download = `bug-humano.${b.type.includes("mp4") ? "mp4" : "webm"}`; a.click();
+        };
+        mr.start(1000); rec = true; setRecUI(true);
+      } catch { alert("Ative a permissão de câmera no HTTPS."); }
     }
-    function hideSecret() {
-      revealed = false;
-      document.getElementById("secretText").textContent = "🔒 Card oculto";
-      document.getElementById("secretHint").textContent = "Toque em 'Revelar só pra mim' quando estiver sozinho com a tela.";
+    function stopRec() {
+      if (mr && mr.state !== "inactive") mr.stop();
+      streamCam?.getTracks().forEach(t => t.stop());
+      cancelAnimationFrame(raf); cam.style.display = "none"; rec = false; setRecUI(false);
     }
-
-    function renderDuelTargets(isBug) {
-      const box = document.getElementById("duelBox");
-      if (!isBug) return box.classList.add("hidden");
-      box.classList.remove("hidden");
-      const others = players.map((p, i) => ({ p, i })).filter(x => x.i !== currentOwner);
-      document.getElementById("duelTargets").innerHTML =
-        `<button class="pill active" onclick="assignBug(${currentOwner})">Ficar com ${players[currentOwner].name}</button>` +
-        others.map(x => `<button class="pill" onclick="assignBug(${x.i})">PPT → perdeu: ${x.p.name}</button>`).join("");
-    }
-
-    function assignBug(targetIdx) {
-      if (currentCard?.type !== "bug") return;
-      const target = players[targetIdx];
-      if (target.bugs.length >= 3) target.bugs.shift();
-      target.bugs.push(currentCard.text);
-      hideSecret();
-      document.getElementById("duelBox").classList.add("hidden");
-      document.getElementById("stageTitle").textContent = `Bug atribuído em segredo. Só ${target.name} sabe qual é.`;
-      renderPlayers();
-    }
-
-    function renderPlayers() {
-      document.getElementById("playersList").innerHTML = players.map((p, i) => `
-        <div class="player-row">
-          <div>
-            <strong>${p.name}</strong>
-            <div class="player-meta">${p.lives} vidas · ${p.bugs.length} bug(s) oculto(s)</div>
-          </div>
-          <button class="pill" onclick="deductLife(${i})">Bugou (-1)</button>
-        </div>
-      `).join("");
-    }
-
-    function deductLife(i) {
-      players[i].lives = Math.max(0, players[i].lives - 1);
-      const list = PUNISHMENTS[punishment];
-      const msg = list[Math.floor(Math.random() * list.length)];
-      alert(`${players[i].name} perdeu 1 vida.\nPrenda opcional: ${msg}`);
-      renderPlayers();
-    }
-
-    function triggerPunishmentModal() {
-      deductLife(currentOwner);
-    }
-
-    // Gravação respeitando a proporção real da câmera (sem esticar e sem vazar bug secreto)
-    let recording = false, recorder = null, chunks = [], camStream = null, rafId = null;
-    async function toggleRecord() {
-      if (!recording) {
-        try {
-          camStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user", width: { ideal: 1080 }, height: { ideal: 1920 } },
-            audio: true
-          });
-          const video = document.getElementById("cameraPreview");
-          video.srcObject = camStream;
-          video.style.display = "block";
-          await video.play();
-
-          const track = camStream.getVideoTracks()[0];
-          const settings = track.getSettings ? track.getSettings() : {};
-          const vw = settings.width || video.videoWidth || 720;
-          const vh = settings.height || video.videoHeight || 1280;
-
-          const canvas = document.getElementById("recordCanvas");
-          canvas.width = vw;
-          canvas.height = vh;
-          const ctx = canvas.getContext("2d");
-
-          const draw = () => {
-            ctx.save();
-            ctx.scale(-1, 1);
-            ctx.drawImage(video, -vw, 0, vw, vh);
-            ctx.restore();
-
-            const pad = Math.round(vw * 0.05);
-            const boxH = Math.round(vh * 0.14);
-            ctx.fillStyle = "rgba(20, 19, 18, 0.72)";
-            ctx.fillRect(pad, pad, vw - pad * 2, boxH);
-            ctx.fillStyle = "#f3efe6";
-            ctx.font = `700 ${Math.max(20, Math.round(vw * 0.036))}px sans-serif`;
-            ctx.fillText(`Bug Humano · Rodada ${round}`, pad + 18, pad + Math.round(boxH * 0.45));
-            ctx.fillStyle = "#d6cfc2";
-            ctx.font = `500 ${Math.max(16, Math.round(vw * 0.028))}px sans-serif`;
-            const sub = currentCard?.type === "prompt" && revealed
-              ? currentCard.text.slice(0, 58)
-              : "Card secreto em andamento";
-            ctx.fillText(sub, pad + 18, pad + Math.round(boxH * 0.78));
-
-            rafId = requestAnimationFrame(draw);
-          };
-          draw();
-
-          const stream = new MediaStream([
-            ...canvas.captureStream(30).getVideoTracks(),
-            ...camStream.getAudioTracks()
-          ]);
-          chunks = [];
-          const mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
-          recorder = new MediaRecorder(stream, { mimeType: mime });
-          recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-          recorder.onstop = () => {
-            const blob = new Blob(chunks, { type: chunks[0]?.type || mime });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = `bug-humano.${blob.type.includes("mp4") ? "mp4" : "webm"}`;
-            a.click();
-          };
-          recorder.start(1000);
-          recording = true;
-          const btn = document.getElementById("recBtn");
-          btn.textContent = "Parar";
-          btn.classList.add("rec");
-        } catch {
-          alert("Não foi possível iniciar a câmera. Confira a permissão HTTPS do navegador.");
-        }
-      } else {
-        stopRecord();
-      }
-    }
-    function stopRecord() {
-      if (recorder && recorder.state !== "inactive") recorder.stop();
-      if (camStream) camStream.getTracks().forEach(t => t.stop());
-      cancelAnimationFrame(rafId);
-      document.getElementById("cameraPreview").style.display = "none";
-      recording = false;
-      const btn = document.getElementById("recBtn");
-      btn.textContent = "Gravar";
-      btn.classList.remove("rec");
+    function setRecUI(on) {
+      [recSetupBtn, recPlayBtn].forEach(b => { if (!b) return; b.textContent = on ? "⏹️" : "🎥"; b.classList.toggle("rec", on); });
     }
   </script>
 </body>
