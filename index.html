@@ -6,21 +6,22 @@
   <title>Bug Humano</title>
   <style>
     :root {
-      --bg: #190f16;
-      --bg-2: #2b1724;
-      --card: #fff4e2;
-      --ink: #1c1317;
-      --muted: #6e5d63;
-      --coral: #ff5c4d;
-      --gold: #ffbe3b;
-      --mint: #2ec49c;
-      --line: rgba(255,244,226,0.14);
+      --bg-top: #0c3547;
+      --bg-bot: #06151d;
+      --panel: rgba(255, 255, 255, 0.08);
+      --line: rgba(164, 243, 224, 0.2);
+      --card: #f2fcf9;
+      --ink: #0a222b;
+      --muted: #4b6b73;
+      --teal: #0ea5e9;
+      --mint: #10b981;
+      --text: #ecfdf5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% 0%, var(--bg-2), var(--bg) 70%);
-      color: var(--card);
+      background: radial-gradient(circle at 50% -10%, var(--bg-top), var(--bg-bot) 72%);
+      color: var(--text);
       display: flex;
       justify-content: center;
     }
@@ -37,61 +38,103 @@
     }
     #cam {
       position: fixed; inset: 0; width: 100vw; height: 100dvh;
-      object-fit: cover; transform: scaleX(-1); opacity: 0.35;
+      object-fit: cover; transform: scaleX(-1); opacity: 0.3;
       display: none; pointer-events: none; z-index: 1;
     }
     .hidden { display: none !important; }
 
     .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; }
-    .brand span { color: var(--coral); }
+    .brand { font-size: 1.55rem; font-weight: 900; letter-spacing: -0.03em; }
+    .brand span { color: #34d399; }
 
-    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 14px; }
-    .seg button { border: 0; background: transparent; color: var(--card); padding: 9px; border-radius: 10px; font-weight: 800; cursor: pointer; }
-    .seg button.on { background: var(--card); color: var(--ink); }
-
-    .panel { background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(10px);
+    }
     .row { display: flex; gap: 8px; }
-    input {
-      flex: 1; min-width: 0; border: 1px solid var(--line); background: rgba(0,0,0,0.28);
-      color: var(--card); border-radius: 12px; padding: 11px 12px; font-size: 0.95rem; outline: none;
-    }
-    .code-inp { text-transform: uppercase; letter-spacing: 0.2em; text-align: center; font-weight: 900; max-width: 120px; }
-
-    button { border: 0; border-radius: 14px; padding: 12px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
-    button:active { transform: scale(0.97); }
-    .go { background: linear-gradient(135deg, var(--coral), var(--gold)); color: var(--ink); }
-    .soft { background: rgba(255,255,255,0.12); color: var(--card); }
-    .pill { padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--card); }
-    .pill.rec { background: var(--coral); color: #fff; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { background: rgba(0,0,0,0.28); border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; font-size: 0.84rem; display: inline-flex; gap: 6px; align-items: center; }
-    .chip button { padding: 0; background: none; color: var(--gold); }
-
-    .deck {
-      background: var(--card); color: var(--ink); border-radius: 24px; padding: 20px;
-      min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-    }
-    .tag { align-self: flex-start; background: var(--ink); color: var(--card); padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
-    .who { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
-    .secret {
-      background: #f3e2c7; border: 2px dashed rgba(28,19,23,0.25); border-radius: 16px;
-      padding: 18px 14px; text-align: center; font-size: 1.12rem; font-weight: 800; line-height: 1.35;
-    }
-    .deck .soft { background: rgba(28,19,23,0.1); color: var(--ink); }
-    .deck .go { color: var(--ink); }
-
-    .mini-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
-    .mini-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); padding: 8px 11px; border-radius: 12px; font-size: 0.86rem; }
-    .mini-row .pill { background: var(--coral); color: #fff; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .opt { background: rgba(0,0,0,0.25); color: var(--card); padding: 9px 6px; font-size: 0.8rem; border: 1px solid transparent; }
-    .opt.on { border-color: var(--gold); background: rgba(255,190,59,0.16); }
-    .hint { font-size: 0.78rem; color: rgba(255,244,226,0.7); text-align: center; }
+
+    input {
+      flex: 1; min-width: 0;
+      border: 1px solid var(--line);
+      background: rgba(6, 21, 29, 0.55);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.97); }
+    .go {
+      background: linear-gradient(135deg, var(--mint), var(--teal));
+      color: #041820;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+    }
+    .soft { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .opt { background: rgba(6, 21, 29, 0.45); color: #bae6fd; padding: 9px 6px; font-size: 0.82rem; border: 1px solid transparent; }
+    .opt.on { border-color: #34d399; background: rgba(16, 185, 129, 0.2); color: #fff; }
+
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; background: rgba(255,255,255,0.12); color: var(--text); }
+    .pill.rec { background: #0284c7; color: #fff; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: rgba(6, 21, 29, 0.5); border: 1px solid var(--line);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.85rem;
+      display: inline-flex; gap: 7px; align-items: center;
+    }
+    .chip button { padding: 0; background: none; color: #6ee7b7; }
+
+    .scores { display: flex; flex-direction: column; gap: 6px; max-height: 145px; overflow-y: auto; }
+    .score-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(6, 21, 29, 0.45); border: 1px solid rgba(164,243,224,0.12);
+      padding: 8px 11px; border-radius: 12px; font-size: 0.88rem;
+    }
+    .score-row .vacilo { background: #0284c7; color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; }
+
+    .card-box {
+      background: var(--card); color: var(--ink);
+      border-radius: 24px; padding: 20px;
+      min-height: 240px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      align-self: flex-start;
+      padding: 5px 11px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .badge-bug { background: #0f766e; color: #ecfdf5; }
+    .badge-talk { background: #0369a1; color: #f0f9ff; }
+    .who { font-size: 1.3rem; font-weight: 900; margin-top: 10px; }
+
+    .msg {
+      background: #dcfce7; border: 1.5px dashed #0d9488;
+      border-radius: 16px; padding: 18px 14px;
+      text-align: center; font-size: 1.1rem; font-weight: 800; line-height: 1.35;
+    }
+    .msg.talk { background: #e0f2fe; border-color: #0284c7; border-style: solid; }
+
+    .card-box .soft { background: rgba(10, 34, 43, 0.09); color: var(--ink); }
+    .sub { font-size: 0.8rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -105,29 +148,12 @@
         <button class="pill" id="recSetupBtn" onclick="toggleRec()">🎥 Gravar</button>
       </div>
 
-      <div class="seg" style="margin-top:10px;">
-        <button class="on" id="tabLocal" onclick="switchTab('local')">🍻 Na Mesa</button>
-        <button id="tabOnline" onclick="switchTab('online')">📱 Sala Online</button>
-      </div>
-
-      <div class="panel" id="boxLocal" style="margin-top:10px;">
+      <div class="panel" style="margin-top:12px;">
         <div class="row">
-          <input id="nameInp" placeholder="Nome" onkeydown="if(event.key==='Enter') addPlayer()" />
+          <input id="nameInp" placeholder="Nome de quem vai jogar" onkeydown="if(event.key==='Enter') addPlayer()" />
           <button class="go" onclick="addPlayer()">+ Add</button>
         </div>
         <div class="chips" id="chips"></div>
-      </div>
-
-      <div class="panel hidden" id="boxOnline" style="margin-top:10px;">
-        <div class="row">
-          <input id="myName" placeholder="Seu nome" />
-          <input id="roomCode" class="code-inp" maxlength="4" placeholder="SALA" />
-        </div>
-        <div class="grid-2">
-          <button class="soft" onclick="onlineNotice('criar')">Criar sala</button>
-          <button class="soft" onclick="onlineNotice('entrar')">Entrar</button>
-        </div>
-        <div class="hint">Cada um lê seu card no próprio celular (requer Supabase/Firebase).</div>
       </div>
 
       <div class="panel" style="margin-top:10px;">
@@ -136,81 +162,70 @@
           <button class="opt" id="m-rua" onclick="setMode('rua')">Carro / Fila</button>
         </div>
         <div class="grid-3">
-          <button class="opt" id="p-off" onclick="setPun('off')">Sem prenda</button>
-          <button class="opt on" id="p-leve" onclick="setPun('leve')">Leves</button>
-          <button class="opt" id="p-pesada" onclick="setPun('pesada')">Pesadas</button>
+          <button class="opt" id="p-off" onclick="setPun('off')">Só vidas</button>
+          <button class="opt on" id="p-leve" onclick="setPun('leve')">Prenda leve</button>
+          <button class="opt" id="p-pesada" onclick="setPun('pesada')">Prenda pesada</button>
         </div>
       </div>
 
-      <button class="go" style="width:100%; margin-top:12px; padding:15px; font-size:1rem;" onclick="startLocal()">Jogar agora</button>
+      <button class="go" style="width:100%; margin-top:14px; padding:15px; font-size:1rem;" onclick="startGame()">Começar</button>
     </div>
 
     <div id="play" class="hidden">
       <div class="top">
-        <button class="pill" onclick="back()">←</button>
+        <button class="pill" onclick="back()">← Menu</button>
         <span id="roundTag" class="pill">Rodada 1</span>
         <button class="pill" id="recPlayBtn" onclick="toggleRec()">🎥</button>
       </div>
 
-      <div class="mini-list" id="scores" style="margin-top:10px;"></div>
+      <div class="scores" id="scores" style="margin-top:10px;"></div>
 
-      <div class="deck" style="margin-top:10px;">
+      <div class="card-box" style="margin-top:10px;">
         <div>
-          <span class="tag" id="tag">Bug secreto</span>
-          <div class="who" id="who" style="margin-top:10px;">Vez de ...</div>
+          <span class="badge badge-bug" id="badge">Bug secreto</span>
+          <div class="who" id="who">Vez de ...</div>
         </div>
 
-        <div class="secret" id="secretBox">🔒 Toque para ver</div>
+        <div class="msg" id="msg">🔒 Só quem está na vez deve tocar para ver</div>
 
-        <div class="grid-2">
-          <button class="soft" onclick="toggleReveal()">👁️ Só pra mim</button>
-          <button class="soft" onclick="hideReveal()">🙈 Esconder</button>
-        </div>
-
-        <div id="pptBox" class="hidden">
-          <div class="chips" id="pptBtns"></div>
+        <div id="bugControls">
+          <div class="grid-2">
+            <button class="soft" id="btnReveal" onclick="toggleReveal()">👁️ Ver meu bug</button>
+            <button class="soft" onclick="hideBug()">🙈 Esconder</button>
+          </div>
+          <div id="duelArea" style="margin-top:10px;">
+            <div class="sub" style="margin-bottom:6px;">Quer tentar passar no Jokenpô (pedra, papel, tesoura)?</div>
+            <div class="chips" id="duelBtns"></div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="soft" onclick="bugged(owner)">🚨 Bugou</button>
-        <button class="go" onclick="nextRound()">Próximo →</button>
-      </div>
+      <button class="go" style="width:100%; margin-top:12px; padding:15px; font-size:1rem;" onclick="nextRound()">Próxima rodada →</button>
     </div>
   </div>
 
   <script>
     const BUGS = [
       { t: "Não pode falar 'não', 'tipo' ou 'mano'.", m: ["mesa", "rua"] },
-      { t: "1s de silêncio olhando pro teto antes de responder.", m: ["mesa", "rua"] },
+      { t: "Olhe pro teto por 1s antes de responder.", m: ["mesa", "rua"] },
       { t: "Se alguém rir, diga 'sem graça' sério.", m: ["mesa", "rua"] },
-      { t: "Use apelidos inventados pra todo mundo.", m: ["mesa", "rua"] },
+      { t: "Chame todo mundo por apelidos inventados.", m: ["mesa", "rua"] },
       { t: "Encoste num copo ou na mesa antes de falar.", m: ["mesa"] },
       { t: "Termine frases com 'né?' sem sorrir.", m: ["mesa", "rua"] }
     ];
-    const PROMPTS = [
-      "Qual opinião impopular você defenderia num bar?",
-      "Qual a pior desculpa pra furar um rolê?",
-      "Quem aqui seria o primeiro a vazar num apocalipse?"
+    const TALKS = [
+      "Todo mundo responde: qual opinião impopular você defenderia num bar?",
+      "Todo mundo responde: qual foi a pior desculpa pra furar um rolê?",
+      "Todo mundo responde: quem aqui sobreviveria menos num apocalipse?"
     ];
     const PUNS = {
-      off: ["Sem prenda — só -1 vida."],
-      leve: ["Sotaque por 2 min.", "Elogie quem te dedurou sem rir."],
+      off: ["Perdeu 1 vida."],
+      leve: ["Fale com sotaque por 2 min.", "Elogie quem te dedurou sem rir."],
       pesada: ["Mostre a última foto da galeria.", "Deixe a mesa escolher 1 emoji pro seu Story."]
     };
 
     let players = [], mode = "mesa", pun = "leve", round = 0, owner = 0, card = null, open = false;
 
-    function switchTab(t) {
-      tabLocal.classList.toggle("on", t === "local");
-      tabOnline.classList.toggle("on", t === "online");
-      boxLocal.classList.toggle("hidden", t !== "local");
-      boxOnline.classList.toggle("hidden", t !== "online");
-    }
-    function onlineNotice(act) {
-      const code = (roomCode.value || "BUG4").toUpperCase();
-      alert(`Sala ${code} (${act}): para cada celular receber o próprio card à distância, conecte o Supabase Realtime nesse arquivo.`);
-    }
     function addPlayer() {
       const v = nameInp.value.trim();
       if (!v) return;
@@ -224,8 +239,8 @@
     function setMode(m) { mode = m; ["mesa","rua"].forEach(k => document.getElementById("m-"+k).classList.toggle("on", k===m)); }
     function setPun(p) { pun = p; ["off","leve","pesada"].forEach(k => document.getElementById("p-"+k).classList.toggle("on", k===p)); }
 
-    function startLocal() {
-      if (players.length < 2) return alert("Ponha pelo menos 2 nomes.");
+    function startGame() {
+      if (players.length < 2) return alert("Adicione pelo menos 2 pessoas.");
       players.forEach(p => { p.hp = 5; p.bugs = 0; });
       round = 0;
       setup.classList.add("hidden");
@@ -240,39 +255,61 @@
       roundTag.textContent = `Rodada ${round}`;
       const isBug = round % 2 === 1;
       const pool = BUGS.filter(b => b.m.includes(mode));
-      card = isBug ? { kind: "bug", text: pool[Math.floor(Math.random()*pool.length)].t } : { kind: "talk", text: PROMPTS[Math.floor(Math.random()*PROMPTS.length)] };
-      tag.textContent = isBug ? "Bug secreto" : "Resenha";
-      who.textContent = isBug ? `${players[owner].name} — pegue ou passe no PPT` : "Todo mundo na roda";
-      hideReveal();
-      renderPPT(isBug);
+      card = isBug
+        ? { kind: "bug", text: pool[Math.floor(Math.random()*pool.length)].t }
+        : { kind: "talk", text: TALKS[Math.floor(Math.random()*TALKS.length)] };
+
+      if (isBug) {
+        badge.className = "badge badge-bug";
+        badge.textContent = "Bug individual";
+        who.textContent = `Vez de ${players[owner].name}`;
+        msg.className = "msg";
+        bugControls.classList.remove("hidden");
+        hideBug();
+        renderDuel();
+      } else {
+        badge.className = "badge badge-talk";
+        badge.textContent = "Resenha da mesa";
+        who.textContent = "Todo mundo participa";
+        msg.className = "msg talk";
+        msg.textContent = card.text;
+        bugControls.classList.add("hidden");
+      }
       renderScores();
     }
-    function toggleReveal() { open = !open; secretBox.textContent = open && card ? card.text : "🔒 Toque para ver"; }
-    function hideReveal() { open = false; secretBox.textContent = "🔒 Toque para ver"; }
 
-    function renderPPT(isBug) {
-      if (!isBug) return pptBox.classList.add("hidden");
-      pptBox.classList.remove("hidden");
-      pptBtns.innerHTML = players.map((p, i) =>
-        `<button class="pill" onclick="giveBug(${i})">${i === owner ? "Ficar: " : "PPT perdeu: "}${p.name}</button>`
+    function toggleReveal() {
+      open = !open;
+      msg.textContent = open && card ? card.text : "🔒 Só quem está na vez deve tocar para ver";
+      btnReveal.textContent = open ? "🙈 Ocultar" : "👁️ Ver meu bug";
+    }
+    function hideBug() {
+      open = false;
+      msg.textContent = "🔒 Só quem está na vez deve tocar para ver";
+      btnReveal.textContent = "👁️ Ver meu bug";
+    }
+    function renderDuel() {
+      duelBtns.innerHTML = players.map((p, i) =>
+        `<button class="chip" onclick="giveBug(${i})">${i === owner ? `Manter com ${p.name}` : `Perdeu no Jokenpô: ${p.name}`}</button>`
       ).join("");
     }
     function giveBug(i) {
       players[i].bugs++;
-      hideReveal();
-      pptBox.classList.add("hidden");
-      who.textContent = `Bug escondido com ${players[i].name}`;
+      hideBug();
+      duelArea.classList.add("hidden");
+      who.textContent = `Bug guardado com ${players[i].name}`;
       renderScores();
     }
+
     function renderScores() {
       scores.innerHTML = players.map((p, i) =>
-        `<div class="mini-row"><span><b>${p.name}</b> · ${p.hp}❤️ · ${p.bugs}🐛</span><button class="pill" onclick="bugged(${i})">Bugou</button></div>`
+        `<div class="score-row"><span><b>${p.name}</b> · ${p.hp} ❤️ · ${p.bugs} bug(s)</span><button class="vacilo" onclick="bugged(${i})">Vacilou</button></div>`
       ).join("");
     }
     function bugged(i) {
       players[i].hp = Math.max(0, players[i].hp - 1);
       const list = PUNS[pun];
-      alert(`${players[i].name} (-1❤️)\n${list[Math.floor(Math.random()*list.length)]}`);
+      alert(`${players[i].name} perdeu 1 vida.\n${list[Math.floor(Math.random()*list.length)]}`);
       renderScores();
     }
 
@@ -288,10 +325,10 @@
         const ctx = recCanvas.getContext("2d");
         const loop = () => {
           ctx.save(); ctx.scale(-1, 1); ctx.drawImage(cam, -w, 0, w, h); ctx.restore();
-          ctx.fillStyle = "rgba(25,15,22,0.75)";
-          ctx.fillRect(24, 24, w - 48, Math.round(h * 0.07));
-          ctx.fillStyle = "#fff4e2"; ctx.font = `800 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
-          ctx.fillText(`Bug Humano · R${round || 0}`, 42, 24 + Math.round(h * 0.045));
+          ctx.fillStyle = "rgba(6,21,29,0.72)";
+          ctx.fillRect(24, 24, w - 48, Math.round(h * 0.065));
+          ctx.fillStyle = "#ecfdf5"; ctx.font = `800 ${Math.max(20, Math.round(w * 0.032))}px sans-serif`;
+          ctx.fillText(`Bug Humano · Rodada ${round || 0}`, 42, 24 + Math.round(h * 0.043));
           raf = requestAnimationFrame(loop);
         };
         loop();
