@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUG HUMANO 2.0 ⚡ O Jogo da Resenha</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b1530 0%, #09090f 70%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: rgba(16, 16, 26, 0.96);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 460px) {
+      .app {
+        min-height: 92vh;
+        max-height: 92vh;
+        border-radius: 28px;
+        border: 2px solid #2e294e;
+        box-shadow: 0 24px 70px rgba(0,0,0,0.85);
+      }
+    }
+
+    #cameraPreview {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transform: scaleX(-1); z-index: 0;
+      display: none; opacity: 0.48;
+    }
+
+    .camada-ui {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      flex: 1; justify-content: space-between; gap: 12px;
+    }
+
+    .escondido { display: none !important; }
+
+    /* Tipografia & Cabeçalho */
+    .logo { font-size: 2.1rem; font-weight: 900; text-align: center; letter-spacing: -1px; }
+    .rosa { color: #ff2a85; text-shadow: 0 0 16px rgba(255,42,133,0.55); }
+    .ciano { color: #00f0ff; text-shadow: 0 0 14px rgba(0,240,255,0.45); }
+    .amarelo { color: #ffd000; }
+    .subtitulo { text-align: center; color: #a3a3bd; font-size: 0.88rem; margin-top: 4px; margin-bottom: 10px; }
+
+    /* Blocos de Configuração */
+    .bloco {
+      background: rgba(27, 27, 44, 0.88);
+      border: 1px solid #323250;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+    }
+    .bloco-titulo {
+      font-size: 0.75rem; text-transform: uppercase; color: #00f0ff;
+      font-weight: 800; letter-spacing: 0.8px; margin-bottom: 8px; display: block;
+    }
+
+    .linha-input { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid #3d3d5c;
+      background: #0d0d16; color: #fff; font-size: 0.95rem; outline: none;
+    }
+    input[type="text"]:focus { border-color: #00f0ff; }
+
+    button {
+      cursor: pointer; border: none; border-radius: 14px; font-weight: 800;
+      font-size: 0.92rem; padding: 12px 15px; transition: all 0.15s ease;
+    }
+    button:active { transform: scale(0.96); }
+
+    .btn-ciano { background: #00f0ff; color: #090910; }
+    .btn-rosa {
+      background: linear-gradient(135deg, #ff2a85, #ff6a00); color: #fff;
+      box-shadow: 0 8px 22px rgba(255,42,133,0.35);
+    }
+    .btn-secundario { background: #232338; color: #d5d5eb; border: 1px solid #383857; }
+    .btn-full { width: 100%; padding: 16px; font-size: 1.05rem; }
+
+    .lista-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      background: #25253b; padding: 6px 12px; border-radius: 999px; font-size: 0.85rem;
+      display: flex; align-items: center; gap: 7px; border: 1px solid #3b3b5c;
+    }
+    .chip span { cursor: pointer; color: #ff2a85; font-weight: 900; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .opcao-btn {
+      background: #161625; color: #a8a8c2; border: 1px solid #2d2d48;
+      padding: 10px 6px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;
+    }
+    .opcao-btn.ativo {
+      background: #2a1738; color: #fff; border-color: #ff2a85;
+      box-shadow: 0 0 12px rgba(255,42,133,0.28);
+    }
+
+    /* Barra Superior do Jogo */
+    .topo-barra { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pill-btn {
+      background: rgba(255,255,255,0.09); color: #fff; padding: 7px 12px;
+      font-size: 0.78rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .pill-btn.gravando { background: #ff1e42; border-color: #ff8095; animation: pulso 1s infinite; }
+    @keyframes pulso { 50% { opacity: 0.55; } }
+
+    /* Placar Rápido de Neurônios e Bugs da Mesa */
+    .painel-mesa {
+      background: rgba(20, 20, 34, 0.86);
+      border: 1px solid #2f2f4a;
+      border-radius: 16px;
+      padding: 10px;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+    .painel-titulo {
+      font-size: 0.72rem; color: #9c9cb8; text-transform: uppercase;
+      font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between;
+    }
+    .linha-jogador-status {
+      display: flex; flex-direction: column;
+      background: rgba(34, 34, 54, 0.75);
+      border-radius: 11px; padding: 7px 10px; margin-bottom: 6px;
+      border-left: 3px solid #00f0ff;
+    }
+    .linha-jogador-topo { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 800; }
+    .bugs-ativos-lista { font-size: 0.76rem; color: #ffd000; margin-top: 3px; line-height: 1.3; }
+    .btn-denunciar-mini {
+      background: #ff2a55; color: #fff; font-size: 0.7rem;
+      padding: 4px 9px; border-radius: 8px; font-weight: 800;
+    }
+
+    /* Card Central da Rodada */
+    .card-rodada {
+      background: linear-gradient(165deg, rgba(28,28,48,0.95), rgba(17,17,29,0.95));
+      border: 2px solid #3c3c64;
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+      animation: surgir 0.28s ease-out;
+    }
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge-fase {
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.8px; margin-bottom: 10px;
+    }
+    .fase-resenha { background: #00f0ff; color: #07070c; }
+    .fase-bug { background: #ffd000; color: #07070c; }
+    .fase-votacao { background: #b84dff; color: #ffffff; }
+    .fase-evento { background: #ff2a85; color: #ffffff; }
+
+    .titulo-vez { font-size: 1.2rem; font-weight: 900; color: #ff2a85; margin-bottom: 8px; }
+    .texto-principal { font-size: 1.15rem; line-height: 1.42; font-weight: 700; margin-bottom: 12px; color: #f4f4ff; }
+    .dica-sub { font-size: 0.82rem; color: #9d9dba; margin-bottom: 10px; }
+
+    .timer-display { font-size: 1.55rem; font-weight: 900; color: #00f0ff; margin: 6px 0; }
+
+    /* Modal / Alerta de Bugou */
+    .modal-fundo {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      z-index: 20; display: flex; justify-content: center; align-items: center; padding: 18px;
+    }
+    .modal-card {
+      background: #19162b; border: 2px solid #ff2a85; border-radius: 24px;
+      max-width: 390px; width: 100%; padding: 22px; text-align: center;
+      box-shadow: 0 0 40px rgba(255,42,133,0.4);
+    }
+    .modal-card h2 { color: #ff2a85; font-size: 1.5rem; margin-bottom: 8px; }
+    .modal-card p { font-size: 1rem; line-height: 1.4; margin-bottom: 14px; color: #eaeaff; }
+    .caixa-prenda-modal {
+      background: rgba(255,42,133,0.14); border: 1px dashed #ff2a85;
+      padding: 12px; border-radius: 14px; margin-bottom: 16px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <video id="cameraPreview" autoplay playsinline muted></video>
+  <canvas id="canvasGravacao" width="720" height="1280" class="escondido"></canvas>
+
+  <!-- ================= TELA 1: MENU & CONFIGURAÇÃO ================= -->
+  <div class="camada-ui" id="telaSetup">
+    <div>
+      <div class="logo">BUG <span class="rosa">HUMANO</span> <span class="ciano">2.0</span></div>
+      <p class="subtitulo">Acumule manias, arme arapucas na conversa e tente não bugar!</p>
+
+      <div class="bloco">
+        <span class="bloco-titulo">1. Galera da Roda (Mín. 2)</span>
+        <div class="linha-input">
+          <input type="text" id="inputNome" placeholder="Digite o nome e aperte +..." onkeypress="if(event.key==='Enter') addJogador()" />
+          <button class="btn-ciano" onclick="addJogador()">+ Add</button>
+        </div>
+        <div class="lista-chips" id="listaJogadoresSetup"></div>
+      </div>
+
+      <div class="bloco">
+        <span class="bloco-titulo">2. Onde vocês estão jogando?</span>
+        <div class="grid-2">
+          <button class="opcao-btn ativo" id="amb-mesa" onclick="mudarAmbiente('mesa')">🍻 Mesa / Bar / Casa</button>
+          <button class="opcao-btn" id="amb-compacto" onclick="mudarAmbiente('compacto')">🚗 Carro / Fila / Rua</button>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <span class="bloco-titulo">3. Quando alguém Bugar (Errar)?</span>
+        <div class="grid-3">
+          <button class="opcao-btn" id="prenda-off" onclick="mudarPrenda('off')">🧠 Só Pontos</button>
+          <button class="opcao-btn ativo" id="prenda-leve" onclick="mudarPrenda('leve')">😇 Prenda Leve</button>
+          <button class="opcao-btn" id="prenda-pesada" onclick="mudarPrenda('pesada')">💀 Pesadão +18</button>
+        </div>
+      </div>
+
+      <div class="bloco" style="font-size: 0.82rem; color: #b8b8d4; line-height: 1.4;">
+        <strong class="ciano">COMO JOGAR POR HORAS:</strong> A cada rodada o jogo puxa assuntos polêmicos, votações ou instala <strong>Bugs (Manias)</strong> nos jogadores. Conversem normalmente — se alguém esquecer de cumprir o próprio Bug, aperte <strong>"BUGOU!"</strong> do lado do nome dele para derrubar 1 Neurônio!
+      </div>
+    </div>
+
+    <button class="btn-rosa btn-full" onclick="comecarPartida()">INICIAR PARTIDA 🔥</button>
+  </div>
+
+  <!-- ================= TELA 2: JOGO PRINCIPAL ================= -->
+  <div class="camada-ui escondido" id="telaJogo">
+    <!-- Topo -->
+    <div class="topo-barra">
+      <button class="pill-btn" onclick="voltarMenu()">⬅ Sair</button>
+      <span style="font-size: 0.8rem; font-weight: 800; color: #a9a9c7;" id="contadorRodada">Rodada 1</span>
+      <button class="pill-btn" id="btnSom" onclick="alternarSom()">🔊 Som</button>
+      <button class="pill-btn" id="btnGravar" onclick="alternarGravacao()">🎥 Gravar</button>
+    </div>
+
+    <!-- Painel Ao Vivo: Quem tá com qual Bug + Botão de Dedurar -->
+    <div class="painel-mesa">
+      <div class="painel-titulo">
+        <span>🧠 NEURÔNIOS & BUGS ATIVOS NA RODA</span>
+        <span>Vacilou? Dedure 👇</span>
+      </div>
+      <div id="listaStatusMesa"></div>
+    </div>
+
+    <!-- Carta Central Dinâmica -->
+    <div class="card-rodada" id="cardRodada">
+      <span class="badge-fase fase-resenha" id="badgeFase">RESENHA</span>
+      <div class="titulo-vez" id="tituloVez">Todo mundo na roda!</div>
+      <div class="texto-principal" id="textoPrincipal">Preparando a primeira rodada...</div>
+      <div class="dica-sub" id="dicaSub"></div>
+      <div class="timer-display" id="timerDisplay"></div>
+
+      <!-- Botões extras dentro da carta (ex: escolher em quem instalar o bug ou iniciar timer) -->
+      <div id="areaInterativaCard" style="margin-top: 10px;"></div>
+    </div>
+
+    <!-- Controles de Fluxo -->
+    <div class="grid-2">
+      <button class="btn-secundario" onclick="sortearEventoCaos()">🎲 Carta Surpresa</button>
+      <button class="btn-ciano" onclick="avancarRodada()">Próxima Rodada ➔</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL DE DENÚNCIA / BUGOU! ================= -->
+<div class="modal-fundo escondido" id="modalBugou">
+  <div class="modal-card">
+    <h2 id="modalTitulo">🚨 FULANO BUGOU!</h2>
+    <p id="modalSub">Esqueceu a própria mania no meio da resenha e perdeu <strong>1 Neurônio 🧠</strong>!</p>
+    <div class="caixa-prenda-modal" id="modalCaixaPrenda"></div>
+    <div class="grid-2">
+      <button class="btn-secundario" onclick="fecharModal()">Foi Alarme Falso</button>
+      <button class="btn-rosa" onclick="confirmarPunicao()">Confirmar Vacilo!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =====================================================================
+     EFEITOS SONOROS SINTETIZADOS (Web Audio API - Zero arquivos externos!)
+     ===================================================================== */
+  let somAtivo = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function tocarSom(tipo) {
+    if (!somAtivo) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const agora = audioCtx.currentTime;
+      if (tipo === "click") {
+        osc.frequency.setValueAtTime(520, agora);
+        gain.gain.setValueAtTime(0.08, agora);
+        osc.start(agora);
+        osc.stop(agora + 0.06);
+      } else if (tipo === "novoBug") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(340, agora);
+        osc.frequency.exponentialRampToValueAtTime(680, agora + 0.18);
+        gain.gain.setValueAtTime(0.15, agora);
+        osc.start(agora);
+        osc.stop(agora + 0.22);
+      } else if (tipo === "erro") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(200, agora);
+        osc.frequency.linearRampToValueAtTime(110, agora + 0.35);
+        gain.gain.setValueAtTime(0.18, agora);
+        osc.start(agora);
+        osc.stop(agora + 0.38);
+      }
+    } catch (e) {}
+  }
+
+  function alternarSom() {
+    somAtivo = !somAtivo;
+    document.getElementById("btnSom").innerText = somAtivo ? "🔊 Som" : "🔇 Mudo";
+  }
+
+  /* =====================================================================
+     ESTADO DA PARTIDA E BANCOS DE CONTEÚDO PARA JOGAR POR HORAS
+     ===================================================================== */
+  let jogadores = []; // [{ nome, neuronios: 5, bugs: [] }]
+  let ambiente = "mesa";
+  let nivelPrenda = "leve";
+  let numeroRodada = 0;
+  let timerInterval = null;
+  let vitimaPendenteIndex = null;
+  let estadoOverlayVideo = { fase: "", titulo: "", texto: "" };
+
+  // 1. BUGS (Manias acumulativas que ficam ativas durante a conversa!)
+  const bancoBugs = [
+    { texto: "Proibido falar 'NÃO', 'TIPO' ou 'MANO'", modos: ["mesa", "compacto"] },
+    { texto: "Começar toda resposta dizendo 'Sendo 100% sincero...'", modos: ["mesa", "compacto"] },
+    { texto: "Sempre que alguém rir, fazer cara séria e dizer 'Não achei graça'", modos: ["mesa", "compacto"] },
+    { texto: "Proibido chamar qualquer pessoa da roda pelo nome verdadeiro (invente apelidos)", modos: ["mesa", "compacto"] },
+    { texto: "Falar sussurrando como se estivesse contando fofoca proibida", modos: ["mesa", "compacto"] },
+    { texto: "Terminar suas frases pedindo '...né, produção?'", modos: ["mesa", "compacto"] },
+    { texto: "Arrumar um óculos invisível no rosto toda vez antes de opinar", modos: ["mesa"] },
+    { texto: "Bater uma palma rápida toda vez que concordar com alguém", modos: ["mesa"] },
+    { texto: "Proibido encostar as costas na cadeira ou cruzar os braços", modos: ["mesa"] },
+    { texto: "Falar com sotaque gringo ou de narrador esportivo quando te fizerem pergunta", modos: ["mesa", "compacto"] },
+    { texto: "Olhar fixamente para o teto por 2 segundos antes de responder qualquer coisa", modos: ["mesa", "compacto"] },
+    { texto: "Proibido usar palavras no diminutivo ou gírias em inglês", modos: ["mesa", "compacto"] }
+  ];
+
+  // 2. PUXADORES DE RESENHA (Debates rápidos onde a galera se distrai e esquece os próprios Bugs!)
+  const bancoResenha = [
+    "POLÊMICA DE MESA: Qual comida ou bebida todo mundo finge que ama, mas na real é superestimada? Todo mundo opina!",
+    "REALITY SHOW: Se essa roda estivesse num BBB, quem seria eliminado na 1ª semana e quem seria a planta? Debatam!",
+    "HISTÓRIA DE BAR: Qual foi a desculpa mais esfarrapada que você já inventou pra furar um rolê? Começando por quem tem mais neurônios!",
+    "RED FLAG: Qual mania num encontro faz você perder o interesse em 5 minutos? Cada um fala uma!",
+    "APOCALIPSE ZUMBI: Vocês estão presos juntos num mercado. Qual função cada um teria e quem morreria primeiro tentando fazer graça?",
+    " CONFISSÃO LEVE: Qual foi a compra mais inútil que você fez por impulso de madrugada?",
+    "DEFESA IMPOSSÍVEL: O jogador sorteado tem 30s para defender que pizza com ketchup (ou abacaxi) é alta gastronomia mientras os outros fazem perguntas para fazê-lo bugar!",
+    "DETETIVE DE RODA: Contem duas verdades e uma mentira rápida sobre a adolescência de vocês. A mesa tenta adivinhar!"
+  ];
+
+  // 3. VOTAÇÕES E DUELOS SOCIAIS (Ninguém é forçado sozinho, a roda decide!)
+  const bancoVotacoes = [
+    "No 3, todo mundo aponta: Quem da roda ficaria rico do jeito mais duvidoso possível? (O mais votado ganha um Bug novo!)",
+    "DUELO DE SÉRIOS: Os dois jogadores com mais Neurônios se encaram por 15 segundos enquanto a mesa tenta fazer eles rirem. Quem rir primeiro perde 1 Neurônio!",
+    "VOTAÇÃO SECRETA NO 3: Quem aqui mais tem cara de mandar mensagem pra ex às 3h da manhã? O mais apontado explica o porquê (cuidado com seus Bugs ao explicar!).",
+    "PALAVRA PROIBIDA RELÂMPAGO: Façam uma rodada rápida dizendo coisas que tem num bar/festa em 3s cada. Quem repetir ou travar perde 1 Neurônio!",
+    "TERMO HUMANO: O jogador da vez pensa numa pessoa famosa. A roda tem 45s fazendo perguntas de SIM ou NÃO — mas cuidado pra ninguém esquecer os Bugs ativos!"
+  ];
+
+  // 4. EVENTOS DE CURTO-CIRCUITO (Viradas de jogo estilo Uno!)
+  const bancoEventos = [
+    { titulo: "🔄 PANE GERAL (TROCA TUDO!)", desc: "Todo mundo passa seus Bugs atuais para o jogador à direita na lista!", acao: "girarBugs" },
+    { titulo: "🧹 FORMATAÇÃO DE ALÍVIO!", desc: "O jogador com MENOS neurônios teve a mente formatada e limpou todos os seus Bugs ativos!", acao: "limparUltimo" },
+    { titulo: "🦠 VÍRUS ESPALHADO!", desc: "Um Bug global foi instalado em TODO MUNDO da roda ao mesmo tempo!", acao: "bugGlobal" },
+    { titulo: "⚡ RECUPERAÇÃO DE SISTEMA!", desc: "Brinde da amizade! Todo mundo que estava com 2 neurônios ou menos recupera +1 Neurônio 🧠!", acao: "curarFracos" }
+  ];
+
+  // 5. PRENDAS OPCIONAIS (Só aparecem se o grupo ativar e confirmar um vacilo!)
+  const prendasLeves = [
+    "Elogie sinceramente a pessoa que te dedurou olhando nos olhos por 10 segundos.",
+    "Conte uma vergonha engraçada que você já passou em público.",
+    "Imite um áudio famoso de meme ou alguém da própria roda.",
+    "Deixe a roda escolher uma palavra obrigatória para você encaixar na próxima frase."
+  ];
+
+  const prendasPesadas = [
+    "Mostre as 3 últimas pesquisas que você fez na lupa do Instagram ou TikTok (ou perca +1 Neurônio extra se arregar!).",
+    "Leia a última mensagem de texto que você recebeu ou mandou no WhatsApp sem revelar o nome.",
+    "Deixe a mesa escolher um emoji aleatório para você reagir ao Story de alguém escolhido por você dentre 3 opções da mesa.",
+    "Tome um gole generoso da sua bebida ou mostre a última foto tirada na sua câmera."
+  ];
+
+  /* =====================================================================
+     CONFIGURAÇÃO INICIAL
+     ===================================================================== */
+  function addJogador() {
+    const inp = document.getElementById("inputNome");
+    const nome = inp.value.trim();
+    if (!nome) return;
+    if (jogadores.some(j => j.nome.toLowerCase() === nome.toLowerCase())) {
+      alert("Esse nome já está na roda!");
+      return;
+    }
+    tocarSom("click");
+    jogadores.push({ nome, neuronios: 5, bugs: [] });
+    inp.value = "";
+    atualizarChipsSetup();
+  }
+
+  function removerJogador(idx) {
+    jogadores.splice(idx, 1);
+    atualizarChipsSetup();
+  }
+
+  function atualizarChipsSetup() {
+    const container = document.getElementById("listaJogadoresSetup");
+    container.innerHTML = jogadores.map((j, i) =>
+      `<div class="chip">${j.nome} <span onclick="removerJogador(${i})">✕</span></div>`
+    ).join("");
+  }
+
+  function mudarAmbiente(novo) {
+    tocarSom("click");
+    ambiente = novo;
+    document.getElementById("amb-mesa").classList.toggle("ativo", novo === "mesa");
+    document.getElementById("amb-compacto").classList.toggle("ativo", novo === "compacto");
+  }
+
+  function mudarPrenda(nivel) {
+    tocarSom("click");
+    nivelPrenda = nivel;
+    document.getElementById("prenda-off").classList.toggle("ativo", nivel === "off");
+    document.getElementById("prenda-leve").classList.toggle("ativo", nivel === "leve");
+    document.getElementById("prenda-pesada").classList.toggle("ativo", nivel === "pesada");
+  }
+
+  function comecarPartida() {
+    if (jogadores.length < 2) {
+      alert("Adicione pelo menos 2 amigos para a brincadeira funcionar!");
+      return;
+    }
+    // Reseta status para nova partida
+    jogadores.forEach(j => { j.neuronios = 5; j.bugs = []; });
+    numeroRodada = 0;
+
+    // Já dá 1 Bug inicial leve pra cada jogador começar no clima, ou instala na rodada 1
+    document.getElementById("telaSetup").classList.add("escondido");
+    document.getElementById("telaJogo").classList.remove("escondido");
+    renderizarPainelMesa();
+    avancarRodada();
+  }
+
+  function voltarMenu() {
+    if (gravando) pararGravacao();
+    clearInterval(timerInterval);
+    document.getElementById("telaJogo").classList.add("escondido");
+    document.getElementById("telaSetup").classList.remove("escondido");
+  }
+
+  /* =====================================================================
+     MOTOR DE RODADAS (CICLO QUE NÃO CANSA!)
+     ===================================================================== */
+  function renderizarPainelMesa() {
+    const div = document.getElementById("listaStatusMesa");
+    div.innerHTML = jogadores.map((j, idx) => {
+      const coracoes = "🧠".repeat(Math.max(0, j.neuronios)) || "💀 Bugado";
+      const textoBugs = j.bugs.length > 0
+        ? j.bugs.map(b => `• ${b}`).join("<br>")
+        : "<span style='color:#777796'>Sem bugs ativos ainda (Mente limpa)</span>";
+
+      return `
+        <div class="linha-jogador-status">
+          <div class="linha-jogador-topo">
+            <span>${j.nome} <small>${coracoes}</small></span>
+            <button class="btn-denunciar-mini" onclick="abrirModalBugou(${idx})">🚨 BUGOU!</button>
+          </div>
+          <div class="bugs-ativos-lista">${textoBugs}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function sortearItem(lista) {
+    return lista[Math.floor(Math.random() * lista.length)];
+  }
+
+  function instalarBugNoJogador(idxJogador, bugTextoCustom) {
+    const bugsValidos = bancoBugs.filter(b => b.modos.includes(ambiente));
+    const novoBug = bugTextoCustom || sortearItem(bugsValidos).texto;
+
+    // Evita bug repetido na mesma pessoa
+    if (!jogadores[idxJogador].bugs.includes(novoBug)) {
+      if (jogadores[idxJogador].bugs.length >= 3) {
+        jogadores[idxJogador].bugs.shift(); // Limite de 3 bugs pra não travar o cérebro!
+      }
+      jogadores[idxJogador].bugs.push(novoBug);
+    }
+    tocarSom("novoBug");
+    renderizarPainelMesa();
+    return novoBug;
+  }
+
+  function avancarRodada() {
+    clearInterval(timerInterval);
+    document.getElementById("timerDisplay").innerText = "";
+    document.getElementById("areaInterativaCard").innerHTML = "";
+    numeroRodada++;
+    document.getElementById("contadorRodada").innerText = `Rodada ${numeroRodada}`;
+
+    // Reanima o card
+    const card = document.getElementById("cardRodada");
+    card.style.animation = "none";
+    void card.offsetWidth;
+    card.style.animation = "surgir 0.28s ease-out";
+
+    const badge = document.getElementById("badgeFase");
+    const titulo = document.getElementById("tituloVez");
+    const texto = document.getElementById("textoPrincipal");
+    const dica = document.getElementById("dicaSub");
+    const interativo = document.getElementById("areaInterativaCard");
+
+    // Ritmo inteligente:
+    // Rodadas 1 e a cada 3 rodadas -> Instala ou transfere Bug!
+    // Outras rodadas -> Alterna entre Resenha Livre (armadilha de conversa) e Votação/Duelo da Roda!
+    const ciclo = numeroRodada % 3;
+
+    if (ciclo === 1) {
+      // FASE 1: INSTALAÇÃO DE BUG (Com escolha estratégica!)
+      badge.className = "badge-fase fase-bug";
+      badge.innerText = "⚡ NOVO BUG NA RODA";
+
+      const idxSorteado = Math.floor(Math.random() * jogadores.length);
+      const bugsValidos = bancoBugs.filter(b => b.modos.includes(ambiente));
+      const bugSorteado = sortearItem(bugsValidos).texto;
+
+      titulo.innerText = `🎯 ${jogadores[idxSorteado].nome} pegou um vírus!`;
+      texto.innerText = `Novo Bug: "${bugSorteado}"`;
+      dica.innerText = "Escolha: Aceitar esse Bug pra você OU desafiar alguém no Pedra-Papel-Tesoura (quem perder fica com o Bug!):";
+
+      interativo.innerHTML = `<div class="grid-2">` +
+        jogadores.map((j, i) =>
+          `<button class="opcao-btn" onclick="confirmarDestinoBug(${i}, '${bugSorteado.replace(/'/g, "\\'")}')">Instalar em ${j.nome}</button>`
+        ).join("") +
+        `</div>`;
+
+      estadoOverlayVideo = { fase: "NOVO BUG", titulo: jogadores[idxSorteado].nome, texto: bugSorteado };
+
+    } else if (ciclo === 2) {
+      // FASE 2: PUXADOR DE RESENHA (Todo mundo conversa e tenta fazer os amigos esquecerem seus bugs!)
+      badge.className = "badge-fase fase-resenha";
+      badge.innerText = "💬 HORA DA RESENHA";
+
+      const assunto = sortearItem(bancoResenha);
+      titulo.innerText = "Debate Aberto na Roda!";
+      texto.innerText = assunto;
+      dica.innerText = "😈 DICA: Puxe assunto e faça perguntas pros amigos esquecerem os Bugs ativos lá de cima!";
+      iniciarContagem(60);
+
+      estadoOverlayVideo = { fase: "RESENHA", titulo: "Mesa toda", texto: assunto };
+
+    } else {
+      // FASE 3: VOTAÇÃO OU MINI-GAME COLETIVO
+      badge.className = "badge-fase fase-votacao";
+      badge.innerText = "🗳️ DINÂMICA DE GRUPO";
+
+      const dinamica = sortearItem(bancoVotacoes);
+      const idxFoco = Math.floor(Math.random() * jogadores.length);
+      titulo.innerText = `Puxado por ${jogadores[idxFoco].nome}`;
+      texto.innerText = dinamica;
+      dica.innerText = "Lembrem-se: todos os Bugs ativos continuam valendo durante a dinâmica!";
+      iniciarContagem(45);
+
+      estadoOverlayVideo = { fase: "DINÂMICA", titulo: jogadores[idxFoco].nome, texto: dinamica };
+    }
+  }
+
+  function confirmarDestinoBug(idxEscolhido, textoBug) {
+    instalarBugNoJogador(idxEscolhido, textoBug);
+    document.getElementById("areaInterativaCard").innerHTML =
+      `<div style="color:#00f0ff; font-weight:800; padding:8px;">✅ Bug instalado em ${jogadores[idxEscolhido].nome}! Pode seguir pra Resenha!</div>`;
+  }
+
+  function sortearEventoCaos() {
+    clearInterval(timerInterval);
+    document.getElementById("timerDisplay").innerText = "";
+    document.getElementById("areaInterativaCard").innerHTML = "";
+
+    const ev = sortearItem(bancoEventos);
+    const badge = document.getElementById("badgeFase");
+    badge.className = "badge-fase fase-evento";
+    badge.innerText = "🚨 CURTO-CIRCUITO!";
+
+    document.getElementById("tituloVez").innerText = ev.titulo;
+    document.getElementById("textoPrincipal").innerText = ev.desc;
+    document.getElementById("dicaSub").innerText = "O painel da mesa foi atualizado automaticamente!";
+
+    if (ev.acao === "girarBugs" && jogadores.length > 1) {
+      const ultimoBugs = jogadores[jogadores.length - 1].bugs;
+      for (let i = jogadores.length - 1; i > 0; i--) {
+        jogadores[i].bugs = [...jogadores[i - 1].bugs];
+      }
+      jogadores[0].bugs = [...ultimoBugs];
+    } else if (ev.acao === "limparUltimo") {
+      let menor = jogadores.reduce((min, j) => j.neuronios < min.neuronios ? j : min, jogadores[0]);
+      menor.bugs = [];
+    } else if (ev.acao === "bugGlobal") {
+      const bugComum = sortearItem(bancoBugs.filter(b => b.modos.includes(ambiente))).texto;
+      jogadores.forEach((_, i) => instalarBugNoJogador(i, bugComum));
+      document.getElementById("dicaSub").innerText = `Bug Global instalado: "${bugComum}"`;
+    } else if (ev.acao === "curarFracos") {
+      jogadores.forEach(j => { if (j.neuronios <= 2) j.neuronios++; });
+    }
+
+    tocarSom("novoBug");
+    renderizarPainelMesa();
+    estadoOverlayVideo = { fase: "CURTO-CIRCUITO", titulo: ev.titulo, texto: ev.desc };
+  }
+
+  function iniciarContagem(seg) {
+    let rest = seg;
+    const el = document.getElementById("timerDisplay");
+    el.innerText = `⏱️ ${rest}s`;
+    timerInterval = setInterval(() => {
+      rest--;
+      if (rest > 0) {
+        el.innerText = `⏱️ ${rest}s`;
+      } else {
+        clearInterval(timerInterval);
+        el.innerText = "⏰ Tempo! Bora pra próxima!";
+        if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+      }
+    }, 1000);
+  }
+
+  /* =====================================================================
+     SISTEMA DE DEDURAR ("BUGOU!") + PRENDA OPCIONAL + RANKING
+     ===================================================================== */
+  function abrirModalBugou(idx) {
+    vitimaPendenteIndex = idx;
+    tocarSom("erro");
+    if (navigator.vibrate) navigator.vibrate(250);
+
+    const jog = jogadores[idx];
+    document.getElementById("modalTitulo").innerText = `🚨 ${jog.nome.toUpperCase()} BUGOU?`;
+
+    const caixa = document.getElementById("modalCaixaPrenda");
+    if (nivelPrenda === "off") {
+      caixa.innerText = "Modo Só Pontos: Se a roda confirmar o vacilo, perde 1 Neurônio 🧠!";
+    } else {
+      const lista = nivelPrenda === "pesada" ? prendasPesadas : prendasLeves;
+      const prenda = sortearItem(lista);
+      caixa.innerHTML = `<span style="color:#ffd000; font-size:0.8rem;">PRENDA OPCIONAL (OU PERDE 2 NEURÔNIOS SE ARREGAR):</span><br>${prenda}`;
+    }
+
+    document.getElementById("modalBugou").classList.remove("escondido");
+  }
+
+  function fecharModal() {
+    vitimaPendenteIndex = null;
+    document.getElementById("modalBugou").classList.add("escondido");
+  }
+
+  function confirmarPunicao() {
+    if (vitimaPendenteIndex !== null) {
+      const vitima = jogadores[vitimaPendenteIndex];
+      vitima.neuronios = Math.max(0, vitima.neuronios - 1);
+      renderizarPainelMesa();
+
+      if (vitima.neuronios === 0) {
+        const campeao = [...jogadores].sort((a, b) => b.neuronios - a.neuronios)[0];
+        setTimeout(() => {
+          alert(`💀 FIM DE LINHA! ${vitima.nome} zerou os neurônios e pifou de vez!\n\n🏆 Mente mais afiada da mesa até agora: ${campeao.nome} (${campeao.neuronios} 🧠)!\n\nEle(a) ganha 3 neurônios novos pra resenha continuar!`);
+          vitima.neuronios = 3;
+          vitima.bugs = [];
+          renderizarPainelMesa();
+        }, 200);
+      }
+    }
+    fecharModal();
+  }
+
+  /* =====================================================================
+     MODO CRIADOR OPCIONAL (GRAVAÇÃO LIVRE DE RODADA OU PARTIDA INTEIRA)
+     ===================================================================== */
+  let gravando = false;
+  let mediaRecorder = null;
+  let pedacosVideo = [];
+  let streamCamera = null;
+  let loopCanvas = null;
+
+  async function alternarGravacao() {
+    if (!gravando) {
+      try {
+        streamCamera = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } },
+          audio: true
+        });
+        const videoEl = document.getElementById("cameraPreview");
+        videoEl.srcObject = streamCamera;
+        videoEl.style.display = "block";
+
+        const canvas = document.getElementById("canvasGravacao");
+        const ctx = canvas.getContext("2d");
+
+        function renderFrame() {
+          ctx.save();
+          ctx.scale(-1, 1);
+          ctx.drawImage(videoEl, -canvas.width, 0, canvas.width, canvas.height);
+          ctx.restore();
+
+          ctx.fillStyle = "rgba(15, 15, 28, 0.82)";
+          ctx.fillRect(36, 60, 648, 280);
+          ctx.strokeStyle = "#00f0ff";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(36, 60, 648, 280);
+
+          ctx.fillStyle = "#ff2a85";
+          ctx.font = "bold 25px sans-serif";
+          ctx.fillText(`BUG HUMANO • ${estadoOverlayVideo.fase}`, 64, 110);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 27px sans-serif";
+          desenharTextoQuebrado(ctx, estadoOverlayVideo.texto, 64, 160, 590, 36);
+
+          loopCanvas = requestAnimationFrame(renderFrame);
+        }
+        renderFrame();
+
+        const streamFinal = new MediaStream([
+          ...canvas.captureStream(30).getVideoTracks(),
+          ...streamCamera.getAudioTracks()
+        ]);
+
+        pedacosVideo = [];
+        const mime = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
+        mediaRecorder = new MediaRecorder(streamFinal, { mimeType: mime });
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) pedacosVideo.push(e.data); };
+        mediaRecorder.onstop = baixarVideo;
+
+        mediaRecorder.start(1000);
+        gravando = true;
+        const btn = document.getElementById("btnGravar");
+        btn.innerText = "⏹️ Salvar";
+        btn.classList.add("gravando");
+      } catch (err) {
+        alert("Para usar a câmera no celular, o jogo precisa estar aberto via link HTTPS (online) ou no computador.");
+      }
+    } else {
+      pararGravacao();
+    }
+  }
+
+  function pararGravacao() {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    if (streamCamera) streamCamera.getTracks().forEach(t => t.stop());
+    cancelAnimationFrame(loopCanvas);
+    document.getElementById("cameraPreview").style.display = "none";
+    gravando = false;
+    const btn = document.getElementById("btnGravar");
+    btn.innerText = "🎥 Gravar";
+    btn.classList.remove("gravando");
+  }
+
+  function baixarVideo() {
+    const tipo = pedacosVideo[0]?.type || "video/webm";
+    const ext = tipo.includes("mp4") ? "mp4" : "webm";
+    const url = URL.createObjectURL(new Blob(pedacosVideo, { type: tipo }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bug-humano-resenha.${ext}`;
+    a.click();
+  }
+
+  function desenharTextoQuebrado(ctx, texto, x, y, maxW, lineH) {
+    const palavras = (texto || "").split(" ");
+    let linha = "";
+    for (let i = 0; i < palavras.length; i++) {
+      const teste = linha + palavras[i] + " ";
+      if (ctx.measureText(teste).width > maxW && i > 0) {
+        ctx.fillText(linha, x, y);
+        linha = palavras[i] + " ";
+        y += lineH;
+      } else {
+        linha = teste;
+      }
+    }
+    ctx.fillText(linha, x, y);
+  }
+</script>
+</body>
+</html>
